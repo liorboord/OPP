@@ -1,0 +1,264 @@
+{
+ "language": "en_US",
+ "about": "The words OPP's rules need from US English, moved out of the code unchanged: the rule that finds a response's first speakable unit (opp/unit.py), the greeting check of step 2 (opp/select.py), and how a recognizer's transcript of a clip is read (opp/clips.py). Order matters in contractions and families: the first match wins.",
+ "unit": {
+  "interjections": [
+   "ah",
+   "aw",
+   "aww",
+   "gee",
+   "gosh",
+   "hey",
+   "hm",
+   "hmm",
+   "now",
+   "oh",
+   "oops",
+   "so",
+   "uh",
+   "um",
+   "well",
+   "whoa",
+   "wow"
+  ],
+  "hesitations": [
+   "er",
+   "erm",
+   "hm",
+   "hmm",
+   "uh",
+   "um"
+  ],
+  "receipt_words": [
+   "all right",
+   "alright",
+   "good",
+   "great",
+   "no",
+   "ok",
+   "okay",
+   "right",
+   "sure",
+   "yeah",
+   "yep",
+   "yes"
+  ],
+  "contractions": [
+   [
+    "i am",
+    "i'm"
+   ],
+   [
+    "that is",
+    "that's"
+   ],
+   [
+    "it is",
+    "it's"
+   ],
+   [
+    "you are",
+    "you're"
+   ],
+   [
+    "ok",
+    "okay"
+   ],
+   [
+    "all right",
+    "okay"
+   ],
+   [
+    "alright",
+    "okay"
+   ],
+   [
+    "yeah",
+    "yes"
+   ],
+   [
+    "yep",
+    "yes"
+   ],
+   [
+    "yup",
+    "yes"
+   ],
+   [
+    "do not",
+    "don't"
+   ],
+   [
+    "i will",
+    "i'll"
+   ],
+   [
+    "we will",
+    "we'll"
+   ],
+   [
+    "cannot",
+    "can't"
+   ],
+   [
+    "i would",
+    "i'd"
+   ]
+  ],
+  "short_receipts": [
+   "got it",
+   "i see",
+   "i understand",
+   "understood",
+   "of course",
+   "sure",
+   "yes",
+   "okay",
+   "right",
+   "exactly",
+   "indeed",
+   "certainly",
+   "definitely",
+   "absolutely",
+   "no problem",
+   "thank you",
+   "thanks",
+   "i know",
+   "alright",
+   "good",
+   "great",
+   "fine",
+   "no"
+  ],
+  "never_vocative": [
+   "certainly",
+   "actually",
+   "unfortunately",
+   "honestly",
+   "personally",
+   "sorry",
+   "thanks",
+   "please"
+  ],
+  "discourse_markers": [
+   "by the way",
+   "anyway",
+   "you know",
+   "listen",
+   "look",
+   "actually"
+  ],
+  "families": [
+   [
+    "thanks",
+    "^(thank you|thanks|thank)\\b"
+   ],
+   [
+    "welcome",
+    "^(you're (very |most )?welcome|likewise|the pleasure is mine|no problem|my pleasure|anytime|don't mention it|no worries|it's my pleasure|it was nothing)\\b"
+   ],
+   [
+    "thanks2",
+    "^(i appreciate|you're (very |so )?kind|that's (very |so )?kind of you|you're too kind)\\b"
+   ],
+   [
+    "greeting",
+    "^(hello|hi|hey|good (morning|afternoon|evening|night)|nice to meet|goodbye|bye|see you|welcome)\\b"
+   ],
+   [
+    "reassure",
+    "^(i'm sure (you|you'll|he'll|she'll|it'll|they'll|everything|it will|you will|he will|she will)|don't worry|no need to worry|it's (going to be|gonna be) (okay|fine|alright)|you'll be (fine|okay)|take it easy|don't be (sad|upset|nervous))\\b"
+   ],
+   [
+    "handover",
+    "^(here you're|here you go|here it's|there you're|there you go|here's (your|the))\\b"
+   ],
+   [
+    "sympathy",
+    "^(i'm (so |very |really )?sorry|sorry|oh no|that's (too bad|terrible|awful|a shame|unfortunate|sad|tough|horrible|a pity|rough|so sad|really sad|too bad)|what a (shame|pity)|i feel (bad|sorry)|poor (you|thing)|that must be (hard|tough|difficult|frustrating|stressful))\\b"
+   ],
+   [
+    "positive",
+    "^(that's (great|wonderful|amazing|awesome|fantastic|good|nice|lovely|cool|excellent|exciting|impressive|interesting|fun|fascinating|perfect|(very |so |really )?(sweet|cool|nice)|so (nice|kind|sweet|cool|good|great)|very (nice|kind|good|thoughtful|generous)|a (great|good|nice|wonderful|lovely|fantastic|beautiful|brilliant|smart|clever|kind|thoughtful|fair) \\w+)|great|wonderful|congratulations|congrats|good for you|how (nice|wonderful|exciting|lovely|cool)|(that )?sounds? (great|wonderful|fun|amazing|lovely|nice|exciting|interesting|delicious|perfect)|i'm (so |really |very )?(glad|happy|excited|thrilled)|nice|cool|awesome|lucky you|i love|perfect|excellent|fantastic|amazing|it's (great|wonderful|nice|good|beautiful|lovely|very sweet)|it (looks|was|sounds) (great|wonderful|nice|good|beautiful|lovely|amazing|fun)|i (like|love) (it|that))\\b"
+   ],
+   [
+    "accept",
+    "^(that's easy|that's (fine|okay|alright|all right|reasonable|quite reasonable|acceptable|no problem)|that is (fine|okay|quite reasonable|reasonable)|it's (okay|fine|alright)|(that )?sounds (reasonable|fair|fine)|fair enough)\\b"
+   ],
+   [
+    "affirm",
+    "^(yes|of course|sure|definitely|absolutely|certainly|exactly|indeed|right|that's (right|true|correct|a good idea|a great idea)|you're (right|absolutely right|so right)|true|agreed|i agree|me too|good idea|great idea|(that )?sounds (good|like a (good |great )?(plan|idea))|why not|that would be (great|nice|lovely|good|wonderful|perfect|fine|helpful)|(i do|i will|i can|i have|i did|it's|we do|it does|there is|i'm sure|i'm sure i('ll| will| can| do)|i hope so|i'd (love|like) to)$)\\b"
+   ],
+   [
+    "receipt",
+    "^(i can imagine|i see|i understand|i get (it|that|you)|got it|understood|i know|noted|makes sense|that makes sense|i hear you|fair enough|i see what you mean|i understand what you mean)\\b"
+   ],
+   [
+    "okay",
+    "^(okay|fine)\\b"
+   ],
+   [
+    "surprise",
+    "^(really|wow|no way|is that so|seriously|what$|my goodness|oh my|gosh|goodness|you're (kidding|joking)|i can't believe|that's (strange|crazy|weird|incredible|unbelievable|surprising)|there are so many)\\b"
+   ],
+   [
+    "negation",
+    "^((no|nope|no no|no no no|not (really|yet|at all|exactly|necessarily|today|now))\\b|(i'm not|i am not|i don't think so|i don't|i didn't|i haven't|i can't|it isn't|it's not|there isn't|not so)$)"
+   ],
+   [
+    "challenge",
+    "^(that's (dangerous|risky|a bad idea)|actually|i don't think|that's not|i disagree|i'm afraid not|unfortunately|but|i doubt|not exactly|not necessarily|i wouldn't)\\b"
+   ],
+   [
+    "hedge",
+    "^(i'm not sure|i don't know|i'm not certain|maybe|perhaps|i guess|let me think|it depends|i suppose|probably|possibly|not sure)\\b"
+   ],
+   [
+    "opinion",
+    "^(i think|i believe|i feel|in my opinion|personally|i'd say|i'd suggest|i would suggest|i recommend)\\b"
+   ],
+   [
+    "commit",
+    "^(i'll|we'll|let me|i'm going to|we're going to|i'd be (happy|glad)|i can (help|do|get|take|show|give|bring|send|arrange|check|book)|i will (do|send|get|call|take|bring|be|check|wait|stay|make)|sure i'll|leave it to me|i promise|i'm coming)\\b"
+   ]
+  ]
+ },
+ "select": {
+  "greeting_words": [
+   "hi",
+   "hello",
+   "hey"
+  ],
+  "greeting_start": "(good)\\s+(morning|afternoon|evening|night|day)\\b"
+ },
+ "clips": {
+  "hesitations": [
+   "uh",
+   "um",
+   "er",
+   "ah",
+   "hmm",
+   "hm",
+   "mm",
+   "mhm",
+   "erm"
+  ],
+  "hum": {
+   "pattern": "h?m{2,}",
+   "word": "hmm"
+  },
+  "spellings": {
+   "ok": [
+    "okay"
+   ],
+   "alright": [
+    "all",
+    "right"
+   ],
+   "mhm": [
+    "mm",
+    "hmm"
+   ]
+  }
+ }
+}

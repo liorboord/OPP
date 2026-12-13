@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+.claude/
+
+# never in git: keys, weights, recordings
+.env
+*_key
+.openrouter_key
+*.safetensors
+*.bin
+*.pt
+sessions/
+
+# clips are rendered locally (opp_minicpmo/render_clips.py), never committed
+opp_minicpmo/clips/
+*.wav
+.venv/
+.demo/
+runs/
+demo/*.mp4
+
+# Step-Audio 2 mini: its code repository and venv (opp_stepaudio2/setup_gpu.sh)
+.stepaudio2/
+.venv-stepaudio2/
+build/

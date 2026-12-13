@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opp"
+version = "0.1.0"
+description = "Organic Prefix Pre-play: play a recorded clip of a spoken response's first words while the live voice starts"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+# demo/make_video.py (and ffmpeg on the PATH)
+demo = ["pillow", "scipy", "soundfile"]
+# the reference implementation, opp_minicpmo/ (needs a CUDA GPU); see docs/reproduce.md for the tested versions
+minicpmo = ["torch==2.8.0", "torchaudio==2.8.0", "minicpmo-utils[all]==1.0.5", "librosa", "soundfile", "huggingface_hub"]
+
+# The three packages and their data folders (opp/languages/<code>/, <implementation>/languages/), found as packages so that
+# a new language needs no change here. Rendered clips (opp_minicpmo/clips/) are local files, never packaged.
+[tool.setuptools.packages.find]
+include = ["opp", "opp.*", "opp_minicpmo", "opp_minicpmo.*", "opp_stepaudio2", "opp_stepaudio2.*"]
+exclude = ["opp_minicpmo.clips", "opp_minicpmo.clips.*"]
+
+[tool.setuptools.package-data]
+"opp.languages" = ["README.md"]
+"*" = ["*.json"]

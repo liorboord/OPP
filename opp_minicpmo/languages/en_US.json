@@ -1,0 +1,9 @@
+{
+ "language": "en_US",
+ "about": "MiniCPM-o 4.5's own texts in US English, as frozen before the paper's test run: what the model and the recognizer are told. The agent's prompt is the domain's (languages/en_US/domains/booking/).",
+ "voice_clone_instruction": "Clone the voice in the provided audio prompt.",
+ "clip_prompt": "You are a friendly, upbeat voice assistant having a relaxed spoken conversation. Be warm, kind and helpful. Answer what the user asks first, briefly, in one or two spoken sentences, then keep the conversation going naturally. Keep everything family-friendly: if the user brings up sexual or explicit topics, politely decline and steer to something else.",
+ "clip_request": "Say something.",
+ "whisper_language": "en",
+ "whisper_hesitation_prompt": "Umm, let me think, like, hmm... Okay, uh, here's what I'm, like, um, thinking."
+}

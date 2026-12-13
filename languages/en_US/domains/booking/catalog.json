@@ -1,0 +1,666 @@
+{
+ "version": "2026-11-24.1",
+ "about": "The prefix catalog of the paper's booking agent: every response prefix that can play on an exact match, the first words that get a first-word clip (each with its hesitation forms, in the order they rotate), and the phrases whose first word must never get one. Frozen 2026-11-24, before the test data were examined. Texts only: each implementation records its own clips of them (opp_minicpmo/clips.json).",
+ "prefixes": [
+  {
+   "text": "Hmm...",
+   "kind": "whole"
+  },
+  {
+   "text": "Okay...",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, okay...",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh,",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm,",
+   "kind": "whole"
+  },
+  {
+   "text": "Well,",
+   "kind": "whole"
+  },
+  {
+   "text": "Wow,",
+   "kind": "whole"
+  },
+  {
+   "text": "Ah,",
+   "kind": "whole"
+  },
+  {
+   "text": "Mm-hmm.",
+   "kind": "whole"
+  },
+  {
+   "text": "Uh-huh.",
+   "kind": "whole"
+  },
+  {
+   "text": "Right.",
+   "kind": "whole"
+  },
+  {
+   "text": "I see.",
+   "kind": "whole"
+  },
+  {
+   "text": "Right,",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, that's a good question.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, let me think about that.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh wow, that sounds great.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh no, I'm sorry to hear that.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, I see what you mean.",
+   "kind": "whole"
+  },
+  {
+   "text": "Right, that makes sense.",
+   "kind": "whole"
+  },
+  {
+   "text": "Okay, got it.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, interesting.",
+   "kind": "whole"
+  },
+  {
+   "text": "Well, it depends.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, fair point.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, nice.",
+   "kind": "whole"
+  },
+  {
+   "text": "Sure, happy to help.",
+   "kind": "whole"
+  },
+  {
+   "text": "Ah, okay, I see.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hi there!",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, hello!",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, let me think.",
+   "kind": "whole"
+  },
+  {
+   "text": "Ah, okay...",
+   "kind": "whole"
+  },
+  {
+   "text": "Mm-hmm... right.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh? Mm...",
+   "kind": "whole"
+  },
+  {
+   "text": "Ooh... really?",
+   "kind": "whole"
+  },
+  {
+   "text": "Aww...",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, that's nice.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hahaha...",
+   "kind": "whole"
+  },
+  {
+   "text": "Ha!",
+   "kind": "whole"
+  },
+  {
+   "text": "Okay.",
+   "kind": "whole"
+  },
+  {
+   "text": "Uh,",
+   "kind": "whole"
+  },
+  {
+   "text": "Um,",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, well,",
+   "kind": "whole"
+  },
+  {
+   "text": "Let's see,",
+   "kind": "whole"
+  },
+  {
+   "text": "Yes.",
+   "kind": "whole"
+  },
+  {
+   "text": "Sure.",
+   "kind": "whole"
+  },
+  {
+   "text": "Of course.",
+   "kind": "whole"
+  },
+  {
+   "text": "Yeah, okay.",
+   "kind": "whole"
+  },
+  {
+   "text": "Absolutely.",
+   "kind": "whole"
+  },
+  {
+   "text": "Sure thing.",
+   "kind": "whole"
+  },
+  {
+   "text": "I understand.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, I see.",
+   "kind": "whole"
+  },
+  {
+   "text": "Got it.",
+   "kind": "whole"
+  },
+  {
+   "text": "That's great.",
+   "kind": "whole"
+  },
+  {
+   "text": "Great.",
+   "kind": "whole"
+  },
+  {
+   "text": "That's good.",
+   "kind": "whole"
+  },
+  {
+   "text": "Nice.",
+   "kind": "whole"
+  },
+  {
+   "text": "Cool.",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, that's great.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hi!",
+   "kind": "whole"
+  },
+  {
+   "text": "Hey!",
+   "kind": "whole"
+  },
+  {
+   "text": "Hello!",
+   "kind": "whole"
+  },
+  {
+   "text": "Mm,",
+   "kind": "whole"
+  },
+  {
+   "text": "Well, let's see.",
+   "kind": "whole"
+  },
+  {
+   "text": "Well, okay.",
+   "kind": "whole"
+  },
+  {
+   "text": "Okay, well,",
+   "kind": "whole"
+  },
+  {
+   "text": "Ah, well,",
+   "kind": "whole"
+  },
+  {
+   "text": "Mm, well,",
+   "kind": "whole"
+  },
+  {
+   "text": "Well, hmm.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hmm, okay.",
+   "kind": "whole"
+  },
+  {
+   "text": "Sure, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Yeah, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Right, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Of course, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Sure thing, so",
+   "kind": "whole"
+  },
+  {
+   "text": "I see, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Okay, so",
+   "kind": "whole"
+  },
+  {
+   "text": "I understand, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, I see, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Got it, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, okay, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Mm-hmm, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Ah, okay, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Great, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Cool, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Nice, so",
+   "kind": "whole"
+  },
+  {
+   "text": "That's great, so",
+   "kind": "whole"
+  },
+  {
+   "text": "That's good, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, that's great, so",
+   "kind": "whole"
+  },
+  {
+   "text": "Awesome, so",
+   "kind": "whole"
+  },
+  {
+   "text": "No, not really.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hey, not much.",
+   "kind": "whole"
+  },
+  {
+   "text": "Certainly.",
+   "kind": "whole"
+  },
+  {
+   "text": "Understood.",
+   "kind": "whole"
+  },
+  {
+   "text": "That sounds nice.",
+   "kind": "whole"
+  },
+  {
+   "text": "Perfect.",
+   "kind": "whole"
+  },
+  {
+   "text": "Hey there!",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, hi!",
+   "kind": "whole"
+  },
+  {
+   "text": "Hello there!",
+   "kind": "whole"
+  },
+  {
+   "text": "Hey, hi!",
+   "kind": "whole"
+  },
+  {
+   "text": "Oh, really?",
+   "kind": "whole"
+  },
+  {
+   "text": "Really?",
+   "kind": "whole"
+  },
+  {
+   "text": "Okay,",
+   "kind": "cut"
+  },
+  {
+   "text": "Yes,",
+   "kind": "cut"
+  },
+  {
+   "text": "Sure,",
+   "kind": "cut"
+  },
+  {
+   "text": "Alright,",
+   "kind": "cut"
+  },
+  {
+   "text": "So,",
+   "kind": "cut"
+  },
+  {
+   "text": "You know,",
+   "kind": "cut"
+  },
+  {
+   "text": "I mean,",
+   "kind": "cut"
+  },
+  {
+   "text": "Actually,",
+   "kind": "cut"
+  },
+  {
+   "text": "Oh, well,",
+   "kind": "cut"
+  },
+  {
+   "text": "No,",
+   "kind": "cut"
+  },
+  {
+   "text": "Pretty good,",
+   "kind": "cut"
+  },
+  {
+   "text": "Yeah,",
+   "kind": "cut"
+  },
+  {
+   "text": "Absolutely,",
+   "kind": "cut"
+  },
+  {
+   "text": "Certainly,",
+   "kind": "cut"
+  },
+  {
+   "text": "Understood,",
+   "kind": "cut"
+  },
+  {
+   "text": "Oh, nice,",
+   "kind": "cut"
+  },
+  {
+   "text": "Perfect,",
+   "kind": "cut"
+  },
+  {
+   "text": "I'm sorry,",
+   "kind": "phrase"
+  },
+  {
+   "text": "You're welcome.",
+   "kind": "phrase"
+  },
+  {
+   "text": "You're welcome!",
+   "kind": "phrase"
+  },
+  {
+   "text": "You're welcome,",
+   "kind": "phrase"
+  },
+  {
+   "text": "No problem,",
+   "kind": "phrase"
+  },
+  {
+   "text": "Good morning.",
+   "kind": "phrase"
+  },
+  {
+   "text": "Good evening.",
+   "kind": "phrase"
+  },
+  {
+   "text": "No problem.",
+   "kind": "phrase"
+  }
+ ],
+ "first_words": {
+  "We": [
+   {
+    "form": "We, um..."
+   },
+   {
+    "form": "We, uh..."
+   },
+   {
+    "form": "We, um..."
+   }
+  ],
+  "The": [
+   {
+    "form": "The... uh..."
+   },
+   {
+    "form": "The, um..."
+   },
+   {
+    "form": "The, uh..."
+   }
+  ],
+  "They": [
+   {
+    "form": "They, um..."
+   },
+   {
+    "form": "They... uh..."
+   },
+   {
+    "form": "They, um..."
+   }
+  ],
+  "There's": [
+   {
+    "form": "There's, um..."
+   },
+   {
+    "form": "There's, uh..."
+   },
+   {
+    "form": "There's, um..."
+   }
+  ],
+  "I'm": [
+   {
+    "form": "I'm, um..."
+   },
+   {
+    "form": "I'm, uh..."
+   },
+   {
+    "form": "I'm, um..."
+   }
+  ],
+  "I": [
+   {
+    "form": "I, um..."
+   },
+   {
+    "form": "I, uh..."
+   },
+   {
+    "form": "I, um..."
+   }
+  ],
+  "I'd": [
+   {
+    "form": "I'd, uh..."
+   },
+   {
+    "form": "I'd, um..."
+   },
+   {
+    "form": "I'd, uh..."
+   }
+  ],
+  "Would": [
+   {
+    "form": "Would, um..."
+   },
+   {
+    "form": "Would, uh..."
+   },
+   {
+    "form": "Would, um..."
+   }
+  ],
+  "No": [
+   {
+    "form": "No, uh..."
+   },
+   {
+    "form": "No, um..."
+   },
+   {
+    "form": "No, um..."
+   }
+  ],
+  "You're": [
+   {
+    "form": "You're, um..."
+   },
+   {
+    "form": "You're, uh..."
+   }
+  ],
+  "Good": [
+   {
+    "form": "Good, um..."
+   },
+   {
+    "form": "Good, um..."
+   },
+   {
+    "form": "Good, uh..."
+   }
+  ],
+  "Could": [
+   {
+    "form": "Could, um..."
+   },
+   {
+    "form": "Could, um..."
+   },
+   {
+    "form": "Could, um..."
+   }
+  ],
+  "What": [
+   {
+    "form": "What, um..."
+   },
+   {
+    "form": "What, um..."
+   },
+   {
+    "form": "What, uh..."
+   }
+  ],
+  "My": [
+   {
+    "form": "My, um..."
+   },
+   {
+    "form": "My, uh..."
+   }
+  ]
+ },
+ "first_word_guard": [
+  "I'm sorry,",
+  "You're welcome.",
+  "You're welcome!",
+  "You're welcome,",
+  "No problem,",
+  "Good morning.",
+  "Good evening.",
+  "No problem."
+ ]
+}

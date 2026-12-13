@@ -1,0 +1,1650 @@
+{
+ "catalog": "languages/en_US/domains/booking/catalog.json",
+ "catalog_version": "2026-11-24.1",
+ "voice": "MiniCPM-o 4.5's bundled English reference voice",
+ "inventory_sha256": "9bb929194ff8edf4114aa66b1130b6cad08b6445542808e28ac1cd3207451e7c",
+ "about": "MiniCPM-o 4.5's clips of the booking catalog, as played in the paper's test run (run 66): for each prefix and first-word form, the file, its sha256 and length, and how it was rendered (seed, carrier). Paths are relative to this directory; the WAVs are rendered locally by render_clips.py and not distributed.",
+ "prefixes": [
+  {
+   "text": "Hmm...",
+   "clip": "clips/prefix/whole/Hmm.wav",
+   "sha256": "9e9912c1a28373b08749f849fecc1b0b8fd13fa2f84d3a31afcac0ac86850231",
+   "seconds": 0.58,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Okay...",
+   "clip": "clips/prefix/whole/Okay.wav",
+   "sha256": "da7357e0c89170bf2e0c00275f447b1b7349389ac956c95958aeba0af63e2b6d",
+   "seconds": 0.72,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, okay...",
+   "clip": "clips/prefix/whole/Hmm_okay.wav",
+   "sha256": "31dd2ea088fc746595971917029af07602c5da029dfe42f9a8eae202adc53bb1",
+   "seconds": 1.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh,",
+   "clip": "clips/prefix/whole/Oh.wav",
+   "sha256": "d476b273fd9b3ad003c7eb64a7b0b5728e1d3258e2410f5f318403932daf722d",
+   "seconds": 0.34,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm,",
+   "clip": "clips/prefix/whole/Hmm_1.wav",
+   "sha256": "9e9912c1a28373b08749f849fecc1b0b8fd13fa2f84d3a31afcac0ac86850231",
+   "seconds": 0.58,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Well,",
+   "clip": "clips/prefix/whole/Well.wav",
+   "sha256": "7749b5fb87e5c5e7383b01246d4c783be094ea008262b3fd04bf40ac10d59f53",
+   "seconds": 0.4,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Wow,",
+   "clip": "clips/prefix/whole/Wow.wav",
+   "sha256": "faf236e7ad8f9d4eee3345ca96bd393c9a86ca6378d2e50694fcbecbfe1e7791",
+   "seconds": 0.5,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ah,",
+   "clip": "clips/prefix/whole/Ah.wav",
+   "sha256": "817cd93ffeb3516fe88451af56703308d6aca3edf0cdbb3a59c22297184e93d3",
+   "seconds": 0.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Mm-hmm.",
+   "clip": "clips/prefix/whole/Mm_hmm.wav",
+   "sha256": "3d4f2c8783127096bd2715d0813ac882dbfec6db4773decab33e5881dce46cf9",
+   "seconds": 0.66,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Uh-huh.",
+   "clip": "clips/prefix/whole/Uh_huh.wav",
+   "sha256": "06305e8c9dada95b6e232289de4a17b8d24b0eef71e80a7d6b116768fcc0f46b",
+   "seconds": 0.52,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Right.",
+   "clip": "clips/prefix/whole/Right.wav",
+   "sha256": "91f6c3d5b9f81b18683e4e57975a74c39355d59ab0d3e337f4e469a50f75a6a6",
+   "seconds": 0.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "I see.",
+   "clip": "clips/prefix/whole/I_see.wav",
+   "sha256": "a53ea37ca05b59624544ac655f86875819ce3df01ef69b32ebee8df522644002",
+   "seconds": 0.64,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Right,",
+   "clip": "clips/prefix/whole/Right_1.wav",
+   "sha256": "91f6c3d5b9f81b18683e4e57975a74c39355d59ab0d3e337f4e469a50f75a6a6",
+   "seconds": 0.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, that's a good question.",
+   "clip": "clips/prefix/whole/Oh_that_s_a_good_question.wav",
+   "sha256": "8ab3687ee17127d87c284f56a9ec370b9dfe67a6594f4191347ea5d5f645c7ec",
+   "seconds": 1.84,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, let me think about that.",
+   "clip": "clips/prefix/whole/Hmm_let_me_think_about_that.wav",
+   "sha256": "0c380cc24142e0e60402d9382c859289517f0388bf4abb37ca3caaa9abbb2e86",
+   "seconds": 2.42,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh wow, that sounds great.",
+   "clip": "clips/prefix/whole/Oh_wow_that_sounds_great.wav",
+   "sha256": "cd4df8754651fed9fd2999f18eec2064de7d39ea6a3fd1d56331939b394d13b1",
+   "seconds": 2.3,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh no, I'm sorry to hear that.",
+   "clip": "clips/prefix/whole/Oh_no_I_m_sorry_to_hear_that.wav",
+   "sha256": "3840716a5357d9de9f240253635742a8876f12e1951f79a5d9bc793c455bdf3a",
+   "seconds": 2.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, I see what you mean.",
+   "clip": "clips/prefix/whole/Hmm_I_see_what_you_mean.wav",
+   "sha256": "ce5e3782fe444c89148c95de34dd803fb5772647b954668becfb933af2c1da91",
+   "seconds": 2.0,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Right, that makes sense.",
+   "clip": "clips/prefix/whole/Right_that_makes_sense.wav",
+   "sha256": "fdfc9949967672a11c55ea23f98d653ab815067039d9905061686534a2d52fe6",
+   "seconds": 1.42,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Okay, got it.",
+   "clip": "clips/prefix/whole/Okay_got_it.wav",
+   "sha256": "8e75f55c3f0d2aa9377775d63392e7502b1a822581ec7b64567ba4a79a574896",
+   "seconds": 1.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, interesting.",
+   "clip": "clips/prefix/whole/Oh_interesting.wav",
+   "sha256": "6fd389c628076e8eec40af14900cf4cba30328216edfa35fbe6921572fc008b9",
+   "seconds": 1.26,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Well, it depends.",
+   "clip": "clips/prefix/whole/Well_it_depends.wav",
+   "sha256": "adee720c70852921b3f37cccc173d4abc61ad4e8146ea2fe53e8a0c0d763ad82",
+   "seconds": 1.18,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, fair point.",
+   "clip": "clips/prefix/whole/Hmm_fair_point.wav",
+   "sha256": "e64f032635b46c86d292615e9f7b3399ab42c181851a885d80c7075cbcd8f116",
+   "seconds": 1.52,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, nice.",
+   "clip": "clips/prefix/whole/Oh_nice.wav",
+   "sha256": "676bdff6b34b85180c8ca79bb67a2b1e81ddc8b5d7e60b50d48d05eaf7329c82",
+   "seconds": 1.2,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Sure, happy to help.",
+   "clip": "clips/prefix/whole/Sure_happy_to_help.wav",
+   "sha256": "14e4e5a92c174d9a13dd8e0b93e4e12c79cd67ad8c083cf2bfd48179e7869341",
+   "seconds": 1.16,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ah, okay, I see.",
+   "clip": "clips/prefix/whole/Ah_okay_I_see.wav",
+   "sha256": "fe79674aadc5434e11f9f15ff29d1dc41115909a5732247da839997dbd6d712e",
+   "seconds": 1.54,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hi there!",
+   "clip": "clips/prefix/whole/Hi_there.wav",
+   "sha256": "1e306e5607bc7c8fa24c859174fbc42731df796cb829e26f6d9126b943bcb20a",
+   "seconds": 0.84,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, hello!",
+   "clip": "clips/prefix/whole/Oh_hello.wav",
+   "sha256": "064c1edf3cb24ab2947473f5e7aab3a3bdd42c69f0582254548c3663d78375ac",
+   "seconds": 1.18,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, let me think.",
+   "clip": "clips/prefix/whole/Hmm_let_me_think.wav",
+   "sha256": "f32b0b8c692cca9971f1c7f4b5f3cdcc8eead6e7f3bd603c99e090c086bf24b0",
+   "seconds": 1.48,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ah, okay...",
+   "clip": "clips/prefix/whole/Ah_okay.wav",
+   "sha256": "6fdd0c8716eda8bc788ca862a16c90f0408e2ff0252ae2da4ac621d6b9285c49",
+   "seconds": 1.32,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Mm-hmm... right.",
+   "clip": "clips/prefix/whole/Mm_hmm_right.wav",
+   "sha256": "2ec0f0622b9a30e71b77a2e001309f4964f0a260e69c88d8243582ecd771379c",
+   "seconds": 1.74,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh? Mm...",
+   "clip": "clips/prefix/whole/Oh_Mm.wav",
+   "sha256": "01917191ce147aa3a8e345a4caf412cff6cbf5d9270685f6e3d3ef34c8efb0af",
+   "seconds": 1.36,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ooh... really?",
+   "clip": "clips/prefix/whole/Ooh_really.wav",
+   "sha256": "84bf92c90f47554e2dfeca3c505b0d7c33c9e7eec622f9c690b6d2381a26df9d",
+   "seconds": 1.14,
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Aww...",
+   "clip": "clips/prefix/whole/Aww.wav",
+   "sha256": "ad0da041e62d2708b8540e75d1e794cc52e9f046f0aaf8c020bdb98a1c3169f8",
+   "seconds": 0.72,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, that's nice.",
+   "clip": "clips/prefix/whole/Oh_that_s_nice.wav",
+   "sha256": "f3a75cc4af18496424f57f2d5e8722a392027cbbbe0e45e9456145d8adef96c5",
+   "seconds": 1.2,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hahaha...",
+   "clip": "clips/prefix/whole/Hahaha.wav",
+   "sha256": "2cab947e5490ca9bbfbc4ef56cb63ee477bcedd0a0fa90542a941d93badbf6f9",
+   "seconds": 0.9,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ha!",
+   "clip": "clips/prefix/whole/Ha.wav",
+   "sha256": "a04bc03008451d119a97827193f2868fa5f49ad0b7ffc9dbcbcc361a68596735",
+   "seconds": 0.46,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Okay.",
+   "clip": "clips/prefix/whole/Okay_1.wav",
+   "sha256": "acf3de4e67b10b6280303408358a7fdbbc259fbce5f0aa7395571776970b40d6",
+   "seconds": 0.94,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Uh,",
+   "clip": "clips/prefix/whole/Uh.wav",
+   "sha256": "cf23140ee8267d73545833f8b61e27478317bf56540b5175872f09f03b8faeb9",
+   "seconds": 0.48,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Um,",
+   "clip": "clips/prefix/whole/Um.wav",
+   "sha256": "965c73ea447879e78cf9a23764ebab34f97e6043df6797b4bc41e7a7c9893a8d",
+   "seconds": 0.9,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, well,",
+   "clip": "clips/prefix/whole/Hmm_well.wav",
+   "sha256": "ff17fe0a7b2e336a420a62371d4db0436f8dda46e8818855970d43a0d452b36b",
+   "seconds": 1.08,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Let's see,",
+   "clip": "clips/prefix/whole/Let_s_see.wav",
+   "sha256": "13f44e3adafa4aaa3a0bf54328b355d85be23093aa33ae8b78cb1749d576ad44",
+   "seconds": 1.1,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Yes.",
+   "clip": "clips/prefix/whole/Yes.wav",
+   "sha256": "35dd9f609e92bf861cd68bfde844bc7b5015fccb02b23c36c93d4217fb779386",
+   "seconds": 0.94,
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Sure.",
+   "clip": "clips/prefix/whole/Sure.wav",
+   "sha256": "cffce40b55c98c0729f019335d0c91749ef8c50d46699e43d10a73b44ce93a2d",
+   "seconds": 0.5,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Of course.",
+   "clip": "clips/prefix/whole/Of_course.wav",
+   "sha256": "de7269d21db54ceabe7dae1f4eca5852ee5effc1ecb39af771367aa5b2b702b8",
+   "seconds": 0.62,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Yeah, okay.",
+   "clip": "clips/prefix/whole/Yeah_okay.wav",
+   "sha256": "c3df27a2eb4578488dd43b6cfbbcda088d912303bfb891249fee5b03286c0e2d",
+   "seconds": 1.28,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Absolutely.",
+   "clip": "clips/prefix/whole/Absolutely.wav",
+   "sha256": "1c54e779769960df0a046e7903d8466d2eda28a38d7aa4e30c23528345e5b80a",
+   "seconds": 0.84,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Sure thing.",
+   "clip": "clips/prefix/whole/Sure_thing.wav",
+   "sha256": "90e4036de45979c6412e4e7afe18f94f02dbbd3b948fc312bf2bcf5ae04ec602",
+   "seconds": 1.02,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "I understand.",
+   "clip": "clips/prefix/whole/I_understand.wav",
+   "sha256": "ee4c6a14d66a8fb71a871dad961fe0474330d512d448e46a8ccc25d9092a47ed",
+   "seconds": 0.94,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, I see.",
+   "clip": "clips/prefix/whole/Oh_I_see.wav",
+   "sha256": "251b2c3e5e7efb6d79d96a8d3903b198efbff6f9090e2565bc277c188a46f650",
+   "seconds": 1.14,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Got it.",
+   "clip": "clips/prefix/whole/Got_it.wav",
+   "sha256": "d39651a6688d2ec632eddca323d63b964db584728fab7cb74fb9d74341772a22",
+   "seconds": 0.64,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "That's great.",
+   "clip": "clips/prefix/whole/That_s_great.wav",
+   "sha256": "23f09a71a7b3105ee26a2ed7d01c68e4ab4214c0611e1361f01ca77ff04dfc95",
+   "seconds": 0.6,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Great.",
+   "clip": "clips/prefix/whole/Great.wav",
+   "sha256": "f439cbdc6a85349ed743f7d70e6bf3f4de6455c40f4142fcd607480564f267b8",
+   "seconds": 0.48,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "That's good.",
+   "clip": "clips/prefix/whole/That_s_good.wav",
+   "sha256": "08c623a5ac2df40a120d52462eaf72c9c67ef369c43e1a71d405e78fb1e8cb5e",
+   "seconds": 0.52,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Nice.",
+   "clip": "clips/prefix/whole/Nice.wav",
+   "sha256": "08cb3e7312053084350425249a6682777c75c3b13581a858fcb9be0dfabc111a",
+   "seconds": 0.52,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Cool.",
+   "clip": "clips/prefix/whole/Cool.wav",
+   "sha256": "96832264d5c24e980c2bb42e22b02008fbdb83a2372b3277b9570fdbb9068195",
+   "seconds": 0.56,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, that's great.",
+   "clip": "clips/prefix/whole/Oh_that_s_great.wav",
+   "sha256": "303c78af33ce05a464a500d32785de6c6eb3a8f235de5714b597cc4140cddaff",
+   "seconds": 1.38,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hi!",
+   "clip": "clips/prefix/whole/Hi.wav",
+   "sha256": "eb0dc7aec3fcc4d756461759a3f295da942be1f10ee341e628627ba8338e4982",
+   "seconds": 0.96,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hey!",
+   "clip": "clips/prefix/whole/Hey.wav",
+   "sha256": "e2897921d64a02f152f84670c3198fb8a24da2fe988b79166cfad36d8ea81d29",
+   "seconds": 0.32,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hello!",
+   "clip": "clips/prefix/whole/Hello.wav",
+   "sha256": "e29a49b7e3017c6cb11f79ada0fe3208c4e553df19f1511ff3edf49cfa20b6af",
+   "seconds": 0.54,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Mm,",
+   "clip": "clips/prefix/whole/Mm.wav",
+   "sha256": "d6b09cb0021fb12803a16011f752716e72dc5a388e4d3a23ffab7945f4293985",
+   "seconds": 0.42,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Well, let's see.",
+   "clip": "clips/prefix/whole/Well_let_s_see.wav",
+   "sha256": "a03c19dbc2af2075d7417c82a717559cab3864ed64e21429e8a9619cd954c40f",
+   "seconds": 1.02,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Well, okay.",
+   "clip": "clips/prefix/whole/Well_okay.wav",
+   "sha256": "1e3072474c16199d84ad23102e0577ed634a98acb71a8e0a25f25140794793a4",
+   "seconds": 1.4,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Okay, well,",
+   "clip": "clips/prefix/whole/Okay_well.wav",
+   "sha256": "4e0e8594e9a57103e6519595cb8c3dc5dcb4ad1f65d4b7887e81ad237e2d0ec7",
+   "seconds": 1.12,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Ah, well,",
+   "clip": "clips/prefix/whole/Ah_well.wav",
+   "sha256": "2bc93975791dbd8ef19847bc521532e0f91738e8002b2109f06cfa8ed9bf3674",
+   "seconds": 0.98,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Mm, well,",
+   "clip": "clips/prefix/whole/Mm_well.wav",
+   "sha256": "62d538abc661994fd8788011b1e71ab74a8506e4d08e4eff03116cc728fcd8cf",
+   "seconds": 1.12,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Well, hmm.",
+   "clip": "clips/prefix/whole/Well_hmm.wav",
+   "sha256": "da92d44dc5eb50d2d160334693afe9c5d2d2561265240c7ec405bd37c48a34e2",
+   "seconds": 1.24,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hmm, okay.",
+   "clip": "clips/prefix/whole/Hmm_okay_1.wav",
+   "sha256": "9c94aea61902d8598d772fd4144ef8046949650b23ab767211b9105f25f77d55",
+   "seconds": 1.4,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Sure, so",
+   "clip": "clips/prefix/whole/Sure_so.wav",
+   "sha256": "703ee113606d734c9905d53227a5eb594e9a4c4dd9fe503fecf41cb70163edc8",
+   "seconds": 1.12,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Yeah, so",
+   "clip": "clips/prefix/whole/Yeah_so.wav",
+   "sha256": "75cb04e06276da2e885391c65f1aebfb7460ab3ba4d8415bf80880d0ff8d046e",
+   "seconds": 1.02,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Right, so",
+   "clip": "clips/prefix/whole/Right_so.wav",
+   "sha256": "9aa8efc562f2074650d1065200565c1e9f77e0618e73a3750bbb5ad8f89e921d",
+   "seconds": 1.02,
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Of course, so",
+   "clip": "clips/prefix/whole/Of_course_so.wav",
+   "sha256": "aa7ec5cd6cdcfbadd423c5f41d8e64fe25472e6c5914e59f874982ee640980ed",
+   "seconds": 1.68,
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Sure thing, so",
+   "clip": "clips/prefix/whole/Sure_thing_so.wav",
+   "sha256": "a9598b039b64fa0d3dd28bf2de96456cfa1b4761aa255a465b5f277159007d6e",
+   "seconds": 1.52,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "I see, so",
+   "clip": "clips/prefix/whole/I_see_so.wav",
+   "sha256": "a9c7fa8b01aeedb0e8417f4a7279fcc6a99c433b193adb3219d4069149490d43",
+   "seconds": 1.34,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Okay, so",
+   "clip": "clips/prefix/whole/Okay_so.wav",
+   "sha256": "da641f8c5dbb374e5a933fba81bd55690d55a4813745644b81d2e33242b28d9e",
+   "seconds": 1.12,
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "I understand, so",
+   "clip": "clips/prefix/whole/I_understand_so.wav",
+   "sha256": "c558b9910f308d66f9350415d9d8ea109d6aeac429518cbcfde21c674f2d91a7",
+   "seconds": 1.34,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Oh, I see, so",
+   "clip": "clips/prefix/whole/Oh_I_see_so.wav",
+   "sha256": "e6db009d56ba5b5f162309a497c59f2064be0728d70f27e0667b5471fd88be0f",
+   "seconds": 2.14,
+   "render": {
+    "seed": 10
+   }
+  },
+  {
+   "text": "Got it, so",
+   "clip": "clips/prefix/whole/Got_it_so.wav",
+   "sha256": "1e4d9d5bdea0b9f6cd5eec2bfdfe8f932e57dcadef7176670afe408245a6391e",
+   "seconds": 1.32,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Oh, okay, so",
+   "clip": "clips/prefix/whole/Oh_okay_so.wav",
+   "sha256": "a3723c1f913a5a4e9031f10ee4c9eea3c48b0badeaaf207d77a7791c8d49720e",
+   "seconds": 1.56,
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Mm-hmm, so",
+   "clip": "clips/prefix/whole/Mm_hmm_so.wav",
+   "sha256": "ccbdbed45c96681c3b08505f41092c094ceeb0424c399a78c4f6f72b3ce1c50a",
+   "seconds": 1.44,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Ah, okay, so",
+   "clip": "clips/prefix/whole/Ah_okay_so.wav",
+   "sha256": "b152e3349d9b1a9f78410f01e88d5873a979289debdf86ab30fc0b2c1453d2b8",
+   "seconds": 1.76,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Great, so",
+   "clip": "clips/prefix/whole/Great_so.wav",
+   "sha256": "eb0b991c16d675707ca9ad4935c9b11f319771f90cbccc96cf48e613bf26e721",
+   "seconds": 1.24,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Cool, so",
+   "clip": "clips/prefix/whole/Cool_so.wav",
+   "sha256": "5b1eb4c8d22c72ba15fc65a0d905c31c686b033968afa4b1aab0ace96cf0ce5d",
+   "seconds": 1.2,
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Nice, so",
+   "clip": "clips/prefix/whole/Nice_so.wav",
+   "sha256": "4784e735f0f510b0c851cebcd0de5900e37e7a89f3deef5b3a345aa82c8ca268",
+   "seconds": 1.32,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "That's great, so",
+   "clip": "clips/prefix/whole/That_s_great_so.wav",
+   "sha256": "a40630167f9141f107ca86591f936eefef908e5777730427b7d76c3c9e8816a4",
+   "seconds": 0.94,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "That's good, so",
+   "clip": "clips/prefix/whole/That_s_good_so.wav",
+   "sha256": "27b9b697fe63e17ce52574f1e53e588df785c046bfc8d321d87c88d5649d9d73",
+   "seconds": 1.54,
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Oh, that's great, so",
+   "clip": "clips/prefix/whole/Oh_that_s_great_so.wav",
+   "sha256": "8137457425497c6d783e442a2941147855fbfec824795871ecd39a4dbb9571cf",
+   "seconds": 2.16,
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Awesome, so",
+   "clip": "clips/prefix/whole/Awesome_so.wav",
+   "sha256": "af58a96334d0b8d0f3aa3c515372daf7def390a67643c2e772ef7eac6c3d2c49",
+   "seconds": 1.12,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "No, not really.",
+   "clip": "clips/prefix/whole/No_not_really.wav",
+   "sha256": "66910d27b185113710480d7b62c2d34cd5c603f9687dc2d7f62a2431c233291c",
+   "seconds": 1.48,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hey, not much.",
+   "clip": "clips/prefix/whole/Hey_not_much.wav",
+   "sha256": "3616b86b572af1c82a2d2ac6b2a500523134e12f6e09676f34f95aa064c1f79e",
+   "seconds": 0.78,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Certainly.",
+   "clip": "clips/prefix/whole/Certainly.wav",
+   "sha256": "6bf4f97c6a921a65e17fa9ba906598b127be2e233a61ba4fc998bf830b021073",
+   "seconds": 0.64,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Understood.",
+   "clip": "clips/prefix/whole/Understood.wav",
+   "sha256": "57dd4e0bcb9148aa7b8766000f35d2733f250464deb5b95f05f8b5eb0a39aa19",
+   "seconds": 0.6,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "That sounds nice.",
+   "clip": "clips/prefix/whole/That_sounds_nice.wav",
+   "sha256": "c51e2cfd28bbf556159a7287940c431333f59863936b575354dc9ca3514bd3ff",
+   "seconds": 1.08,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Perfect.",
+   "clip": "clips/prefix/whole/Perfect.wav",
+   "sha256": "4e861b69ea8676eda6402c940b6f07eb3e2f7259e05e0893da27c0e407d4dd34",
+   "seconds": 0.36,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hey there!",
+   "clip": "clips/prefix/whole/Hey_there.wav",
+   "sha256": "5681628d5a41f0f0675b74fb0d34102c2cd4df8d9b4428bfe0df8fbc9fc2dad0",
+   "seconds": 0.44,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Oh, hi!",
+   "clip": "clips/prefix/whole/Oh_hi.wav",
+   "sha256": "41a8b930d6769346d7f844053a5e791eaa0ce9ea71dacecf8854ac8ec802f4aa",
+   "seconds": 1.08,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hello there!",
+   "clip": "clips/prefix/whole/Hello_there.wav",
+   "sha256": "9b00294d8b461e31b861a1a803a479185b16d72200d003278e119e4c1b8cfc23",
+   "seconds": 0.7,
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Hey, hi!",
+   "clip": "clips/prefix/whole/Hey_hi.wav",
+   "sha256": "35d7fb0d85f47b2ece8ee97a636974475a817b50cf4dd83a83450f1bbf16562f",
+   "seconds": 0.8,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Oh, really?",
+   "clip": "clips/prefix/whole/Oh_really.wav",
+   "sha256": "3d124f4e7f0c820bd3c4f847af8ca8d5a2aef7b83458537836813ae48a12d94e",
+   "seconds": 1.3,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Really?",
+   "clip": "clips/prefix/whole/Really.wav",
+   "sha256": "0d53f45ca9da164a86591e1a4abcdbbb267abd7e1f87f64887433756baa86c03",
+   "seconds": 0.42,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Okay,",
+   "clip": "clips/prefix/cut/Okay.wav",
+   "sha256": "43c4d303652174aa524a807b8dabb17e373616eab82e4b7a9582e4d0f3c1a9ad",
+   "seconds": 0.48,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "one moment.",
+     "let me see."
+    ]
+   }
+  },
+  {
+   "text": "Yes,",
+   "clip": "clips/prefix/cut/Yes.wav",
+   "sha256": "8dd4377f0e028e246a370b3ba4fbcdaff5339992b32063ce0454e217cf400782",
+   "seconds": 0.63,
+   "render": {
+    "seed": 7,
+    "carrier": "of course.",
+    "carriers": [
+     "of course.",
+     "let me check that.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "Sure,",
+   "clip": "clips/prefix/cut/Sure.wav",
+   "sha256": "2330c87a3742ef97fa8f6993aaf2c2c158625c430cd169b1432d4e1012bf24e0",
+   "seconds": 0.54,
+   "render": {
+    "seed": 7,
+    "carrier": "one moment.",
+    "carriers": [
+     "one moment.",
+     "let me check that.",
+     "let me see."
+    ]
+   }
+  },
+  {
+   "text": "Alright,",
+   "clip": "clips/prefix/cut/Alright.wav",
+   "sha256": "16b0eaed77750659090c1c0e6cb458f94a8e8ace989de563bac095d9eed0e5c5",
+   "seconds": 1.02,
+   "render": {
+    "seed": 7,
+    "carrier": "one moment.",
+    "carriers": [
+     "let me see.",
+     "let me check that.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "So,",
+   "clip": "clips/prefix/cut/So.wav",
+   "sha256": "58263cf76d91a543212dc2e70f2c016f223c41353e47feafcd5f1c06a7bccbd7",
+   "seconds": 0.42,
+   "render": {
+    "seed": 7,
+    "carrier": "that sounds good.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "You know,",
+   "clip": "clips/prefix/cut/You_know.wav",
+   "sha256": "dbac1ecac646c9c15b4e63da62b846bc8db102a8c542c9d365f4ca726d9dfea9",
+   "seconds": 0.41,
+   "render": {
+    "seed": 8,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "I mean,",
+   "clip": "clips/prefix/cut/I_mean.wav",
+   "sha256": "bb1e340da2e03d4001cd9294224d96408ba821cf9a25044c1c57905c16b78646",
+   "seconds": 0.52,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Actually,",
+   "clip": "clips/prefix/cut/Actually.wav",
+   "sha256": "418dfb905c476dcf38a26741be7c52720678730ce3f8103c1671ebd991527c42",
+   "seconds": 0.6,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Oh, well,",
+   "clip": "clips/prefix/cut/Oh_well.wav",
+   "sha256": "0531407f837683b423c28ce6eb23f47be1f74310065a5da47d8f82c35f34c7a1",
+   "seconds": 0.97,
+   "render": {
+    "seed": 7,
+    "carrier": "let me see.",
+    "carriers": [
+     "let me see.",
+     "one moment.",
+     "that happens."
+    ]
+   }
+  },
+  {
+   "text": "No,",
+   "clip": "clips/prefix/cut/No.wav",
+   "sha256": "ac600965897fbb103d24003a1e2d9343906f8ffa683ff322d00d4dd001bca788",
+   "seconds": 0.46,
+   "render": {
+    "seed": 7,
+    "carrier": "not really.",
+    "carriers": [
+     "not really.",
+     "not at the moment.",
+     "unfortunately not."
+    ]
+   }
+  },
+  {
+   "text": "Pretty good,",
+   "clip": "clips/prefix/cut/Pretty_good.wav",
+   "sha256": "9ab474705b541de139e59c7144424562f6e05f8ca09665b932dcbd47836b42ec",
+   "seconds": 0.59,
+   "render": {
+    "seed": 8,
+    "carrier": "thank you.",
+    "carriers": [
+     "thanks for asking.",
+     "thank you.",
+     "how about you?"
+    ]
+   }
+  },
+  {
+   "text": "Yeah,",
+   "clip": "clips/prefix/cut/Yeah.wav",
+   "sha256": "e32475fee5771a26cb1bb5995f537dfd07d23e41abd88b13a0ca5164b4066ec2",
+   "seconds": 0.45,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Absolutely,",
+   "clip": "clips/prefix/cut/Absolutely.wav",
+   "sha256": "3bad554ec86cc3ef9669356045e86a4efa1df502b2250c617d3c2362247cced9",
+   "seconds": 0.97,
+   "render": {
+    "seed": 7,
+    "carrier": "of course.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Certainly,",
+   "clip": "clips/prefix/cut/Certainly.wav",
+   "sha256": "ebab06ee595d87c259a56aa94ebe4615be846b75d4e46a028ae4a706a6bab909",
+   "seconds": 0.73,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "I can help with that.",
+     "let me check that.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "Understood,",
+   "clip": "clips/prefix/cut/Understood.wav",
+   "sha256": "a696d88e84ba074d124a856fc4877f171e890fd7ab2a53684bda262eaeaeb5d2",
+   "seconds": 0.87,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "one moment.",
+     "I can help with that."
+    ]
+   }
+  },
+  {
+   "text": "Oh, nice,",
+   "clip": "clips/prefix/cut/Oh_nice.wav",
+   "sha256": "6698ca77523e72aaf0668e55027364c54278a4c69eadde07c58360f6686708db",
+   "seconds": 0.88,
+   "render": {
+    "seed": 7,
+    "carrier": "that sounds good.",
+    "carriers": [
+     "that sounds good.",
+     "I like that.",
+     "tell me more."
+    ]
+   }
+  },
+  {
+   "text": "Perfect,",
+   "clip": "clips/prefix/cut/Perfect.wav",
+   "sha256": "315a50d8874727ff530b974439931b195de98f9b961c03031f22a1372921ad46",
+   "seconds": 0.53,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "thank you.",
+     "that works."
+    ]
+   }
+  },
+  {
+   "text": "I'm sorry,",
+   "clip": "clips/prefix/phrase/I_m_sorry.wav",
+   "sha256": "6fd6aba1918390afdc6aeba5e672c460612d7c38061aba3f7f7ea91af61d0b8b",
+   "seconds": 1.25,
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "but we are fully booked.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "You're welcome.",
+   "clip": "clips/prefix/phrase/You_re_welcome.wav",
+   "sha256": "f311570a5f100d4b7a12cbf05d6a7764b4d18e47e309079535a2df5e65137fd1",
+   "seconds": 0.92,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "You're welcome!",
+   "clip": "clips/prefix/phrase/You_re_welcome_1.wav",
+   "sha256": "0fb689ffa733ff1c77a63a6618dbb5ef676a1dcd86a96577582d1e6f85a45ea8",
+   "seconds": 0.78,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "You're welcome,",
+   "clip": "clips/prefix/phrase/You_re_welcome_2.wav",
+   "sha256": "32ccf703b703c3d9d9b42c6ccf52c4e6afea71563a83e9ced1ed2a5094d8a25b",
+   "seconds": 0.83,
+   "render": {
+    "seed": 7,
+    "carrier": "have a nice day.",
+    "carriers": [
+     "have a nice day.",
+     "enjoy your stay.",
+     "goodbye."
+    ]
+   }
+  },
+  {
+   "text": "No problem,",
+   "clip": "clips/prefix/phrase/No_problem.wav",
+   "sha256": "8449b4782fbc5c114d995f60ba38e88ae9de9b11680977a6b5f506e814e31a58",
+   "seconds": 0.85,
+   "render": {
+    "seed": 7,
+    "carrier": "one moment.",
+    "carriers": [
+     "one moment.",
+     "let me check that.",
+     "of course."
+    ]
+   }
+  },
+  {
+   "text": "Good morning.",
+   "clip": "clips/prefix/phrase/Good_morning.wav",
+   "sha256": "adce71bc3db9473134eb8bcdc7eedc053af1310b88958c27ad6486874d9f7940",
+   "seconds": 0.56,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Good evening.",
+   "clip": "clips/prefix/phrase/Good_evening.wav",
+   "sha256": "9192e478139efb32a6d98a746742be59b13e7d75953dc8f3a22b2742ec5dc273",
+   "seconds": 0.62,
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "No problem.",
+   "clip": "clips/prefix/phrase/No_problem_1.wav",
+   "sha256": "1eb7236d9f5893f35159c6316f15def1c8ec89234181dd4a461bda8da15d5632",
+   "seconds": 0.72,
+   "render": {
+    "seed": 7
+   }
+  }
+ ],
+ "first_words": {
+  "We": [
+   {
+    "form": "We, um...",
+    "clip": "clips/first_word/We_1.wav",
+    "sha256": "15fe8b3fc1a5c46ede6f5914e2b5bc8e0d317a76ad4dff51b1f8981dab55601a",
+    "seconds": 1.18,
+    "render": {
+     "seed": 10
+    }
+   },
+   {
+    "form": "We, uh...",
+    "clip": "clips/first_word/We_2.wav",
+    "sha256": "76d85ad5353ddaf936311f0d24aff3ee9cd49fc6b6527bdf5a41974433f3da62",
+    "seconds": 1.2,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "We, um...",
+    "clip": "clips/first_word/We_3.wav",
+    "sha256": "8968cdeb80d9f09aedc5b3443e8372c221e17b29070a42ae4b011bfd4460c63f",
+    "seconds": 1.54,
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "The": [
+   {
+    "form": "The... uh...",
+    "clip": "clips/first_word/The_1.wav",
+    "sha256": "1785261e2c5bcbeb49147eac64c29907c1d94dd9a3402bcbb54974867105a713",
+    "seconds": 0.96,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "The, um...",
+    "clip": "clips/first_word/The_2.wav",
+    "sha256": "e3f240c16f656e94ea4b0b47be40db97f37b43be5183f437f35613141e5724eb",
+    "seconds": 0.84,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "The, uh...",
+    "clip": "clips/first_word/The_3.wav",
+    "sha256": "437fd7064e0a9ef6f0edbfd9ad378924eabd7bacc634cf506f7308307545493c",
+    "seconds": 0.82,
+    "render": {
+     "seed": 7
+    }
+   }
+  ],
+  "They": [
+   {
+    "form": "They, um...",
+    "clip": "clips/first_word/They_1.wav",
+    "sha256": "cd6dfbc80849bf3b566e64df8cd44b8b7cf55f957789fee90cd165cecf939798",
+    "seconds": 1.02,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "They... uh...",
+    "clip": "clips/first_word/They_2.wav",
+    "sha256": "7587305e0e048764ce8ab1048cd20f8aca9b7117636cc8938cedfc8a1b9b1aa1",
+    "seconds": 0.92,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "They, um...",
+    "clip": "clips/first_word/They_3.wav",
+    "sha256": "5d9e4fe11541463cc43e0df63ebce58b85d90347ec89b575348b8f31a2122dd2",
+    "seconds": 0.66,
+    "render": {
+     "seed": 10
+    }
+   }
+  ],
+  "There's": [
+   {
+    "form": "There's, um...",
+    "clip": "clips/first_word/There_s_1.wav",
+    "sha256": "4a4a101d452f86062779f4196c6683c578e476cad306856675bc0bf7bd766a70",
+    "seconds": 1.54,
+    "render": {
+     "seed": 10
+    }
+   },
+   {
+    "form": "There's, uh...",
+    "clip": "clips/first_word/There_s_2.wav",
+    "sha256": "5654dfbb95eb809473e7d2b49a59060c84fd5a05356bf567f4a625ba861ac1ea",
+    "seconds": 1.22,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "There's, um...",
+    "clip": "clips/first_word/There_s_3.wav",
+    "sha256": "3c9fe90fb82a4c69228c409ce9d224857903b34ce44d45e25cb78761278bd408",
+    "seconds": 0.82,
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "I'm": [
+   {
+    "form": "I'm, um...",
+    "clip": "clips/first_word/I_m_1.wav",
+    "sha256": "8b90baa296f40d51943057e402cb6ab67d42196f9ba542701fa77de040d72ea6",
+    "seconds": 1.12,
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "I'm, uh...",
+    "clip": "clips/first_word/I_m_2.wav",
+    "sha256": "4d914426be12ad70cca747fed97f30373b8df951eddf5784337a93ed4d975fc4",
+    "seconds": 1.14,
+    "render": {
+     "seed": 10
+    }
+   },
+   {
+    "form": "I'm, um...",
+    "clip": "clips/first_word/I_m_3.wav",
+    "sha256": "ae0ace5ef242a943d794de12d701cf75962dfda4db940b3bdf4a311209ac317f",
+    "seconds": 0.78,
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "I": [
+   {
+    "form": "I, um...",
+    "clip": "clips/first_word/I_1.wav",
+    "sha256": "9f9abf33c7866d5852cc5f7892bc17fd473353d4e8cb1eec0821fbbe6adeb350",
+    "seconds": 0.86,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "I, uh...",
+    "clip": "clips/first_word/I_2.wav",
+    "sha256": "b1304b672e2f277b66c8da6306f9e9e605ef1fbd117a71c52648a6df3757dd0f",
+    "seconds": 1.24,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "I, um...",
+    "clip": "clips/first_word/I_3.wav",
+    "sha256": "72819580c5551ba7a572a3b273b09b5f1273f430c3f1d0169bdb5abd33c7fd34",
+    "seconds": 0.82,
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "I'd": [
+   {
+    "form": "I'd, uh...",
+    "clip": "clips/first_word/I_d_1.wav",
+    "sha256": "0a4873b097f365e09431d4dc55233dba2313d8e4141e3fdd8e3f0a69cac899fc",
+    "seconds": 1.06,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "I'd, um...",
+    "clip": "clips/first_word/I_d_2.wav",
+    "sha256": "1e45ebb964c089cd56071109050cc7453676878e2288043fb41822c7186010cb",
+    "seconds": 0.96,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "I'd, uh...",
+    "clip": "clips/first_word/I_d_3.wav",
+    "sha256": "1ff9899ea50230876c17eed43575c6800f7a26034289eba588de0662fec90c0f",
+    "seconds": 1.0,
+    "render": {
+     "seed": 7
+    }
+   }
+  ],
+  "Would": [
+   {
+    "form": "Would, um...",
+    "clip": "clips/first_word/Would_1.wav",
+    "sha256": "5497b4c66abd8b0cc1309d12f9e04c82930b2b55a7e0ee7b55d7de0993250590",
+    "seconds": 1.08,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "Would, uh...",
+    "clip": "clips/first_word/Would_2.wav",
+    "sha256": "fd66276fcc1883140f88ec1a2da002ba4075fb8ac93168e2a822e93b9d4e2e53",
+    "seconds": 0.76,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "Would, um...",
+    "clip": "clips/first_word/Would_3.wav",
+    "sha256": "c8c7d5f798d43a9d28aaa32f7a5e74e57630fc0c1b49d550b0fdb9a3081cbe98",
+    "seconds": 0.84,
+    "render": {
+     "seed": 11
+    }
+   }
+  ],
+  "No": [
+   {
+    "form": "No, uh...",
+    "clip": "clips/first_word/No_1.wav",
+    "sha256": "680648b056456f0c2ef7808f1552f0fbf971bf2a939edec02b5c5552fa4260e1",
+    "seconds": 1.12,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "No, um...",
+    "clip": "clips/first_word/No_2.wav",
+    "sha256": "80ef63cacd1b507cf4cb7b6af359310684799d49e41bf631a388925e6ad41b92",
+    "seconds": 1.02,
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "No, um...",
+    "clip": "clips/first_word/No_3.wav",
+    "sha256": "d4717febb94f29fc9cc15b6e5e21fca5451e08ec64137742a6730fd96d293262",
+    "seconds": 0.96,
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "You're": [
+   {
+    "form": "You're, um...",
+    "clip": "clips/first_word/You_re_1.wav",
+    "sha256": "90a679e219292d0b2801826813bde4d0faa1ce5fbb2a6ecb888c16657103934e",
+    "seconds": 0.84,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "You're, uh...",
+    "clip": "clips/first_word/You_re_2.wav",
+    "sha256": "a5b203199ec587f3ad0f5a939b4493c85b26c3613a0426bac161ddc0978a78fe",
+    "seconds": 1.02,
+    "render": {
+     "seed": 10
+    }
+   }
+  ],
+  "Good": [
+   {
+    "form": "Good, um...",
+    "clip": "clips/first_word/Good_1.wav",
+    "sha256": "82d72169d9b1920061bb94eff1fad098cf23af7ee8dc93e34d3740784e3af32e",
+    "seconds": 1.08,
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "Good, um...",
+    "clip": "clips/first_word/Good_2.wav",
+    "sha256": "389f851a29131fc1b98d838ba6424414bf225d8f0453b49c1f73f8d844c86c73",
+    "seconds": 1.36,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "Good, uh...",
+    "clip": "clips/first_word/Good_3.wav",
+    "sha256": "cba2359d6e76a96bcc1573a1c8b8460626d982397519ac6c260c6a328aa881a0",
+    "seconds": 1.02,
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "Could": [
+   {
+    "form": "Could, um...",
+    "clip": "clips/first_word/Could_1.wav",
+    "sha256": "89a69a36f6049a282e8a9d35785444c0eea1f7e7b9752f3911ce051be268729e",
+    "seconds": 1.1,
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "Could, um...",
+    "clip": "clips/first_word/Could_2.wav",
+    "sha256": "26d7ec84bd38915709aa3d7b0e6658c6d0dcec95ab6089bebed45306c0b4aa00",
+    "seconds": 1.3,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "Could, um...",
+    "clip": "clips/first_word/Could_3.wav",
+    "sha256": "f25e1282dc67c611a4c0087d51802489626f9b8c48e90afd0c47a81d4f4cdc36",
+    "seconds": 1.38,
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "What": [
+   {
+    "form": "What, um...",
+    "clip": "clips/first_word/What_1.wav",
+    "sha256": "a81ea3b58fa5eb9a1e33254feb95fea9eb7944986e5a08f18e81e638534a113b",
+    "seconds": 1.18,
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "What, um...",
+    "clip": "clips/first_word/What_2.wav",
+    "sha256": "51ad050d84d7cd155cd111e20946a9233a6aab17497710bbb072db4e731ac43d",
+    "seconds": 1.08,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "What, uh...",
+    "clip": "clips/first_word/What_3.wav",
+    "sha256": "91032515597c5338256d35a45353ca94343849c15928daa2609387caa9f5adcc",
+    "seconds": 1.02,
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "My": [
+   {
+    "form": "My, um...",
+    "clip": "clips/first_word/My_1.wav",
+    "sha256": "b2badf52f2ba6c569d31bdeb24d9fdf5630ed231d5ad21f2a7c5669a69861f6b",
+    "seconds": 0.82,
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "My, uh...",
+    "clip": "clips/first_word/My_2.wav",
+    "sha256": "8c520fd2f6a44adf8aa3a026fbcc9d6aadc0e3b30a8acf194f798ae1ff4c9ef0",
+    "seconds": 1.2,
+    "render": {
+     "seed": 10
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+Organic Prefix Pre-play (OPP)
+Copyright 2026 Lior Boord
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components used by this repository or by the system it describes. None of them is redistributed here unless
+stated. Each entry gives its licence as stated by its authors; entries marked "to confirm" are checked before release.
+
+MiniCPM-o 4.5 (openbmb/MiniCPM-o-4_5), the spoken language model
+  Code and model weights: Apache-2.0. Not redistributed; the adapter pins revision d59117d.
+  Its speech decoder builds on CosyVoice2 (Apache-2.0).
+  The clips in opp_minicpmo/clips/ are rendered by this model with its bundled English reference voice.
+  The provenance of that reference voice: to confirm.
+
+SpokenWOZ, the test calls
+  CC BY-NC 4.0. Not redistributed: this repository holds no SpokenWOZ audio or transcripts. results/ refers to the
+  calls by id, with each caller turn's cut times and checksums, and holds measurements of the replayed calls: timings,
+  seeds and judge ratings. The demo videos embedded in README.md play one SpokenWOZ caller turn as recorded.
+
+Silero VAD, voice activity detection
+  MIT: to confirm.
+
+Smart Turn v3.2, turn-completion model
+  Licence: to confirm.
+
+Whisper large-v3-turbo (OpenAI), speech recognition for checking clips and scoring
+  MIT.

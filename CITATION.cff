@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "Organic Prefix Pre-play (OPP)"
+type: software
+authors:
+  - family-names: Boord
+    given-names: Lior
+  - family-names: Malamud
+    given-names: Uri
+  - family-names: Or
+    given-names: Barak
+license: Apache-2.0
+repository-code: "https://github.com/liorboord/OPP"
+preferred-citation:
+  type: article
+  title: "Organic Prefix Pre-play: Masking Spoken Language Model Latency with the Response's Own First Words"
+  authors:
+    - family-names: Boord
+      given-names: Lior
+    - family-names: Malamud
+      given-names: Uri
+    - family-names: Or
+      given-names: Barak
+  year: 2026

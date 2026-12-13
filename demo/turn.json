@@ -1,0 +1,8 @@
+{
+ "about": "One SpokenWOZ caller turn (the caller's own recording, not part of the frozen test set) replayed in real time to MiniCPM-o 4.5 on one A100, in two calls: with OPP and without it (baseline). The caller audio is the same file in both calls and the response came out word for word the same. The caller's words are not given: the repository holds no SpokenWOZ transcripts. Times are in ms from the moment the caller was last heard, as the call page logged them: when each part of the agent's audio was started. make_video.py draws each part from when it is audible.",
+ "model": "MiniCPM-o 4.5",
+ "response": "Of course, I'd be happy to help you find a great restaurant. What kind of cuisine are you in the mood for?",
+ "catalog": ["Okay.", "Sure,", "Got it.", "Yes,", "Of course.", "Right.", "Great.", "Hi there!", "Certainly,", "Absolutely.", "Hello!", "Okay, so", "Sure thing.", "I see."],
+ "opp": {"detect_ms": 255, "read": "Of course, I", "read_ms": 162, "clip": "Of course.", "clip_start_ms": 598, "clip_ms": 690, "live_start_ms": 1760, "live_ms": 5270},
+ "baseline": {"detect_ms": 245, "live_start_ms": 1378, "live_ms": 6400}
+}

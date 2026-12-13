@@ -1,0 +1,85 @@
+"""The first speakable unit of a response: where step 1 stops reading.
+
+Step 1 reads the response one text token at a time and stops one token after the response's first speakable unit has closed
+(reader.unit_closed). A unit is the response's first chunk up to a phrase boundary, with a leading interjection merged into the
+chunk after it ("Oh, I see."), a receipt pair kept whole ("Okay, got it."), and a leading vocative or discourse marker skipped.
+
+This is the rule the paper's test run used, ported unchanged from the development code. Only names were changed, and the
+words it needs moved to opp/languages/<code>/language.json ("unit"). FAMILIES is needed only by the vocative check: a capitalised
+single word followed by a comma is a vocative ("Maria,") unless it matches one of these lexical patterns."""
+import re
+
+from opp import language
+
+_W = language.load()['unit']
+
+# ------------------------------------------------------------------------------------------------ segmentation
+INTERJ = set(_W['interjections'])
+HESIT = set(_W['hesitations'])
+RECEIPT_WORDS = set(_W['receipt_words'])
+CONTRACTIONS = [(f' {a} ', f' {b} ') for a, b in _W['contractions']]   # in order: the long form, then the short one
+SHORT_RECEIPTS = set(_W['short_receipts'])
+NEVER_VOCATIVE = tuple(_W['never_vocative'])
+DISCOURSE_MARKERS = tuple(_W['discourse_markers'])
+FAMILIES = [tuple(f) for f in _W['families']]   # (canonical family, regex on core): first match wins
+CHUNK = re.compile(r'(?:[^,.!?;:—…]|[,.:](?=\d))+(?:[,.!?;:—…]+|$)')   # 1,250 / 10:30 / $1.00 stay whole
+
+def words(s): return re.findall(r"[a-z0-9']+", s.lower().replace('’', "'"))
+
+def canon(s):
+    s = ' ' + ' '.join(words(s)) + ' '
+    for a, b in CONTRACTIONS:
+        s = s.replace(a, b)
+    return s.strip()
+
+def chunks(text):
+    out = []
+    for m in CHUNK.finditer(text):
+        seg = m.group(0)
+        if seg.strip(): out.append((m.start() + len(seg) - len(seg.lstrip()), m.end(), seg.strip()))
+    return out
+
+def is_short_receipt(c):
+    return c in SHORT_RECEIPTS
+
+def first_unit(text):
+    """The first independently speakable unit -> dict(start, end, unit, marker, core, flags)."""
+    t = text.strip()
+    if not t: return dict(start=0, end=0, unit='', marker='', core='', flags=['empty'])
+    if '<think>' in t or '</think>' in t: return dict(start=0, end=0, unit='', marker='', core='', flags=['invalid_think_leak'])
+    ch = chunks(text)
+    if not ch: return dict(start=0, end=len(text), unit=text.strip(), marker='', core=canon(text), flags=['no_chunks'])
+    flags = []
+    # a leading vocative ("Mom,", "Trina,") or discourse marker ("By the way,") is skipped like an interjection
+    lead = 0
+    while lead < min(2, len(ch) - 1):
+        c = ch[lead][2]; w = words(c)
+        voc = (c.endswith(',') and len(w) == 1 and c[:1].isupper() and w[0] not in INTERJ and w[0] not in RECEIPT_WORDS
+               and not any(re.match(rx, canon(c)) for _, rx in FAMILIES) and w[0] not in NEVER_VOCATIVE)
+        disc = canon(c) in DISCOURSE_MARKERS
+        if voc or disc:
+            flags.append('vocative_skipped' if voc else 'discourse_marker_skipped'); lead += 1
+        else: break
+    if lead:
+        ch = ch[lead:]
+    s0, e0, c0 = ch[0]; w0 = words(c0)
+    first_is_interj = 1 <= len(w0) <= 2 and all(w in INTERJ for w in w0)
+    if first_is_interj and len(ch) > 2:   # "Oh, Trina, that's wonderful!": interjection then vocative
+        c1 = ch[1][2]; w1 = words(c1)
+        if c1.endswith(',') and len(w1) == 1 and c1[:1].isupper() and w1[0] not in RECEIPT_WORDS:
+            flags.append('vocative_skipped'); ch = [ch[0]] + ch[2:]
+    if w0 and w0[0] in HESIT: flags.append('hesitation')
+    if first_is_interj and len(ch) > 1:
+        s1, e1, c1 = ch[1]; w1 = words(c1)
+        ends_sentence = c1.rstrip()[-1:] in '.!?'
+        if len(w1) <= 3 or (len(w1) <= 6 and ends_sentence):
+            return dict(start=s0, end=e1, unit=text[s0:e1].strip(), marker=' '.join(w0), core=canon(c1), flags=flags + ['marker_merged'])
+        return dict(start=s0, end=e0, unit=text[s0:e0].strip(), marker=' '.join(w0), core='', flags=flags + ['marker_only'],
+                    next_head=' '.join(w1[:6]))
+    if first_is_interj:   # the whole response is an interjection
+        return dict(start=s0, end=e0, unit=text[s0:e0].strip(), marker=' '.join(w0), core='', flags=flags + ['marker_only'])
+    c0c = canon(c0)
+    if c0c in RECEIPT_WORDS and len(ch) > 1 and is_short_receipt(canon(ch[1][2])):   # "OK, got it" / "Yes, of course"
+        return dict(start=s0, end=ch[1][1], unit=text[s0:ch[1][1]].strip(), marker='', core=c0c + ' ' + canon(ch[1][2]), flags=flags + ['receipt_pair'])
+    return dict(start=s0, end=e0, unit=text[s0:e0].strip(), marker='', core=c0c, flags=flags)
+
