@@ -3,7 +3,7 @@
 Code for the paper:
 
 > **Organic Prefix Pre-play: Masking Spoken Language Model Latency with the Response's Own First Words**<br>
-> Lior Boord, Uri Malamud, and Barak Or<br>
+> Lior Boord, Uri Malamud and Barak Or<br>
 > *Paper: [link to come](#)* · *Citation: `CITATION.cff`*
 
 ## Overview
