@@ -24,6 +24,7 @@ class Plan:
     read: dict
     prefill: str = None
     forced_ids: list = field(default_factory=list)
+    clip_path: str = None           # the clip's audio file, handed to respond (catalog.clip_path)
     retry_if_empty: bool = False
 
 
@@ -38,6 +39,7 @@ def plan_turn(adapter, catalog, rotation, call, seed=None, cfg=OPP):
     plan = Plan(s, r)
     if s.form != sel.NONE:
         plan.prefill = resume.model_text(s.played) if cfg['comma_in_prefill'] else s.played
+        plan.clip_path = catalog.clip_path(s.clip) if s.clip is not None else None
         if cfg['continue_from_read']:
             plan.forced_ids = resume.continuation_after(r['ids'], s.played, adapter.decode, adapter.unforceable_ids)['ids']
         plan.retry_if_empty = cfg['retry_if_empty'] and bool(resume.words_after(r['text'], s.played))
@@ -54,7 +56,7 @@ def speak(adapter, plan, call, on_audio, seed=None, cancelled=lambda: False):
         texts.append(text); on_audio(audio, text)
     def gen(with_history):
         texts.clear()
-        return adapter.respond(plan.prefill, plan.forced_ids, history=call.history if with_history else ())
+        return adapter.respond(plan.prefill, plan.forced_ids, history=call.history if with_history else (), clip=plan.clip_path)
     adapter.start_response(seed)
     outcome, _ = resume.live_voice(gen, chunk, cancelled, adapter.rollback, plan.selection.form != sel.NONE, plan.retry_if_empty)
     said = resume.joined(plan.prefill, ''.join(texts))

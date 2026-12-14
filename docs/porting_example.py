@@ -6,7 +6,8 @@ It shows what an adapter must provide (opp.model.Adapter) and what OPP does with
   respond   step 3 starts the response after the played words, forcing the tokens step 1 read past them
 
 A real port replaces ScriptedModel with calls into the model: read = the language model's next-token loop on the live context,
-rolled back afterwards; respond = the model's own generation with a text prefix and forced first tokens. See docs/porting.md.
+rolled back afterwards; respond = the model's own generation with a text prefix and forced first tokens (and, for a model that
+must hear the played words, the clip that played: respond's clip argument). See docs/porting.md.
 
     python docs/porting_example.py
 """
@@ -68,8 +69,9 @@ class ScriptedModel(Adapter):
         try: yield step
         finally: del self.context[n0:]
 
-    # step 3: the response after the played words, starting with the forced tokens
-    def respond(self, prefill=None, forced_ids=(), history=()):
+    # step 3: the response after the played words, starting with the forced tokens. clip (the played clip's audio file) is
+    # ignored: this model takes the played words as text, as MiniCPM-o does
+    def respond(self, prefill=None, forced_ids=(), history=(), clip=None):
         script = self.responses[self.turn]
         k = 0
         if prefill:
