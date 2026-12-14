@@ -1,0 +1,1319 @@
+{
+ "catalog": "languages/en_US/domains/booking/catalog.json",
+ "catalog_version": "2026-11-24.1",
+ "voice": "Step-Audio 2 mini's bundled default female voice (assets/default_female.wav in its code repository), as the decoder's prompt_wav",
+ "about": "Step-Audio 2 mini's clips of the booking catalog: a recording plan, not yet rendered. For each prefix and first-word form, the file (relative to this directory) and how to render it: the same seeds and carriers as MiniCPM-o's recording (opp_minicpmo/clips.json), with no sha256 until a render records one (render_clips.py --record). The WAVs are rendered locally and not distributed.",
+ "prefixes": [
+  {
+   "text": "Hmm...",
+   "clip": "clips/prefix/whole/Hmm.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Okay...",
+   "clip": "clips/prefix/whole/Okay.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, okay...",
+   "clip": "clips/prefix/whole/Hmm_okay.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh,",
+   "clip": "clips/prefix/whole/Oh.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm,",
+   "clip": "clips/prefix/whole/Hmm_1.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Well,",
+   "clip": "clips/prefix/whole/Well.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Wow,",
+   "clip": "clips/prefix/whole/Wow.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ah,",
+   "clip": "clips/prefix/whole/Ah.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Mm-hmm.",
+   "clip": "clips/prefix/whole/Mm_hmm.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Uh-huh.",
+   "clip": "clips/prefix/whole/Uh_huh.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Right.",
+   "clip": "clips/prefix/whole/Right.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "I see.",
+   "clip": "clips/prefix/whole/I_see.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Right,",
+   "clip": "clips/prefix/whole/Right_1.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, that's a good question.",
+   "clip": "clips/prefix/whole/Oh_that_s_a_good_question.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, let me think about that.",
+   "clip": "clips/prefix/whole/Hmm_let_me_think_about_that.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh wow, that sounds great.",
+   "clip": "clips/prefix/whole/Oh_wow_that_sounds_great.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh no, I'm sorry to hear that.",
+   "clip": "clips/prefix/whole/Oh_no_I_m_sorry_to_hear_that.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, I see what you mean.",
+   "clip": "clips/prefix/whole/Hmm_I_see_what_you_mean.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Right, that makes sense.",
+   "clip": "clips/prefix/whole/Right_that_makes_sense.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Okay, got it.",
+   "clip": "clips/prefix/whole/Okay_got_it.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, interesting.",
+   "clip": "clips/prefix/whole/Oh_interesting.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Well, it depends.",
+   "clip": "clips/prefix/whole/Well_it_depends.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, fair point.",
+   "clip": "clips/prefix/whole/Hmm_fair_point.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, nice.",
+   "clip": "clips/prefix/whole/Oh_nice.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Sure, happy to help.",
+   "clip": "clips/prefix/whole/Sure_happy_to_help.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ah, okay, I see.",
+   "clip": "clips/prefix/whole/Ah_okay_I_see.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hi there!",
+   "clip": "clips/prefix/whole/Hi_there.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, hello!",
+   "clip": "clips/prefix/whole/Oh_hello.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, let me think.",
+   "clip": "clips/prefix/whole/Hmm_let_me_think.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ah, okay...",
+   "clip": "clips/prefix/whole/Ah_okay.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Mm-hmm... right.",
+   "clip": "clips/prefix/whole/Mm_hmm_right.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh? Mm...",
+   "clip": "clips/prefix/whole/Oh_Mm.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ooh... really?",
+   "clip": "clips/prefix/whole/Ooh_really.wav",
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Aww...",
+   "clip": "clips/prefix/whole/Aww.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, that's nice.",
+   "clip": "clips/prefix/whole/Oh_that_s_nice.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hahaha...",
+   "clip": "clips/prefix/whole/Hahaha.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Ha!",
+   "clip": "clips/prefix/whole/Ha.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Okay.",
+   "clip": "clips/prefix/whole/Okay_1.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Uh,",
+   "clip": "clips/prefix/whole/Uh.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Um,",
+   "clip": "clips/prefix/whole/Um.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hmm, well,",
+   "clip": "clips/prefix/whole/Hmm_well.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Let's see,",
+   "clip": "clips/prefix/whole/Let_s_see.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Yes.",
+   "clip": "clips/prefix/whole/Yes.wav",
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Sure.",
+   "clip": "clips/prefix/whole/Sure.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Of course.",
+   "clip": "clips/prefix/whole/Of_course.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Yeah, okay.",
+   "clip": "clips/prefix/whole/Yeah_okay.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Absolutely.",
+   "clip": "clips/prefix/whole/Absolutely.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Sure thing.",
+   "clip": "clips/prefix/whole/Sure_thing.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "I understand.",
+   "clip": "clips/prefix/whole/I_understand.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, I see.",
+   "clip": "clips/prefix/whole/Oh_I_see.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Got it.",
+   "clip": "clips/prefix/whole/Got_it.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "That's great.",
+   "clip": "clips/prefix/whole/That_s_great.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Great.",
+   "clip": "clips/prefix/whole/Great.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "That's good.",
+   "clip": "clips/prefix/whole/That_s_good.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Nice.",
+   "clip": "clips/prefix/whole/Nice.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Cool.",
+   "clip": "clips/prefix/whole/Cool.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Oh, that's great.",
+   "clip": "clips/prefix/whole/Oh_that_s_great.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "Hi!",
+   "clip": "clips/prefix/whole/Hi.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hey!",
+   "clip": "clips/prefix/whole/Hey.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hello!",
+   "clip": "clips/prefix/whole/Hello.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Mm,",
+   "clip": "clips/prefix/whole/Mm.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Well, let's see.",
+   "clip": "clips/prefix/whole/Well_let_s_see.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Well, okay.",
+   "clip": "clips/prefix/whole/Well_okay.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Okay, well,",
+   "clip": "clips/prefix/whole/Okay_well.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Ah, well,",
+   "clip": "clips/prefix/whole/Ah_well.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Mm, well,",
+   "clip": "clips/prefix/whole/Mm_well.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Well, hmm.",
+   "clip": "clips/prefix/whole/Well_hmm.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hmm, okay.",
+   "clip": "clips/prefix/whole/Hmm_okay_1.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Sure, so",
+   "clip": "clips/prefix/whole/Sure_so.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Yeah, so",
+   "clip": "clips/prefix/whole/Yeah_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Right, so",
+   "clip": "clips/prefix/whole/Right_so.wav",
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Of course, so",
+   "clip": "clips/prefix/whole/Of_course_so.wav",
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Sure thing, so",
+   "clip": "clips/prefix/whole/Sure_thing_so.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "I see, so",
+   "clip": "clips/prefix/whole/I_see_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Okay, so",
+   "clip": "clips/prefix/whole/Okay_so.wav",
+   "render": {
+    "seed": null
+   }
+  },
+  {
+   "text": "I understand, so",
+   "clip": "clips/prefix/whole/I_understand_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Oh, I see, so",
+   "clip": "clips/prefix/whole/Oh_I_see_so.wav",
+   "render": {
+    "seed": 10
+   }
+  },
+  {
+   "text": "Got it, so",
+   "clip": "clips/prefix/whole/Got_it_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Oh, okay, so",
+   "clip": "clips/prefix/whole/Oh_okay_so.wav",
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Mm-hmm, so",
+   "clip": "clips/prefix/whole/Mm_hmm_so.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Ah, okay, so",
+   "clip": "clips/prefix/whole/Ah_okay_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Great, so",
+   "clip": "clips/prefix/whole/Great_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Cool, so",
+   "clip": "clips/prefix/whole/Cool_so.wav",
+   "render": {
+    "seed": 11
+   }
+  },
+  {
+   "text": "Nice, so",
+   "clip": "clips/prefix/whole/Nice_so.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "That's great, so",
+   "clip": "clips/prefix/whole/That_s_great_so.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "That's good, so",
+   "clip": "clips/prefix/whole/That_s_good_so.wav",
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Oh, that's great, so",
+   "clip": "clips/prefix/whole/Oh_that_s_great_so.wav",
+   "render": {
+    "seed": 9
+   }
+  },
+  {
+   "text": "Awesome, so",
+   "clip": "clips/prefix/whole/Awesome_so.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "No, not really.",
+   "clip": "clips/prefix/whole/No_not_really.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hey, not much.",
+   "clip": "clips/prefix/whole/Hey_not_much.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Certainly.",
+   "clip": "clips/prefix/whole/Certainly.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Understood.",
+   "clip": "clips/prefix/whole/Understood.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "That sounds nice.",
+   "clip": "clips/prefix/whole/That_sounds_nice.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Perfect.",
+   "clip": "clips/prefix/whole/Perfect.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hey there!",
+   "clip": "clips/prefix/whole/Hey_there.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Oh, hi!",
+   "clip": "clips/prefix/whole/Oh_hi.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Hello there!",
+   "clip": "clips/prefix/whole/Hello_there.wav",
+   "render": {
+    "seed": 8
+   }
+  },
+  {
+   "text": "Hey, hi!",
+   "clip": "clips/prefix/whole/Hey_hi.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Oh, really?",
+   "clip": "clips/prefix/whole/Oh_really.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Really?",
+   "clip": "clips/prefix/whole/Really.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Okay,",
+   "clip": "clips/prefix/cut/Okay.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "one moment.",
+     "let me see."
+    ]
+   }
+  },
+  {
+   "text": "Yes,",
+   "clip": "clips/prefix/cut/Yes.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "of course.",
+    "carriers": [
+     "of course.",
+     "let me check that.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "Sure,",
+   "clip": "clips/prefix/cut/Sure.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "one moment.",
+    "carriers": [
+     "one moment.",
+     "let me check that.",
+     "let me see."
+    ]
+   }
+  },
+  {
+   "text": "Alright,",
+   "clip": "clips/prefix/cut/Alright.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "one moment.",
+    "carriers": [
+     "let me see.",
+     "let me check that.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "So,",
+   "clip": "clips/prefix/cut/So.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "that sounds good.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "You know,",
+   "clip": "clips/prefix/cut/You_know.wav",
+   "render": {
+    "seed": 8,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "I mean,",
+   "clip": "clips/prefix/cut/I_mean.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Actually,",
+   "clip": "clips/prefix/cut/Actually.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Oh, well,",
+   "clip": "clips/prefix/cut/Oh_well.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me see.",
+    "carriers": [
+     "let me see.",
+     "one moment.",
+     "that happens."
+    ]
+   }
+  },
+  {
+   "text": "No,",
+   "clip": "clips/prefix/cut/No.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "not really.",
+    "carriers": [
+     "not really.",
+     "not at the moment.",
+     "unfortunately not."
+    ]
+   }
+  },
+  {
+   "text": "Pretty good,",
+   "clip": "clips/prefix/cut/Pretty_good.wav",
+   "render": {
+    "seed": 8,
+    "carrier": "thank you.",
+    "carriers": [
+     "thanks for asking.",
+     "thank you.",
+     "how about you?"
+    ]
+   }
+  },
+  {
+   "text": "Yeah,",
+   "clip": "clips/prefix/cut/Yeah.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Absolutely,",
+   "clip": "clips/prefix/cut/Absolutely.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "of course.",
+    "carriers": [
+     "let me check that.",
+     "of course.",
+     "one moment.",
+     "that sounds good."
+    ]
+   }
+  },
+  {
+   "text": "Certainly,",
+   "clip": "clips/prefix/cut/Certainly.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "I can help with that.",
+     "let me check that.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "Understood,",
+   "clip": "clips/prefix/cut/Understood.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "one moment.",
+     "I can help with that."
+    ]
+   }
+  },
+  {
+   "text": "Oh, nice,",
+   "clip": "clips/prefix/cut/Oh_nice.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "that sounds good.",
+    "carriers": [
+     "that sounds good.",
+     "I like that.",
+     "tell me more."
+    ]
+   }
+  },
+  {
+   "text": "Perfect,",
+   "clip": "clips/prefix/cut/Perfect.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "thank you.",
+     "that works."
+    ]
+   }
+  },
+  {
+   "text": "I'm sorry,",
+   "clip": "clips/prefix/phrase/I_m_sorry.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "let me check that.",
+    "carriers": [
+     "let me check that.",
+     "but we are fully booked.",
+     "one moment."
+    ]
+   }
+  },
+  {
+   "text": "You're welcome.",
+   "clip": "clips/prefix/phrase/You_re_welcome.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "You're welcome!",
+   "clip": "clips/prefix/phrase/You_re_welcome_1.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "You're welcome,",
+   "clip": "clips/prefix/phrase/You_re_welcome_2.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "have a nice day.",
+    "carriers": [
+     "have a nice day.",
+     "enjoy your stay.",
+     "goodbye."
+    ]
+   }
+  },
+  {
+   "text": "No problem,",
+   "clip": "clips/prefix/phrase/No_problem.wav",
+   "render": {
+    "seed": 7,
+    "carrier": "one moment.",
+    "carriers": [
+     "one moment.",
+     "let me check that.",
+     "of course."
+    ]
+   }
+  },
+  {
+   "text": "Good morning.",
+   "clip": "clips/prefix/phrase/Good_morning.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "Good evening.",
+   "clip": "clips/prefix/phrase/Good_evening.wav",
+   "render": {
+    "seed": 7
+   }
+  },
+  {
+   "text": "No problem.",
+   "clip": "clips/prefix/phrase/No_problem_1.wav",
+   "render": {
+    "seed": 7
+   }
+  }
+ ],
+ "first_words": {
+  "We": [
+   {
+    "form": "We, um...",
+    "clip": "clips/first_word/We_1.wav",
+    "render": {
+     "seed": 10
+    }
+   },
+   {
+    "form": "We, uh...",
+    "clip": "clips/first_word/We_2.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "We, um...",
+    "clip": "clips/first_word/We_3.wav",
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "The": [
+   {
+    "form": "The... uh...",
+    "clip": "clips/first_word/The_1.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "The, um...",
+    "clip": "clips/first_word/The_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "The, uh...",
+    "clip": "clips/first_word/The_3.wav",
+    "render": {
+     "seed": 7
+    }
+   }
+  ],
+  "They": [
+   {
+    "form": "They, um...",
+    "clip": "clips/first_word/They_1.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "They... uh...",
+    "clip": "clips/first_word/They_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "They, um...",
+    "clip": "clips/first_word/They_3.wav",
+    "render": {
+     "seed": 10
+    }
+   }
+  ],
+  "There's": [
+   {
+    "form": "There's, um...",
+    "clip": "clips/first_word/There_s_1.wav",
+    "render": {
+     "seed": 10
+    }
+   },
+   {
+    "form": "There's, uh...",
+    "clip": "clips/first_word/There_s_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "There's, um...",
+    "clip": "clips/first_word/There_s_3.wav",
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "I'm": [
+   {
+    "form": "I'm, um...",
+    "clip": "clips/first_word/I_m_1.wav",
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "I'm, uh...",
+    "clip": "clips/first_word/I_m_2.wav",
+    "render": {
+     "seed": 10
+    }
+   },
+   {
+    "form": "I'm, um...",
+    "clip": "clips/first_word/I_m_3.wav",
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "I": [
+   {
+    "form": "I, um...",
+    "clip": "clips/first_word/I_1.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "I, uh...",
+    "clip": "clips/first_word/I_2.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "I, um...",
+    "clip": "clips/first_word/I_3.wav",
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "I'd": [
+   {
+    "form": "I'd, uh...",
+    "clip": "clips/first_word/I_d_1.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "I'd, um...",
+    "clip": "clips/first_word/I_d_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "I'd, uh...",
+    "clip": "clips/first_word/I_d_3.wav",
+    "render": {
+     "seed": 7
+    }
+   }
+  ],
+  "Would": [
+   {
+    "form": "Would, um...",
+    "clip": "clips/first_word/Would_1.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "Would, uh...",
+    "clip": "clips/first_word/Would_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "Would, um...",
+    "clip": "clips/first_word/Would_3.wav",
+    "render": {
+     "seed": 11
+    }
+   }
+  ],
+  "No": [
+   {
+    "form": "No, uh...",
+    "clip": "clips/first_word/No_1.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "No, um...",
+    "clip": "clips/first_word/No_2.wav",
+    "render": {
+     "seed": 9
+    }
+   },
+   {
+    "form": "No, um...",
+    "clip": "clips/first_word/No_3.wav",
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "You're": [
+   {
+    "form": "You're, um...",
+    "clip": "clips/first_word/You_re_1.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "You're, uh...",
+    "clip": "clips/first_word/You_re_2.wav",
+    "render": {
+     "seed": 10
+    }
+   }
+  ],
+  "Good": [
+   {
+    "form": "Good, um...",
+    "clip": "clips/first_word/Good_1.wav",
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "Good, um...",
+    "clip": "clips/first_word/Good_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "Good, uh...",
+    "clip": "clips/first_word/Good_3.wav",
+    "render": {
+     "seed": 8
+    }
+   }
+  ],
+  "Could": [
+   {
+    "form": "Could, um...",
+    "clip": "clips/first_word/Could_1.wav",
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "Could, um...",
+    "clip": "clips/first_word/Could_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "Could, um...",
+    "clip": "clips/first_word/Could_3.wav",
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "What": [
+   {
+    "form": "What, um...",
+    "clip": "clips/first_word/What_1.wav",
+    "render": {
+     "seed": 7
+    }
+   },
+   {
+    "form": "What, um...",
+    "clip": "clips/first_word/What_2.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "What, uh...",
+    "clip": "clips/first_word/What_3.wav",
+    "render": {
+     "seed": 9
+    }
+   }
+  ],
+  "My": [
+   {
+    "form": "My, um...",
+    "clip": "clips/first_word/My_1.wav",
+    "render": {
+     "seed": 8
+    }
+   },
+   {
+    "form": "My, uh...",
+    "clip": "clips/first_word/My_2.wav",
+    "render": {
+     "seed": 10
+    }
+   }
+  ]
+ }
+}

@@ -50,3 +50,19 @@ baseline). For each turn the script checks three things:
 speed, the system prompt (the agent's, from `languages/en_US/domains/booking/`; MiniCPM-o's own voice-clone instruction and
 clip-rendering prompt, from `opp_minicpmo/languages/en_US.json`), and OPP's own settings (from `opp/settings.py`), including
 the language (`en_US`). A reader who changes nothing runs the paper's configuration.
+
+## Step-Audio 2 mini (not yet run)
+
+The second implementation follows the same three steps. None of them has run on a GPU yet; the two feasibility runs
+(`opp_stepaudio2/feasibility.py`, `clip_tokens.py`) have, on one A100-SXM4-80GB.
+
+```bash
+bash opp_stepaudio2/setup_gpu.sh                  # the pinned model (e36fdd5) and code (76e272b), in .stepaudio2/
+python opp_stepaudio2/render_clips.py --record    # the catalog's clips in the default female voice
+python opp_stepaudio2/smoke_call.py runs/stepaudio2-smoke
+```
+
+The voice is the decoder's `prompt_wav`, `assets/default_female.wav` from the model's code repository (set `OPP_VOICE` to use
+another). `--record` writes each rendered clip's sha256, length and seed into `opp_stepaudio2/clips.json`. The smoke call
+checks what MiniCPM-o's checks, and one more: Whisper must not hear the live voice alone say the played words again
+(`said_again` in its report).

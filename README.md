@@ -20,7 +20,8 @@ them, plays a pre-recorded clip of that response prefix in the model's own voice
 continues from where the clip ends. On replayed booking calls, the median time to first audio fell from 1.53 s to 0.56 s.
 
 This repository has the method (`opp/`), the paper's booking agent (`languages/en_US/domains/booking/`) and the reference
-implementation on MiniCPM-o 4.5 (`opp_minicpmo/`). To run OPP on another model, see [`docs/porting.md`](docs/porting.md).
+implementation on MiniCPM-o 4.5 (`opp_minicpmo/`). A second implementation, on Step-Audio 2 mini (`opp_stepaudio2/`), is
+written but not yet run on a GPU. To run OPP on another model, see [`docs/porting.md`](docs/porting.md).
 
 ## Demo
 
@@ -83,6 +84,7 @@ implementation on MiniCPM-o 4.5, which is the system the paper measured.
 | `opp/language.py` | Loading a language's words from `opp/languages/`. |
 | `opp/catalog.py` | Loading a prefix catalog and rotating first-word clips. |
 | `opp/clips.py` | How a clip is made and checked: said whole, cut at the pause after its comma, or a first word with a hesitation. |
+| `opp/render.py` | Rendering an implementation's clips of a catalog with any model's `say`, checked by Whisper: the loop both implementations run. |
 | `opp/speed.py` | Speech speed for a model without its own (0.9 in the paper), applied to clips and the live voice alike. |
 
 ### `opp/languages/` and `languages/`: words and domains
@@ -111,14 +113,32 @@ language.
 | `opp_minicpmo/check_run_records.py` | Checks that `opp/` makes the same decisions as the server that produced the paper's numbers. |
 | `opp_minicpmo/setup_gpu.sh` | Sets up a GPU machine. |
 
-### `opp_stepaudio2/`: a second implementation, in progress (CUDA GPU)
+### `opp_stepaudio2/`: a second implementation, written but not yet run (CUDA GPU)
+
+OPP on Step-Audio 2 mini, a model built differently from MiniCPM-o: one model writes a response's text and speech tokens in
+a single stream, 1 text token then 4 speech tokens. Two feasibility runs on an A100 showed that both capabilities hold
+**when the played words enter the context as speech**: the prefix's text tokens interleaved 1:4 with the clip's own speech
+tokens (the played clip re-encoded by the decoder's speech tokenizer). Prefilling them as text alone fails: the model says
+them again. So on this model `respond` also takes the clip that played (`opp/model.py`).
+
+**Status.** The adapter, configuration, clip rendering and smoke call below are written and their logic is unit-tested on a
+CPU with a scripted model (`tests/test_stepaudio2_adapter.py`, `tests/test_stepaudio2_stream.py`, `tests/test_render.py`).
+Nothing in them has run on a GPU yet: the model's and the decoder's own calls (`Model`, `Voice`, `Session` in `adapter.py`
+and `session.py`), the caller's audio through the model's audio encoder, the clips in this voice, and the smoke call. Only
+the two feasibility scripts have run on a GPU. No clips have been rendered in this voice, and nobody has listened to the join.
 
 | Path | What |
 |---|---|
-| `opp_stepaudio2/stream.py` | Step-Audio 2 mini's interleaved stream of text and audio tokens. No torch: tested on a CPU. |
-| `opp_stepaudio2/feasibility.py` | Whether OPP can run on Step-Audio 2 mini: one scripted call, answering the four questions of the feasibility check. |
-| `opp_stepaudio2/clip_tokens.py` | The second feasibility run: the played words enter the context as the clip's own speech tokens. |
-| `opp_stepaudio2/languages/en_US.json` | The feasibility check's system prompt in US English. |
+| `opp_stepaudio2/adapter.py` | `opp/model.py` for Step-Audio 2 mini (revision `e36fdd5`): step 1 through the interleaved stream, step 3 with the clip's speech tokens in the context, the caller's audio, and `say` for clips. Untested on a GPU. |
+| `opp_stepaudio2/session.py` | The model's context with its own KV cache (mark and roll back), its sampler, interleaving a clip's tokens 1:4, and the model saying a given text. From the feasibility scripts. |
+| `opp_stepaudio2/stream.py` | The interleaved stream of text and speech tokens, and the live voice's chunks for the decoder. No torch: tested on a CPU. |
+| `opp_stepaudio2/config.py` | The configuration: the pinned model and code, the feasibility runs' sampling, the default female voice, and the paper's prompt and response rule. |
+| `opp_stepaudio2/languages/en_US.json` | Its own texts in US English: the feasibility check's system prompt, the line naming the voice, and Whisper's language and hesitation prompt. |
+| `opp_stepaudio2/clips.json` | Its clips of the booking catalog: a recording plan (MiniCPM-o's files, seeds and carriers), with no sha256 until a render records one. |
+| `opp_stepaudio2/render_clips.py` | Renders those clips in the default female voice, by the paper's rules (`opp/render.py`, shared with `opp_minicpmo/`). Not yet run. |
+| `opp_stepaudio2/smoke_call.py` | The seven-line call through OPP and the baseline, with MiniCPM-o's per-turn checks plus one: Whisper must not hear the live voice say the played words again. Not yet run. |
+| `opp_stepaudio2/feasibility.py` | Whether OPP can run on Step-Audio 2 mini: one scripted call, answering the four questions of the feasibility check (run on an A100). |
+| `opp_stepaudio2/clip_tokens.py` | The second feasibility run: the played words enter the context as the clip's own speech tokens (run on an A100). |
 | `opp_stepaudio2/setup_gpu.sh` | Sets up a GPU machine. |
 
 ### Other
@@ -130,7 +150,7 @@ language.
 | `docs/porting.md` | Running OPP on another model: what an adapter must provide. |
 | `docs/porting_example.py` | A minimal port: a scripted model with no audio, run through `opp.turn` on a CPU. |
 | `docs/reproduce.md` | Setting up a GPU machine, rendering the clips, and running the smoke call. |
-| `tests/` | Unit tests for reading, matching, selection, prefilling, joining, the speech speed, the clip rules, the sampler and the example. |
+| `tests/` | Unit tests for reading, matching, selection, prefilling, joining, the speech speed, the clip rules and their rendering loop, the samplers, the example, and the Step-Audio 2 adapter with a scripted model. |
 
 ## Quick check (no GPU)
 
@@ -150,8 +170,8 @@ What this repository uses. None of it is redistributed here: each is downloaded 
 | [`OpenBMB/MiniCPM-V`](https://github.com/OpenBMB/MiniCPM-V) | MiniCPM-o's code and documentation | `opp_minicpmo/` |
 | [`OpenBMB/MiniCPM-o-Demo`](https://github.com/OpenBMB/MiniCPM-o-Demo) | MiniCPM-o's demo; its `assets/ref_audio/ref_en_dlc_1.wav` is the reference voice of the system and of every clip | `opp_minicpmo/` |
 | [`stepfun-ai/Step-Audio-2-mini`](https://huggingface.co/stepfun-ai/Step-Audio-2-mini) (Hugging Face), revision `e36fdd5` | Step-Audio 2 mini, the second implementation's model | `opp_stepaudio2/` |
-| [`stepfun-ai/Step-Audio2`](https://github.com/stepfun-ai/Step-Audio2) | Step-Audio 2's code | `opp_stepaudio2/` |
-| [`openai/whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) (Hugging Face) | The recognizer that checks every clip | `opp_minicpmo/render_clips.py`, `opp_stepaudio2/` |
+| [`stepfun-ai/Step-Audio2`](https://github.com/stepfun-ai/Step-Audio2), commit `76e272b` | Step-Audio 2's code: the speech decoder (`token2wav`), the audio front end, and `assets/default_female.wav`, the second implementation's voice | `opp_stepaudio2/` |
+| [`openai/whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) (Hugging Face) | The recognizer that checks every clip | `opp/render.py`, `opp_stepaudio2/` |
 | [`SYSTRAN/faster-whisper`](https://github.com/SYSTRAN/faster-whisper), model [`small.en`](https://huggingface.co/Systran/faster-whisper-small.en) | Word timing for the time to continuation (TTC) in run 66 | `results/` |
 | [SpokenWOZ](https://spokenwoz.github.io/); test audio [`ssz1111/SpokenWOZ-Test-Audio-Fixed`](https://huggingface.co/datasets/ssz1111/SpokenWOZ-Test-Audio-Fixed) (Hugging Face), revision `937f06db` | The booking calls of the test set (CC BY-NC 4.0) | `results/` |
 

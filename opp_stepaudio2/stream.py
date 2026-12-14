@@ -69,3 +69,29 @@ def next_text(sample, feed, limit=400):
         if kind(i) in (TEXT, END): return i, skipped
         feed(i); skipped.append(i)
     return EOT, skipped
+
+
+class Chunker:
+    """The live voice's speech codes, cut into the chunks token2wav streams: each chunk is `chunk` new codes plus the flow's
+    `lookahead` codes after them (which the next chunk starts with), as the model's streaming example cuts them; what is
+    left at the end goes as the last chunk.
+
+        c = Chunker(25, 3)
+        for code in codes:
+            for piece in c.feed(code): decode(piece, last=False)
+        tail = c.finish()
+        if tail: decode(tail, last=True)"""
+
+    def __init__(self, chunk=25, lookahead=3):
+        self.chunk, self.lookahead, self.buf = chunk, lookahead, []
+
+    def feed(self, code):
+        self.buf.append(code)
+        out = []
+        while len(self.buf) >= self.chunk + self.lookahead:
+            out.append(self.buf[:self.chunk + self.lookahead]); self.buf = self.buf[self.chunk:]
+        return out
+
+    def finish(self):
+        tail, self.buf = self.buf, []
+        return tail or None

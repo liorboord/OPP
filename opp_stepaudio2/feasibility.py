@@ -14,7 +14,7 @@ Each continuation's audio is rendered with the default female voice and transcri
 the played words are said again. Writes report.json and the audio to OUT_DIR.
 
 The model's own forward() keeps no cache (it re-runs the whole sequence each token), so this script runs its Qwen2 body
-with a DynamicCache, which also gives step 1 its rollback."""
+with a DynamicCache (session.py), which also gives step 1 its rollback."""
 import argparse
 import io
 import json
@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from opp import reader, unit  # noqa: E402
 from opp.settings import LANGUAGE  # noqa: E402
 from opp_stepaudio2 import stream as S  # noqa: E402
+from opp_stepaudio2.session import Session  # noqa: E402
 
 REVISION = 'e36fdd5d71e0ea22f09dd94bbab9bfc544ca1e36'
 CALLER = (ROOT / 'languages' / LANGUAGE / 'domains' / 'booking' / 'caller_lines.txt').read_text().strip().splitlines()   # the smoke call's seven lines
@@ -34,46 +35,6 @@ TEXT = json.loads((ROOT / 'opp_stepaudio2' / 'languages' / f'{LANGUAGE}.json').r
 SYSTEM = TEXT['system_prompt']      # this check's own prompt, as it ran (languages/<LANGUAGE>.json)
 SAMPLING = dict(temperature=0.7, top_k=50, top_p=0.9, repetition_penalty=1.05)   # the model's own examples; top_k: HF default
 CHUNK, LOOKAHEAD = 25, 3
-
-
-class Session:
-    """The model's context as a token list and a KV cache; sampling as in the model's examples."""
-
-    def __init__(self, lm, torch):
-        self.lm, self.torch = lm, torch
-        from transformers import DynamicCache
-        self.cache, self.ids, self.logits = DynamicCache(), [], None
-
-    def feed(self, ids):
-        t = self.torch
-        x = t.tensor([ids], device=self.lm.device)
-        with t.no_grad():
-            h = self.lm.model(inputs_embeds=self.lm.model.embed_tokens(x), past_key_values=self.cache, use_cache=True)[0]
-            self.logits = self.lm.lm_head(h[:, -1]).float()[0]
-        self.ids += list(ids)
-
-    def mark(self):
-        """A point to return to: the context's length and its next-token logits, kept as they were (re-feeding a token
-        instead could shift bf16 logits and change what is sampled)."""
-        return len(self.ids), self.logits.clone()
-
-    def back(self, mark):
-        n, logits = mark
-        self.cache.crop(n); self.ids = self.ids[:n]; self.logits = logits.clone()
-
-    def sample(self, gen):
-        t, s = self.torch, SAMPLING
-        x = self.logits.clone()
-        seen = t.tensor(sorted(set(self.ids)), device=x.device)
-        v = x[seen]; x[seen] = t.where(v < 0, v * s['repetition_penalty'], v / s['repetition_penalty'])
-        x = x / s['temperature']
-        kth = t.topk(x, s['top_k']).values[-1]; x[x < kth] = -float('inf')
-        p, order = t.sort(t.softmax(x, -1), descending=True)
-        drop = t.cumsum(p, -1) - p > s['top_p']; p[drop] = 0
-        return int(order[t.multinomial(p / p.sum(), 1, generator=gen)])
-
-    def sync_ms(self, t0):
-        self.torch.cuda.synchronize(); return round((time.perf_counter() - t0) * 1000, 1)
 
 
 def generate(sess, gen, limit=700):
@@ -132,7 +93,7 @@ def main():
 
     def enc(text): return tok.encode(text, add_special_tokens=False)
 
-    sess = Session(lm, torch)
+    sess = Session(lm, torch, SAMPLING)
     sess.feed(enc(f'<|BOT|>system\n{SYSTEM}<|EOT|>'))
     lead = enc('<|BOT|>assistant\n<tts_start>')
     assert S.TTS_START in lead and S.BOT in lead, f'special tokens not parsed: {lead}'

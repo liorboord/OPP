@@ -2,6 +2,7 @@
 # Set up a Linux GPU machine (CUDA, Python 3.10+, about 40 GB free disk) to run OPP on Step-Audio 2 mini: a venv on top of
 # the system's torch, the model's code repository (which holds token2wav and the default voices), the pinned model revision,
 # and this package. Run from the repository root: bash opp_stepaudio2/setup_gpu.sh
+# The adapter finds the code repository at .stepaudio2/ (or OPP_STEPAUDIO2_CODE) and the model in the Hugging Face cache.
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VENV=${VENV:-$ROOT/.venv-stepaudio2}
@@ -21,4 +22,6 @@ MODEL=$(python -c "from huggingface_hub import snapshot_download; print(snapshot
 python -c "from huggingface_hub import snapshot_download; snapshot_download('openai/whisper-large-v3-turbo')" >/dev/null
 pip freeze > "$VENV/freeze.txt"
 echo "SETUP_DONE"
-echo "python opp_stepaudio2/feasibility.py --model $MODEL --code $CODE runs/stepaudio2"
+echo "python opp_stepaudio2/render_clips.py --record    # the catalog's clips in the default female voice"
+echo "python opp_stepaudio2/smoke_call.py runs/stepaudio2-smoke"
+echo "python opp_stepaudio2/feasibility.py --model $MODEL --code $CODE runs/stepaudio2    # the first feasibility run"
