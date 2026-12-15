@@ -36,7 +36,19 @@ https://github.com/user-attachments/assets/ad3aed40-48f8-4a5d-a508-d330d375a8c1
 is the same, word for word. Caller audio: [SpokenWOZ](https://spokenwoz.github.io/) (CC BY-NC 4.0), shown as recorded.
 How the videos are made: [`demo/`](demo/).*
 
+## How it works
 
+<p align="center">
+  <img src="docs/figures/fig2_architecture.png" width="460" alt="Flow diagram. Caller speech goes to the audio encoder and to turn detection, then to the LLM backbone. OPP step 1 reads the first text tokens, step 2 selects a clip (exact match, first word, or no match), and step 3 prefills the played words and resumes generation. The clip is played first; the live voice follows from the speech token decoder and the flow-matching decoder.">
+</p>
+
+*Figure 2 of the paper: the baseline system (gray) and OPP (blue).*
+
+1. **Read** ([`opp/reader.py`](opp/reader.py)): read the response's first text tokens, before any audio exists.
+2. **Select** ([`opp/select.py`](opp/select.py)): pick the clip of the same prefix, or of the first word with a hesitation, or no
+   clip. A clip is played at once.
+3. **Resume** ([`opp/resume.py`](opp/resume.py)): prefill the played words, so that only the continuation is synthesized. The clip
+   masks the startup of the speech token decoder.
 
 ## Abstract
 
@@ -127,6 +139,7 @@ language.
 |---|---|
 | `demo/` | Two short videos of one turn, with and without OPP, drawn like the paper's Figure 1 (`make_video.py`, `turn.json`). |
 | `results/` | The evaluation data: the frozen test set by id, per-turn timings and judge ratings of the paper's two runs, and `check_tables.py`, which recomputes the paper's figures from them. No audio or text. |
+| `docs/figures/` | The paper's Figure 2, shown above. |
 | `docs/porting.md` | Running OPP on another model: what an adapter must provide. |
 | `docs/porting_example.py` | A minimal port: a scripted model with no audio, run through `opp.turn` on a CPU. |
 | `docs/reproduce.md` | Setting up a GPU machine, rendering the clips, and running the smoke call. |
