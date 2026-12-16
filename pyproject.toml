@@ -20,10 +20,10 @@ demo = ["pillow", "scipy", "soundfile"]
 minicpmo = ["torch==2.8.0", "torchaudio==2.8.0", "minicpmo-utils[all]==1.0.5", "librosa", "soundfile", "huggingface_hub"]
 
 # The three packages and their data folders (opp/languages/<code>/, <implementation>/languages/), found as packages so that
-# a new language needs no change here. Rendered clips (opp_minicpmo/clips/) are local files, never packaged.
+# a new language needs no change here. Rendered clips (opp_minicpmo/clips/, opp_stepaudio2/clips/) are local files, never packaged.
 [tool.setuptools.packages.find]
 include = ["opp", "opp.*", "opp_minicpmo", "opp_minicpmo.*", "opp_stepaudio2", "opp_stepaudio2.*"]
-exclude = ["opp_minicpmo.clips", "opp_minicpmo.clips.*"]
+exclude = ["opp_minicpmo.clips", "opp_minicpmo.clips.*", "opp_stepaudio2.clips", "opp_stepaudio2.clips.*"]
 
 [tool.setuptools.package-data]
 "opp.languages" = ["README.md"]

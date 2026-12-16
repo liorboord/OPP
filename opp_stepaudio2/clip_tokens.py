@@ -25,20 +25,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from opp import unit  # noqa: E402
 from opp_stepaudio2 import stream as S  # noqa: E402
-from opp_stepaudio2.feasibility import CALLER, CHUNK, LOOKAHEAD, REVISION, SAMPLING, SYSTEM, Session, generate, read_step1  # noqa: E402,E501
+from opp_stepaudio2.feasibility import CALLER, CHUNK, LOOKAHEAD, REVISION, SAMPLING, SYSTEM, generate, read_step1  # noqa: E402,E501
+from opp_stepaudio2.session import Session, interleave, say_ids  # noqa: E402
 
 
 def words(text):
     return re.findall(r"[a-z0-9']+", text.lower().replace('’', "'"))
-
-
-def interleave(text_ids, codes):
-    """The model's own pattern: each text token followed by 4 speech tokens, while both last. Returns (seq, text_left,
-    codes_left)."""
-    seq, t, c = [], list(text_ids), list(codes)
-    while t and len(c) >= 4:
-        seq.append(t.pop(0)); seq += [S.AUDIO_0 + x for x in c[:4]]; c = c[4:]
-    return seq, t, c
 
 
 def generate_forced(sess, gen, text_q, audio_q, limit=700):
@@ -56,26 +48,6 @@ def generate_forced(sess, gen, text_q, audio_q, limit=700):
         if i == S.EOT: break
         out.append(i); sess.feed([i])
     return out, ms, first_free
-
-
-def say(sess, gen, text_ids, torch, max_audio_after=75):
-    """The model says exactly text_ids: at each step it may write an audio token or the next text token; once the text is
-    out, only audio, <tts_pad>, <tts_end> or the end. Returns the token stream (without the end)."""
-    q, out, after = list(text_ids), [], 0
-    for _ in range(600):
-        allowed = torch.zeros_like(sess.logits, dtype=torch.bool)
-        allowed[S.AUDIO_0:S.AUDIO_0 + 6561] = True
-        if q: allowed[q[0]] = True
-        else: allowed[[S.TTS_PAD, S.TTS_END, S.EOT]] = True
-        keep = sess.logits.clone(); sess.logits[~allowed] = -float('inf')
-        i = sess.sample(gen); sess.logits = keep
-        if i == S.EOT: break
-        if q and i == q[0]: q.pop(0)
-        if not q and S.kind(i) == S.AUDIO:
-            after += 1
-            if after > max_audio_after: break
-        out.append(i); sess.feed([i])
-    return out
 
 
 def voiced_span(x, sr, floor_db=-45, keep_ms=30):
@@ -131,8 +103,8 @@ def main():
     def enc(text): return tok.encode(text, add_special_tokens=False)
 
     lead = enc('<|BOT|>assistant\n<tts_start>')
-    sess = Session(lm, torch); sess.feed(enc(f'<|BOT|>system\n{SYSTEM}<|EOT|>'))
-    clips = Session(lm, torch); clips.feed(enc(f'<|BOT|>system\n{SYSTEM}<|EOT|>')); clip_base = clips.mark()
+    sess = Session(lm, torch, SAMPLING); sess.feed(enc(f'<|BOT|>system\n{SYSTEM}<|EOT|>'))
+    clips = Session(lm, torch, SAMPLING); clips.feed(enc(f'<|BOT|>system\n{SYSTEM}<|EOT|>')); clip_base = clips.mark()
     turns = []
     for k, line in enumerate(CALLER):
         seed = a.seed + k
@@ -152,7 +124,7 @@ def main():
             prefix_ids, past_ids = r['ids'][:n_text], r['ids'][n_text:]
             # the clip: the model says only the prefix
             clips.back(clip_base); clips.feed(lead)
-            said = say(clips, torch.Generator(device='cuda').manual_seed(a.clip_seed), prefix_ids, torch)
+            said = say_ids(clips, torch.Generator(device='cuda').manual_seed(a.clip_seed), prefix_ids, torch)
             own = S.audio_codes(said)
             x, sr = wav(own); a0, a1 = voiced_span(x, sr); xt = x[a0:a1]
             per = sr // 25                                          # samples per speech token

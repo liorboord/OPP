@@ -11,8 +11,8 @@ Two optional groups make a full system and are used by the reference implementat
                (a server, or a scripted call such as opp_minicpmo/smoke_call.py)
   clips        say: the model speaks a given text in the call's voice (rendering the catalog's clips, opp.clips)
 
-opp_minicpmo.adapter.MiniCPMo implements all of it for MiniCPM-o 4.5; docs/porting_example.py is a minimal port. A checklist for
-a new model is in docs/porting.md."""
+opp_minicpmo.adapter.MiniCPMo implements all of it for MiniCPM-o 4.5, and opp_stepaudio2.adapter.StepAudio2 for Step-Audio 2
+mini (not yet run on a GPU); docs/porting_example.py is a minimal port. A checklist for a new model is in docs/porting.md."""
 from abc import ABC, abstractmethod
 from contextlib import contextmanager
 
@@ -40,9 +40,11 @@ class Adapter(ABC):
         seed the response's sampling."""
 
     @abstractmethod
-    def respond(self, prefill=None, forced_ids=(), history=()):
+    def respond(self, prefill=None, forced_ids=(), history=(), clip=None):
         """Step 3. Generate the response with prefill (text) at its start, treated as already spoken: the first generated
         tokens are forced_ids, then sampling is free. Yields (audio float32 24 kHz, text) chunks of the live voice only.
+        clip: the path of the clip's audio file that played (None when none did). A model that takes the played words as text
+        may ignore it; one that must also hear them (Step-Audio 2) reads it.
         Raises resume.EmptyFirstChunk when the response ends on its first token, before any audio."""
 
     def rollback(self):

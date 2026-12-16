@@ -65,22 +65,22 @@ class FakeAdapter(Adapter):
             return -1 if nxt >= len(self.pieces) else nxt
         yield step
 
-    def respond(self, prefill=None, forced_ids=(), history=()):
-        self.calls.append((prefill, list(forced_ids)))
+    def respond(self, prefill=None, forced_ids=(), history=(), clip=None):
+        self.calls.append((prefill, list(forced_ids), clip))
         rest = ''.join(self.pieces)[len((prefill or '').rstrip(',')) if prefill else 0:]
         yield np.zeros(2400, np.float32), rest
 
 
 def test_one_turn_with_an_exact_match():
     a = FakeAdapter(['Right', '.', ' Your', ' table', ' is', ' booked', '.'])
-    cat = C.Catalog('t', [C.Prefix('Right.', 'whole')], {}, [])
+    cat = C.Catalog('t', [C.Prefix('Right.', 'whole', 'clips/Right.wav')], {}, [], root='/cat')
     call = turn.Call()
     plan = turn.plan_turn(a, cat, C.Rotation(), call)
     assert plan.selection.form == S.EXACT and plan.read['text'] == 'Right. Your'
     assert plan.prefill == 'Right,'                     # a final period is prefilled as a comma
     assert plan.forced_ids == [2] and plan.retry_if_empty
     outcome, said = turn.speak(a, plan, call, on_audio=lambda *x: None)
-    assert outcome == 'ok' and a.calls == [('Right,', [2])]
+    assert outcome == 'ok' and a.calls == [('Right,', [2], '/cat/clips/Right.wav')]     # respond is told which clip played
     assert call.played == ['Right.'] and call.forms == ['exact'] and call.history == [said]
 
 
@@ -88,4 +88,4 @@ def test_baseline_reads_nothing_and_plays_nothing():
     a = FakeAdapter(['Right', '.', ' Your'])
     plan = turn.plan_turn(a, C.Catalog('t', [C.Prefix('Right.', 'whole')]), C.Rotation(), turn.Call(),
                           cfg=dict(turn.OPP, enabled=False))
-    assert plan.selection.form == S.NONE and plan.prefill is None and plan.read == {}
+    assert plan.selection.form == S.NONE and plan.prefill is None and plan.read == {} and plan.clip_path is None

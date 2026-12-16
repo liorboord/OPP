@@ -214,7 +214,9 @@ class MiniCPMo(Adapter):
     def rollback(self):
         if self._n_before is not None and self._n_before < self.context_length(): self.model.llm_past_key_values.crop(self._n_before)
 
-    def respond(self, prefill=None, forced_ids=(), history=()):
+    def respond(self, prefill=None, forced_ids=(), history=(), clip=None):
+        """clip is not used: MiniCPM-o takes the played words as text after the lead-in, and its talker voices only what
+        follows them."""
         s, torch = self.sampling, self.torch
         _STATE.update(force=list(forced_ids), pos=0, wrap_after=s['wrap_up_after_tokens'], wrap_penalty=s['wrap_up_length_penalty'])
         ids = self.history_ids(history)

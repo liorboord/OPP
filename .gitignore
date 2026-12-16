@@ -16,8 +16,9 @@ __pycache__/
 *.pt
 sessions/
 
-# clips are rendered locally (opp_minicpmo/render_clips.py), never committed
+# clips are rendered locally (opp_minicpmo/render_clips.py, opp_stepaudio2/render_clips.py), never committed
 opp_minicpmo/clips/
+opp_stepaudio2/clips/
 *.wav
 .venv/
 .demo/
