@@ -15,7 +15,7 @@ def cat(prefixes=(), first_words=None, guard=()):
                      {w: [C.FirstWordClip(w, f) for f in forms] for w, forms in (first_words or {}).items()}, list(guard))
 
 
-def text(p): return p['prefix'].text if p else None
+def text(p): return p.prefix.text if p else None
 
 
 # -- the phrase-boundary rule ---------------------------------------------------------------------------------------------------
@@ -53,9 +53,9 @@ def test_a_longer_prefix_without_a_boundary_does_not_block_a_shorter_one():
 def test_whole_clip_plays_with_other_punctuation_but_prefers_the_same():
     ps = [C.PrefixClip('Right.', 'whole'), C.PrefixClip('Right,', 'whole')]
     m = S.find_matching_prefix('Right, so', ps)
-    assert text(m) == 'Right,' and m['punct_same']
+    assert text(m) == 'Right,' and m.is_punctuation_same
     m = S.find_matching_prefix('Right! So', [C.PrefixClip('Right.', 'whole')])
-    assert text(m) == 'Right.' and not m['punct_same'] and m['said'] == 'Right!'
+    assert text(m) == 'Right.' and not m.is_punctuation_same and m.matched_text == 'Right!' and m.punctuation == '!'
 
 
 def test_cut_and_phrase_clips_need_the_same_punctuation():
@@ -68,7 +68,7 @@ def test_cut_and_phrase_clips_need_the_same_punctuation():
 def test_on_a_tie_cut_beats_phrase_beats_whole():
     ps = [C.PrefixClip('Okay,', 'cut'), C.PrefixClip('Okay.', 'whole')]
     m = S.find_matching_prefix('Okay, let me', ps)
-    assert m['prefix'].kind == 'cut'
+    assert m.prefix.kind == 'cut'
 
 
 # -- first-word clips -----------------------------------------------------------------------------------------------------------
@@ -79,7 +79,7 @@ FW = {'We': ['We, um...', 'We, uh...'], 'The': ['The, um...'], 'I': ['I, um...']
 def test_first_word_clip_when_no_prefix_matches():
     c, rot = cat([('Okay.', 'whole')], FW), C.ClipRotation()
     s = S.find_matching_clip('We have a double room', c, rot)
-    assert s.selection_type == S.FIRST_WORD and s.clip.form == 'We, um...' and s.matched_text == 'We'
+    assert s.selection_type == S.FIRST_WORD and s.clip.spoken_text == 'We, um...' and s.matched_text == 'We'
 
 
 def test_first_word_needs_a_space_after_it():
@@ -114,8 +114,8 @@ def test_at_most_one_turn_in_three():
 
 def test_first_word_clips_rotate_across_calls():
     c, rot = cat([], FW), C.ClipRotation()
-    a = S.find_matching_clip('We have', c, rot).clip.form
-    b = S.find_matching_clip('We have', c, rot).clip.form
+    a = S.find_matching_clip('We have', c, rot).clip.spoken_text
+    b = S.find_matching_clip('We have', c, rot).clip.spoken_text
     assert (a, b) == ('We, um...', 'We, uh...')
 
 

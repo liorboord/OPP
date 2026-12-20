@@ -162,7 +162,7 @@ def main():
 
         # the prefix: the response's first unit, as step 1 read it
         unit_complete = r.stop_reason is token_generation.DecodingStopReason.UNIT_COMPLETE
-        prefix = segmentation.get_first_speakable_unit(r.text)['unit'].strip() if unit_complete else None
+        prefix = segmentation.get_first_speakable_unit(r.text).unit.strip() if unit_complete else None
         row = dict(turn=k + 1, caller=line, seed=seed, read=r.text, read_tokens=len(r.token_ids), read_closed=unit_complete,
                    read_ms=read_ms, read_generated=len(step_ids), read_audio_tokens=sum(S.kind(i) == S.AUDIO for i in step_ids),
                    rolled_back=rolled_back, baseline_text=base_text, baseline_heard=heard_base, baseline_s=dur,

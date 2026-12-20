@@ -26,7 +26,7 @@ def test_the_package_holds_only_the_words_and_the_domains_stay_outside():
 
 def test_the_rules_use_the_words_of_language_json():
     w = json.loads((ROOT / 'opp' / 'languages' / 'en_US' / 'language.json').read_text())
-    assert segmentation.INTERJ == set(w['unit']['interjections']) and segmentation.RECEIPT_WORDS == set(w['unit']['receipt_words'])
+    assert segmentation.INTERJECTIONS == set(w['unit']['interjections']) and segmentation.ACKNOWLEDGMENT_WORDS == set(w['unit']['acknowledgment_words'])
     assert [f for f, _ in segmentation.FAMILIES] == [f for f, _ in w['unit']['families']]
     assert clip_selection.GREETING_WORDS == tuple(w['select']['greeting_words'])
     assert clip_rendering.CANON == w['clips']['spellings'] and clip_rendering.HUM_WORD == w['clips']['hum']['word']

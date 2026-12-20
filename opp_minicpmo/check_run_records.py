@@ -34,10 +34,10 @@ from opp import catalog as C, token_generation, continuation, clip_selection as 
 from opp_minicpmo import config  # noqa: E402
 
 # The development server's record format. Its field names predate the paper's vocabulary; they are read here, never written.
-F = dict(read='decode', text='decoded_text', ids='token_ids', closed='closed', form='path', clip='opening',  # vocabulary: record field
+RECORD_FIELDS = dict(read='decode', text='decoded_text', ids='token_ids', closed='closed', form='path', clip='opening',  # vocabulary: record field
          played='said', prefill='bos_text', played_turn='filler', forced='forced_continuation',      # vocabulary: record field
          first_word_form='firstword', settings='settings', on='fillers_on', force='opening_force')   # vocabulary: record field
-FORMS = {'exact': S.EXACT, F['first_word_form']: S.FIRST_WORD, 'none': S.NONE}
+RECORDED_SELECTION_TYPES = {'exact': S.EXACT, RECORD_FIELDS['first_word_form']: S.FIRST_WORD, 'none': S.NONE}
 
 
 def calls(root):
@@ -48,8 +48,8 @@ def calls(root):
 
 def is_opp(recs):
     """A call of the paper's OPP condition: clips on, and no clip of another response's words ever forced."""
-    s = recs[0].get(F['settings']) or {}
-    return bool(s.get(F['on'])) and s.get(F['force']) is False
+    s = recs[0].get(RECORD_FIELDS['settings']) or {}
+    return bool(s.get(RECORD_FIELDS['on'])) and s.get(RECORD_FIELDS['force']) is False
 
 
 def recorded_selection(selection_type, clip_text):
@@ -65,19 +65,19 @@ def check_selection(root, cat, show):
         st['calls'] += 1
         earlier = []
         for r in recs:
-            d = r.get(F['read'])
+            d = r.get(RECORD_FIELDS['read'])
             if not d:
-                earlier.append(recorded_selection(None, r.get(F['played_turn']))); continue
-            sel = S.find_matching_clip(d[F['text']], cat, rot, earlier)
-            form = FORMS.get(d[F['form']], d[F['form']])
-            clip = d.get(F['clip']) if form != S.NONE else None
+                earlier.append(recorded_selection(None, r.get(RECORD_FIELDS['played_turn']))); continue
+            sel = S.find_matching_clip(d[RECORD_FIELDS['text']], cat, rot, earlier)
+            form = RECORDED_SELECTION_TYPES.get(d[RECORD_FIELDS['form']], d[RECORD_FIELDS['form']])
+            clip = d.get(RECORD_FIELDS['clip']) if form != S.NONE else None
             mine = sel.catalog_text
-            ok = sel.selection_type == form and mine == clip and (sel.matched_text or None) == (d.get(F['played']) or None)
+            ok = sel.selection_type == form and mine == clip and (sel.matched_text or None) == (d.get(RECORD_FIELDS['played']) or None)
             st['turns'] += 1; st['agree' if ok else 'differ'] += 1
             if ok and form == S.EXACT:
-                st['exact'] += 1; st['prefill_agree'] += continuation.get_prefill_text(sel.matched_text) == d.get(F['prefill'])
-            if not ok: diffs.append((path, r.get('turn'), d[F['text']], (form, clip), (sel.selection_type, mine, sel.selection_reason)))
-            earlier.append(recorded_selection(form, r.get(F['played_turn'])))
+                st['exact'] += 1; st['prefill_agree'] += continuation.get_prefill_text(sel.matched_text) == d.get(RECORD_FIELDS['prefill'])
+            if not ok: diffs.append((path, r.get('turn'), d[RECORD_FIELDS['text']], (form, clip), (sel.selection_type, mine, sel.selection_reason)))
+            earlier.append(recorded_selection(form, r.get(RECORD_FIELDS['played_turn'])))
     print(f"step 2: {st['agree']} / {st['turns']} turns agree in {st['calls']} calls; "
           f"prefill: {st['prefill_agree']} / {st['exact']} exact matches")
     for x in diffs[:show]: print('  differs:', x)
@@ -91,22 +91,22 @@ def check_reading(root, tokenizer, show):
     st, bad = collections.Counter(), []
     for path, recs in calls(root):
         for r in recs:
-            d = r.get(F['read'])
-            if not d or not d.get(F['ids']): continue
-            ids = d[F['ids']]
+            d = r.get(RECORD_FIELDS['read'])
+            if not d or not d.get(RECORD_FIELDS['ids']): continue
+            ids = d[RECORD_FIELDS['ids']]
             st['reads'] += 1
-            stop_ok = (decode(ids) == d[F['text']] and token_generation.is_speakable_unit_complete(d[F['text']]) == d.get(F['closed'])
+            stop_ok = (decode(ids) == d[RECORD_FIELDS['text']] and token_generation.is_speakable_unit_complete(d[RECORD_FIELDS['text']]) == d.get(RECORD_FIELDS['closed'])
                        and not any(token_generation.is_speakable_unit_complete(decode(ids[:k])) for k in range(1, len(ids))))
             st['reads_agree'] += stop_ok
-            if not stop_ok: bad.append(('step 1', path, d[F['text']]))
-            fc = d.get(F['forced'])
-            if fc is None or d[F['form']] == 'none': continue
+            if not stop_ok: bad.append(('step 1', path, d[RECORD_FIELDS['text']]))
+            fc = d.get(RECORD_FIELDS['forced'])
+            if fc is None or d[RECORD_FIELDS['form']] == 'none': continue
             st['forced'] += 1
-            c = continuation.find_continuation(ids, d[F['played']], decode)
+            c = continuation.find_continuation(ids, d[RECORD_FIELDS['played']], decode)
             # the server also cut before tokens its sampler forbids; without that list, its ids must be a prefix of ours
-            same = c['ids'] == fc['ids'] or (c['ids'][:len(fc['ids'])] == fc['ids'] and fc['reason'].startswith('forced (cut'))
+            same = c.token_ids == fc['ids'] or (c.token_ids[:len(fc['ids'])] == fc['ids'] and fc['reason'].startswith('forced (cut'))
             st['forced_agree'] += same
-            if not same: bad.append(('continuation', path, d[F['text']], fc['ids'], c['ids']))
+            if not same: bad.append(('continuation', path, d[RECORD_FIELDS['text']], fc['ids'], c.token_ids))
     print(f"step 1: {st['reads_agree']} / {st['reads']} reads agree; continuation: {st['forced_agree']} / {st['forced']}")
     for x in bad[:show]: print('  differs:', x)
     return not bad

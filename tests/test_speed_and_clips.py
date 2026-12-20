@@ -8,11 +8,11 @@ from opp import clip_rendering as takes  # noqa: E402
 from opp import catalog as cat  # noqa: E402
 from opp import speech_speed  # noqa: E402
 
-SR = 24000
+SAMPLE_RATE_HZ = 24000
 
 
 def voice(seconds, f=150, seed=0):
-    t = np.arange(int(seconds * SR)) / SR
+    t = np.arange(int(seconds * SAMPLE_RATE_HZ)) / SAMPLE_RATE_HZ
     return (0.3 * np.sin(2 * np.pi * f * t) + np.random.default_rng(seed).normal(0, 0.01, len(t))).astype(np.float32)
 
 
@@ -34,7 +34,7 @@ def test_stretch_streaming_equals_whole():
 def test_stretch_keeps_pitch():
     x = voice(1.0, f=200)
     y = speech_speed.stretch(x, 0.9)
-    peak = lambda a: np.argmax(np.abs(np.fft.rfft(a[2400:-2400]))) * SR / len(a[2400:-2400])
+    peak = lambda a: np.argmax(np.abs(np.fft.rfft(a[2400:-2400]))) * SAMPLE_RATE_HZ / len(a[2400:-2400])
     assert abs(peak(y) - 200) < 5
 
 
@@ -46,29 +46,29 @@ def test_speed_one_is_identity():
 # -- takes ------------------------------------------------------------------------------------------------------------------------
 
 def test_heard_as():
-    assert takes.heard_as('hesitation', 'We', 'We, um...')
-    assert takes.heard_as('hesitation', 'We', 'Weee...')
-    assert not takes.heard_as('hesitation', 'We', 'We can')
+    assert takes.is_heard_as('hesitation', 'We', 'We, um...')
+    assert takes.is_heard_as('hesitation', 'We', 'Weee...')
+    assert not takes.is_heard_as('hesitation', 'We', 'We can')
     assert takes.has_hesitation('The... uh...') and not takes.has_hesitation('The...')
-    assert takes.heard_as('plain', 'Good morning.', 'good morning')
+    assert takes.is_heard_as('plain', 'Good morning.', 'good morning')
 
 
 def test_find_cut_at_the_pause():
-    gap = np.zeros(int(0.3 * SR), np.float32)
+    gap = np.zeros(int(0.3 * SAMPLE_RATE_HZ), np.float32)
     x = np.concatenate([np.zeros(2400, np.float32), voice(0.5), gap, voice(0.8, seed=1)])
     c = takes.find_cut(x)
     assert c['ok'] and c['start'] == 2400
-    assert c['end'] == 2400 + int(0.5 * SR) + SR * takes.TAIL_MS // 1000
+    assert c['end'] == 2400 + int(0.5 * SAMPLE_RATE_HZ) + SAMPLE_RATE_HZ * takes.TAIL_MS // 1000
     assert 280 <= c['pause_ms'] <= 300
 
 
 def test_find_cut_needs_a_pause():
-    x = np.concatenate([voice(0.5), np.zeros(int(0.08 * SR), np.float32), voice(0.8, seed=1)])
+    x = np.concatenate([voice(0.5), np.zeros(int(0.08 * SAMPLE_RATE_HZ), np.float32), voice(0.8, seed=1)])
     assert not takes.find_cut(x)['ok']
 
 
 def test_render_cut_with_fakes():
-    take = np.concatenate([voice(0.5), np.zeros(int(0.3 * SR), np.float32), voice(0.8, seed=1)])
+    take = np.concatenate([voice(0.5), np.zeros(int(0.3 * SAMPLE_RATE_HZ), np.float32), voice(0.8, seed=1)])
     said = []
     def say(text, seed): said.append((text, seed)); return take
     words_at = lambda x: [('Okay,', 0.0, 0.5), ('let', 0.8, 0.9)]
@@ -78,7 +78,7 @@ def test_render_cut_with_fakes():
 
 
 def test_render_cut_rejects_a_take_that_ends_after_the_prefix():
-    take = np.concatenate([voice(0.5), np.zeros(int(0.3 * SR), np.float32)])
+    take = np.concatenate([voice(0.5), np.zeros(int(0.3 * SAMPLE_RATE_HZ), np.float32)])
     pcm, info = takes.render_cut('Okay,', ['a', 'b'], lambda t, s: take, lambda x: [], lambda x: 'Okay.', tries=2)
     assert pcm is None and len(info['attempts']) == 2
 

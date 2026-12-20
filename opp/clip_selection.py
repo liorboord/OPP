@@ -44,8 +44,18 @@ class ClipSelection:
         return None if self.clip is None else getattr(self.clip, 'text', None) or self.clip.word
 
 
+@dataclass(frozen=True)
+class PrefixMatch:
+    """A catalog prefix the response opens with."""
+    prefix: object                  # the PrefixClip
+    matched_text: str               # the response's own words and punctuation that the prefix covers
+    punctuation: str                # the response's punctuation after those words
+    is_punctuation_same: bool       # it starts with the prefix's own final mark
+
+
 def _match_prefix(text, prefix_text):
-    """(said, punct, punct_same) when text opens with prefix_text's words followed by a phrase boundary, else None."""
+    """(matched_text, punctuation, is_punctuation_same) when text opens with prefix_text's words followed by a phrase boundary,
+    else None."""
     t = (text or '').replace('’', "'")
     w = get_words(prefix_text)
     if not w: return None
@@ -58,19 +68,18 @@ def _match_prefix(text, prefix_text):
 
 
 def find_matching_prefix(text, prefixes):
-    """The catalog prefix the response opens with, or None: more words first, then the response's own punctuation, then
-    cut > phrase > whole. A cut or phrase prefix matches only with the response's punctuation. A longer prefix without a
-    boundary does not block a shorter one that has one ("Oh, I see what" -> "Oh,").
-    Returns dict(prefix, said, punct, punct_same)."""
+    """The catalog prefix the response opens with, as a PrefixMatch, or None when there is none: more words first, then the
+    response's own punctuation, then cut > phrase > whole. A cut or phrase prefix matches only with the response's punctuation.
+    A longer prefix without a boundary does not block a shorter one that has one ("Oh, I see what" -> "Oh,")."""
     best = None
     for p in sorted(prefixes, key=lambda x: x.text):
         m = _match_prefix(text, p.text)
         if not m: continue
-        said, punct, same = m
+        matched_text, punctuation, same = m
         if p.kind in STRICT_PUNCTUATION and not same: continue
         key = (len(get_words(p.text)), same, TIE_RANK[p.kind])
         if best is None or key > best[0]:
-            best = (key, dict(prefix=p, said=said, punct=punct, punct_same=same))
+            best = (key, PrefixMatch(p, matched_text, punctuation, same))
     return best[1] if best else None
 
 
@@ -114,12 +123,12 @@ def find_matching_clip(text, catalog, rotation, clip_selections=(), no_repeat_tu
     across calls."""
     avoid = get_recently_played_clips(clip_selections, no_repeat_turns)
     m = find_matching_prefix(text, catalog.prefixes)
-    if m and tuple(get_words(m['prefix'].text)) in avoid:
-        none = ClipSelection(NONE, selection_reason=f"exact {m['said'].strip()!r} played in the last {no_repeat_turns} turns",
-                             selection_details=dict(repeat_skipped=m['prefix'].text))
+    if m and tuple(get_words(m.prefix.text)) in avoid:
+        none = ClipSelection(NONE, selection_reason=f"exact {m.matched_text.strip()!r} played in the last {no_repeat_turns} turns",
+                             selection_details=dict(repeat_skipped=m.prefix.text))
     elif m:
-        return ClipSelection(EXACT, m['prefix'], m['said'], f"exact: the response starts {m['said'].strip()!r}",
-                             dict(punct_same=m['punct_same'], kind=m['prefix'].kind))
+        return ClipSelection(EXACT, m.prefix, m.matched_text, f"exact: the response starts {m.matched_text.strip()!r}",
+                             dict(punct_same=m.is_punctuation_same, kind=m.prefix.kind))
     else:
         none = ClipSelection(NONE, selection_reason='no prefix matched')
     if not first_word_clips: return none

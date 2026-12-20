@@ -23,8 +23,8 @@ from opp.model import ModelAdapter
 from opp_minicpmo import config
 from opp.continuation import EmptyFirstChunk
 
-SR_IN = 16000                         # the model hears 16 kHz
-SR_OUT = 24000                        # and speaks 24 kHz
+INPUT_SAMPLE_RATE_HZ = 16000                         # the model hears 16 kHz
+OUTPUT_SAMPLE_RATE_HZ = 24000                        # and speaks 24 kHz
 PENALTY_WINDOW = 128                  # utils.py ChunkPrefillChunkGenerate PENALTY_WINDOW_SIZE at this revision
 END_TOKENS = ('<|tts_eos|>', '<|im_end|>', '<|endoftext|>')
 
@@ -35,14 +35,14 @@ _PATCHED = {}
 
 # -- the response's own sampler, step by step -------------------------------------------------------------------------------------
 
-def get_penalized_token_ids(history_ids, read):
+def get_penalized_token_ids(history_token_ids, read):
     """The ids the repetition penalty acts on at the response's first tokens: the last PENALTY_WINDOW of the earlier responses'
     ids, plus what has been read so far. Each id once."""
-    return list(dict.fromkeys(list(history_ids)[-PENALTY_WINDOW:] + list(read)))
+    return list(dict.fromkeys(list(history_token_ids)[-PENALTY_WINDOW:] + list(read)))
 
 
 def get_processed_logits(logits, read, *, do_sample, temperature, top_p, top_k, repetition_penalty, length_penalty=1.0,
-                    history_ids=(), forbidden_ids=(), terminator_ids=()):
+                    history_token_ids=(), forbidden_ids=(), terminator_ids=()):
     """The logits the live response draws its next token from, in chunk_generate's order: forbidden ids to -inf; repetition
     penalty (a positive logit divided, a negative one multiplied); the length penalty on the end tokens; temperature; then,
     when sampling, top-k and top-p. Returns a [1, vocab] float tensor."""
@@ -50,7 +50,7 @@ def get_processed_logits(logits, read, *, do_sample, temperature, top_p, top_k, 
     lg = logits.reshape(1, -1).to(dtype=torch.float32, copy=True)
     if forbidden_ids: lg[:, list(forbidden_ids)] = float('-inf')
     if repetition_penalty != 1.0:
-        ids = get_penalized_token_ids(history_ids, read)
+        ids = get_penalized_token_ids(history_token_ids, read)
         if ids:
             i = torch.tensor(ids, dtype=torch.long, device=lg.device); v = lg[0, i]
             lg[0, i] = torch.where(v > 0, v / repetition_penalty, v * repetition_penalty)
@@ -146,7 +146,7 @@ class MiniCPMoAdapter(ModelAdapter):
     def init_call(self, sid='call', prompt=None):
         """A fresh session: the system prompt [instruction, reference voice, prompt + the short-response rule]."""
         import librosa
-        ref = librosa.load(self.voice_path, sr=SR_IN, mono=True)[0]
+        ref = librosa.load(self.voice_path, sr=INPUT_SAMPLE_RATE_HZ, mono=True)[0]
         self.model.reset_session(reset_token2wav_cache=True)
         self.model.init_token2wav_cache(prompt_speech_16k=ref)
         after = '\n\n'.join(s.strip() for s in (prompt or self.prompt, config.RESPONSE_RULE) if s.strip())
@@ -162,11 +162,11 @@ class MiniCPMoAdapter(ModelAdapter):
     def get_text_from_token_ids(self, ids):
         return self.tok.decode(list(ids), skip_special_tokens=True)
 
-    def history_ids(self, history):
+    def get_history_token_ids(self, agent_response_texts):
         """The earlier responses' token ids the repetition penalty sees: the last penalty_history_responses responses, without
         punctuation (it carries the prosody), each id once, newest kept."""
         n = self.sampling['penalty_history_responses']
-        ids = [i for r in (list(history)[-n:] if n > 0 else []) for i in self.tok.encode(r, add_special_tokens=False)]
+        ids = [i for r in (list(agent_response_texts)[-n:] if n > 0 else []) for i in self.tok.encode(r, add_special_tokens=False)]
         ids = [i for i in ids if any(ch.isalnum() for ch in self.tok.decode([i]))]
         return list(dict.fromkeys(reversed(ids)))[::-1]
 
@@ -184,17 +184,17 @@ class MiniCPMoAdapter(ModelAdapter):
     # -- step 1 --------------------------------------------------------------------------------------------------------------------
 
     @contextmanager
-    def init_decoding_session(self, seed=None, history=()):
+    def init_decoding_session(self, seed=None, agent_response_texts=()):
         s = self.sampling
         seed = int.from_bytes(os.urandom(4), 'little') >> 1 if seed is None else int(seed)
         gen = self.torch.Generator(device=self.model.device).manual_seed(seed) if s['do_sample'] else None
-        hist = self.history_ids(history)
+        hist = self.get_history_token_ids(agent_response_texts)
         read = []
 
         def generate_next_text_token(ids):
             lg = self._logits(self.lead_ids if ids is None else list(ids))
             t = sample_text_token(lg, read, do_sample=s['do_sample'], temperature=s['temperature'], top_p=s['top_p'], top_k=s['top_k'],
-                           repetition_penalty=s['repetition_penalty'], length_penalty=s['length_penalty'], history_ids=hist,
+                           repetition_penalty=s['repetition_penalty'], length_penalty=s['length_penalty'], history_token_ids=hist,
                            forbidden_ids=self.forbidden, terminator_ids=self.terminators, generator=gen)
             read.append(t)
             return t
@@ -214,13 +214,13 @@ class MiniCPMoAdapter(ModelAdapter):
     def restore_generation_context(self):
         if self._n_before is not None and self._n_before < self.get_context_length(): self.model.llm_past_key_values.crop(self._n_before)
 
-    def generate_response(self, prefill=None, forced_token_ids=(), history=()):
+    def generate_response(self, prefill_text=None, forced_token_ids=(), agent_response_texts=()):
         s, torch = self.sampling, self.torch
         _STATE.update(force=list(forced_token_ids), pos=0, wrap_after=s['wrap_up_after_tokens'], wrap_penalty=s['wrap_up_length_penalty'])
-        ids = self.history_ids(history)
+        ids = self.get_history_token_ids(agent_response_texts)
         _STATE['history'] = torch.tensor([ids], dtype=torch.long, device=self.model.device) if ids else None
         tts = self.utils.TTSSamplingParams(**self.tts_params)
-        bos = self.lead + prefill if prefill else None
+        bos = self.lead + prefill_text if prefill_text else None
         try:
             for wav, text in self.model.streaming_generate(
                     session_id=self.sid, bos_input=bos, generate_audio=True, use_tts_template=True, enable_thinking=False,
@@ -237,9 +237,9 @@ class MiniCPMoAdapter(ModelAdapter):
     def get_generated_token_ids(self):
         return list(getattr(self.model, '_streaming_generated_token_ids', []))
 
-    def set_retained_tokens(self, n_kept, prefill=None):
-        """After an interruption: keep in the context only the first n_kept tokens of the response (audio_join.kept_tokens)."""
-        lead = len(self.tok.encode(self.lead + prefill if prefill else self.lead, add_special_tokens=False))
+    def set_retained_tokens(self, n_kept, prefill_text=None):
+        """After an interruption: keep in the context only the first n_kept tokens of the response (audio_join.get_retained_token_count)."""
+        lead = len(self.tok.encode(self.lead + prefill_text if prefill_text else self.lead, add_special_tokens=False))
         keep = self._n_before + lead + n_kept
         if keep < self.get_context_length(): self.model.llm_past_key_values.crop(keep)
 

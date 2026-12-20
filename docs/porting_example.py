@@ -32,7 +32,7 @@ RESPONSES = [
     "Absolutely, I've added it to your booking.",
     "You're welcome, have a lovely stay!",
 ]
-SR = 24000
+SAMPLE_RATE_HZ = 24000
 END = 0
 
 
@@ -58,7 +58,7 @@ class ScriptedModel(ModelAdapter):
 
     # step 1: the response's first tokens, one at a time; the context is left as it was
     @contextmanager
-    def init_decoding_session(self, seed=None, history=()):
+    def init_decoding_session(self, seed=None, agent_response_texts=()):
         script, n0 = self.responses[self.turn] + [END], len(self.context)
         pos = []
 
@@ -71,21 +71,21 @@ class ScriptedModel(ModelAdapter):
         finally: del self.context[n0:]
 
     # step 3: the response after the played words, starting with the forced tokens
-    def generate_response(self, prefill=None, forced_token_ids=(), history=()):
+    def generate_response(self, prefill_text=None, forced_token_ids=(), agent_response_texts=()):
         script = self.responses[self.turn]
         k = 0
-        if prefill:
-            want = get_words(prefill)
+        if prefill_text:
+            want = get_words(prefill_text)
             while k < len(script) and get_words(self.get_text_from_token_ids(script[:k])) != want: k += 1
             # the prefill's own final mark ("Right," for a played "Right.") stands in for the response's
-            if prefill.rstrip()[-1:] in ',.!?' and k < len(script) and self.vocab[script[k]] in ',.!?': k += 1
+            if prefill_text.rstrip()[-1:] in ',.!?' and k < len(script) and self.vocab[script[k]] in ',.!?': k += 1
         rest = script[k:]
         assert list(rest[:len(forced_token_ids)]) == list(forced_token_ids), 'the response must start with the forced tokens'
         self.context.extend(rest)
         self.turn += 1
         for i in range(0, len(rest), 4):                      # four tokens per chunk; a quarter second of audio per token
             chunk = rest[i:i + 4]
-            yield np.zeros(len(chunk) * SR // 4, np.float32), self.get_text_from_token_ids(chunk)
+            yield np.zeros(len(chunk) * SAMPLE_RATE_HZ // 4, np.float32), self.get_text_from_token_ids(chunk)
 
     # optional: a call
     def init_call(self):

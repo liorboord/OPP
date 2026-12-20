@@ -20,9 +20,9 @@ languages/                     the domains, at the repository root
 |---|---|---|
 | `unit.interjections` | `opp/segmentation.py` | Words that, at the start of a response, merge into the chunk after them ("Oh, I see.") |
 | `unit.hesitations` | `opp/segmentation.py` | Hesitation sounds, flagged when a response starts with one |
-| `unit.receipt_words` | `opp/segmentation.py` | Words that start a receipt pair ("Okay, got it."); never a vocative |
+| `unit.acknowledgment_words` | `opp/segmentation.py` | Words that start a acknowledgment pair ("Okay, got it."); never a vocative |
 | `unit.contractions` | `opp/segmentation.py` | Long form → canonical form, applied in order before matching ("i am" → "i'm") |
-| `unit.short_receipts` | `opp/segmentation.py` | The second half of a receipt pair, kept in the same unit |
+| `unit.short_acknowledgments` | `opp/segmentation.py` | The second half of a acknowledgment pair, kept in the same unit |
 | `unit.never_vocative` | `opp/segmentation.py` | Capitalised words followed by a comma that are not a name ("Certainly,") |
 | `unit.discourse_markers` | `opp/segmentation.py` | Markers skipped at the start, like a vocative ("By the way,") |
 | `unit.families` | `opp/segmentation.py` | Response families: name and regex on the canonical text, first match wins; also not vocatives |

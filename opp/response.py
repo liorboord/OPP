@@ -33,9 +33,9 @@ def create_agent_turn_state(adapter, catalog, rotation, call_state, seed=None, c
     """Steps 1 and 2 for one turn. Returns an AgentTurnState; its clip_selection.clip is what to play (None: nothing)."""
     if not cfg['enabled']:
         return AgentTurnState(ClipSelection(clip_selection.NONE, selection_reason='OPP off'))
-    with adapter.init_decoding_session(seed=seed, history=call_state.agent_response_texts) as generate_next_text_token:
+    with adapter.init_decoding_session(seed=seed, agent_response_texts=call_state.agent_response_texts) as generate_next_text_token:
         r = token_generation.generate_text_tokens(generate_next_text_token, adapter.get_text_from_token_ids, adapter.stop_ids,
-                                                  cap=cfg['read_cap_tokens'])
+                                                  token_limit=cfg['text_token_limit'])
     s = clip_selection.find_matching_clip(r.text, catalog, rotation, call_state.clip_selections, cfg['no_repeat_turns'],
                                           cfg['first_word_share'], cfg['first_word_clips'])
     agent_turn = AgentTurnState(s, r)
@@ -44,7 +44,7 @@ def create_agent_turn_state(adapter, catalog, rotation, call_state, seed=None, c
         if cfg['continue_from_read']:
             agent_turn.forced_token_ids = continuation.get_continuation_token_ids(
                 r.token_ids, s.matched_text, adapter.get_text_from_token_ids, adapter.unforceable_ids)
-        agent_turn.retry_on_empty_response = (cfg['retry_if_empty']
+        agent_turn.retry_on_empty_response = (cfg['retry_on_empty_response']
                                               and bool(continuation.get_continuation_words(r.text, s.matched_text)))
     call_state.clip_selections.append(s)     # a 'none' decision is kept too: the turn counts toward the cooldown and the quota
     return agent_turn
@@ -59,7 +59,7 @@ def stream_response(adapter, agent_turn, call_state, on_audio, seed=None, cancel
     def gen(with_history):
         texts.clear()
         return adapter.generate_response(agent_turn.prefill_text, agent_turn.forced_token_ids,
-                                         history=call_state.agent_response_texts if with_history else ())
+                                         agent_response_texts=call_state.agent_response_texts if with_history else ())
     adapter.init_generation(seed)
     own_words = agent_turn.clip_selection.selection_type != clip_selection.NONE
     outcome, _ = continuation.stream_live_audio(gen, chunk, cancelled, adapter.restore_generation_context, own_words,

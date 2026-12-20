@@ -6,7 +6,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location('check', os.path.join(ROOT, 'opp_minicpmo', 'check_run_records.py'))
 check = importlib.util.module_from_spec(spec); spec.loader.exec_module(check)
-F = check.F
+F = check.RECORD_FIELDS
 SETTINGS = {F['on']: True, F['force']: False}
 
 

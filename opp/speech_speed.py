@@ -12,7 +12,7 @@ response stretched chunk by chunk is the same, sample for sample, as the whole r
 last FRAME + TOL input samples (about 42 ms) until the next chunk or flush(). Pure: no I/O, no clock."""
 import numpy as np
 
-SR = 24000
+SAMPLE_RATE_HZ = 24000
 FRAME = 720                         # 30 ms output frames, 50 % overlap
 HOP = FRAME // 2                    # 15 ms synthesis hop
 TOL = 288                           # 12 ms search either side of the nominal input position
@@ -97,7 +97,7 @@ class SpeechStretcher:
         parts = list(parts)
         return np.concatenate(parts).astype(np.float32) if parts else np.zeros(0, np.float32)
 
-    def get_model_duration(self, s):
+    def get_model_duration_s(self, s):
         """Seconds of stretched (sent) audio -> seconds of the model's own audio they carry."""
         return None if s is None else s * self.speed
 

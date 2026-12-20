@@ -108,7 +108,7 @@ language.
 
 | Path | What |
 |---|---|
-| `opp/languages/en_US/language.json` | The US English words OPP's rules use: interjections, receipts, contractions and response families (step 1's unit), greetings (step 2), and how a recognizer's transcript of a clip is read. |
+| `opp/languages/en_US/language.json` | The US English words OPP's rules use: interjections, acknowledgments, contractions and response families (step 1's unit), greetings (step 2), and how a recognizer's transcript of a clip is read. |
 | `languages/en_US/domains/booking/catalog.json` | The paper's domain. The frozen prefix catalog (version `2026-11-24.1`): the prefix texts, the first-word list and its hesitation forms, the guard list. Texts only. |
 | `languages/en_US/domains/booking/prompt.txt`, `response_rule.txt` | The agent's system prompt, verbatim. |
 | `languages/en_US/domains/booking/caller_lines.txt` | The caller's lines of the smoke call. |

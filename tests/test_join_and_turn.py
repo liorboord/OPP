@@ -6,11 +6,11 @@ import numpy as np
 from opp import catalog as C, audio_join, clip_selection as S, response
 from opp.model import ModelAdapter
 
-SR = audio_join.SR
+SAMPLE_RATE_HZ = audio_join.SAMPLE_RATE_HZ
 
 
 def voice(silence_ms, voiced_ms):
-    return np.concatenate([np.zeros(SR * silence_ms // 1000, np.float32), np.full(SR * voiced_ms // 1000, 0.1, np.float32)])
+    return np.concatenate([np.zeros(SAMPLE_RATE_HZ * silence_ms // 1000, np.float32), np.full(SAMPLE_RATE_HZ * voiced_ms // 1000, 0.1, np.float32)])
 
 
 # -- join -------------------------------------------------------------------------------------------------------------------------
@@ -18,17 +18,17 @@ def voice(silence_ms, voiced_ms):
 def test_gate_keeps_only_the_lead_in_before_the_voice():
     g = audio_join.SilenceGate(lead_in_ms=120)
     out = np.concatenate([g.process_audio_chunk(c) for c in np.array_split(voice(300, 200), 5)] + [g.flush()])
-    assert len(out) == SR * (120 + 200) // 1000 and g.get_statistics()['leading_silence_dropped_ms'] == 180
+    assert len(out) == SAMPLE_RATE_HZ * (120 + 200) // 1000 and g.get_statistics()['leading_silence_dropped_ms'] == 180
 
 
 def test_gate_after_a_clip_uses_the_shorter_lead_in():
     g = audio_join.SilenceGate(); g.set_lead_in_ms(audio_join.LEAD_IN_AFTER_CLIP_MS)
     out = g.process_audio_chunk(voice(300, 100))
-    assert len(out) == SR * (30 + 100) // 1000
+    assert len(out) == SAMPLE_RATE_HZ * (30 + 100) // 1000
 
 
 def test_gate_never_drops_more_than_the_cap():
-    g = audio_join.SilenceGate(lead_in_ms=120, max_ms=600)
+    g = audio_join.SilenceGate(lead_in_ms=120, max_held_ms=600)
     x = voice(1000, 100)
     out = np.concatenate([g.process_audio_chunk(x), g.flush()])
     assert len(out) == len(x) and g.state == 'capped'
@@ -42,7 +42,7 @@ def test_gate_off_passes_everything():
 
 def test_heard_is_clip_then_live_voice():
     clip = (np.ones(100) * 1000).astype(np.int16)
-    h = audio_join.heard(clip, [np.ones(50, np.float32)])
+    h = audio_join.create_heard_audio(clip, [np.ones(50, np.float32)])
     assert len(h) == 150 and abs(h[0] - 1000 / 32768) < 1e-6 and h[-1] == 1.0
 
 
@@ -59,15 +59,15 @@ class FakeAdapter(ModelAdapter):
     def get_text_from_token_ids(self, ids): return ''.join(self.pieces[i] for i in ids)
 
     @contextmanager
-    def init_decoding_session(self, seed=None, history=()):
+    def init_decoding_session(self, seed=None, agent_response_texts=()):
         def generate_next_text_token(ids):
             nxt = 0 if ids is None else ids[-1] + 1
             return -1 if nxt >= len(self.pieces) else nxt
         yield generate_next_text_token
 
-    def generate_response(self, prefill=None, forced_token_ids=(), history=()):
-        self.calls.append((prefill, list(forced_token_ids)))
-        rest = ''.join(self.pieces)[len((prefill or '').rstrip(',')) if prefill else 0:]
+    def generate_response(self, prefill_text=None, forced_token_ids=(), agent_response_texts=()):
+        self.calls.append((prefill_text, list(forced_token_ids)))
+        rest = ''.join(self.pieces)[len((prefill_text or '').rstrip(',')) if prefill_text else 0:]
         yield np.zeros(2400, np.float32), rest
 
 

@@ -13,20 +13,20 @@ from enum import Enum
 
 from opp.segmentation import get_first_speakable_unit
 
-CAP = 10   # tokens
+TOKEN_LIMIT = 10   # tokens
 
 
 def is_speakable_unit_complete(text):
     """The response's first speakable unit has ended and at least one more token follows it, so the boundary is confirmed:
     "I see. When" yes; "I see." not yet (it may go on "I see..."); "I see a" not yet (no boundary has been read)."""
-    return bool(text.strip()) and get_first_speakable_unit(text)['end'] < len(text.rstrip())
+    return bool(text.strip()) and get_first_speakable_unit(text).end < len(text.rstrip())
 
 
 class DecodingStopReason(Enum):
     """Why step 1 stopped reading."""
     UNIT_COMPLETE = 'unit_complete'    # the first speakable unit has closed, and one more token was read
     END_TOKEN = 'end_token'            # the response ended
-    TOKEN_LIMIT = 'token_limit'        # the cap was reached before either
+    TOKEN_LIMIT = 'token_limit'        # the token limit was reached before either
 
 
 @dataclass
@@ -38,7 +38,7 @@ class TextDecodingResult:
     stop_reason: DecodingStopReason
 
 
-def generate_text_tokens(generate_next_text_token, decode, stop_ids, cap=CAP, clock=None):
+def generate_text_tokens(generate_next_text_token, decode, stop_ids, token_limit=TOKEN_LIMIT, clock=None):
     """Read the start of the response.
 
     generate_next_text_token(ids) feeds ids into the model's context and returns the next token id; with None it feeds the
@@ -54,6 +54,6 @@ def generate_text_tokens(generate_next_text_token, decode, stop_ids, cap=CAP, cl
         if nxt in stop_ids: reason = DecodingStopReason.END_TOKEN; break
         ids.append(nxt)
         if is_speakable_unit_complete(decode(ids)): reason = DecodingStopReason.UNIT_COMPLETE; break
-        if len(ids) >= cap: reason = DecodingStopReason.TOKEN_LIMIT; break
+        if len(ids) >= token_limit: reason = DecodingStopReason.TOKEN_LIMIT; break
         nxt = generate_next_text_token([nxt])
     return TextDecodingResult(ids, decode(ids), ms, reason)

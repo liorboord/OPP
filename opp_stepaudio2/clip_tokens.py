@@ -147,7 +147,7 @@ def main():
         row = dict(turn=k + 1, caller=line, seed=seed, read=r.text, baseline_text=tok.decode(S.text_ids(base)),
                    baseline_first_chunk_ms=base_ms[audio_at[need - 1]] if len(audio_at) >= need else None)
         unit_complete = r.stop_reason is DecodingStopReason.UNIT_COMPLETE
-        prefix = segmentation.get_first_speakable_unit(r.text)['unit'].strip() if unit_complete else None
+        prefix = segmentation.get_first_speakable_unit(r.text).unit.strip() if unit_complete else None
         n_text = next((n for n in range(1, len(r.token_ids) + 1) if tok.decode(r.token_ids[:n]).strip() == prefix), None) if prefix else None
         row['prefix'] = prefix
         if n_text:

@@ -24,7 +24,7 @@ def test_unit_closed():
     assert not token_generation.is_speakable_unit_complete('I see.')
     assert not token_generation.is_speakable_unit_complete('I see a')
     assert not token_generation.is_speakable_unit_complete('Oh,')                     # an interjection merges with what follows
-    assert token_generation.is_speakable_unit_complete('Okay, got it. Your')         # a receipt pair is one unit
+    assert token_generation.is_speakable_unit_complete('Okay, got it. Your')         # a acknowledgment pair is one unit
 
 
 def test_reading_stops_one_token_after_the_unit():
@@ -39,7 +39,7 @@ def test_reading_stops_at_an_end_token_and_at_the_cap():
     assert r.text == 'Yes.' and r.stop_reason is DecodingStopReason.END_TOKEN
     assert len(r.token_generation_times_ms) == len(r.token_ids) + 1     # the end token's step is timed, its id is not kept
     t = Toy(['We'] + [' x'] * 20)
-    r = token_generation.generate_text_tokens(stepper(21), t.decode, stop_ids={-1}, cap=10)
+    r = token_generation.generate_text_tokens(stepper(21), t.decode, stop_ids={-1}, token_limit=10)
     assert len(r.token_ids) == 10 and r.stop_reason is DecodingStopReason.TOKEN_LIMIT
 
 
@@ -55,18 +55,18 @@ def test_model_text_turns_a_final_period_into_a_comma():
 def test_continuation_after_the_played_words():
     t = Toy(['Okay', ',', ' no', ' problem', '.', ' Your', ' table'])
     c = continuation.find_continuation(list(range(7)), 'Okay, no problem.', t.decode)
-    assert c['ids'] == [5, 6] and c['text'] == ' Your table' and c['split'] == 5
+    assert c.token_ids == [5, 6] and c.text == ' Your table' and c.split_index == 5
 
 
 def test_continuation_stops_before_an_unforceable_token():
     t = Toy(['Sure', ',', ' the', ':', ' room'])
-    c = continuation.find_continuation(list(range(5)), 'Sure,', t.decode, bad={3})
-    assert c['ids'] == [2]
+    c = continuation.find_continuation(list(range(5)), 'Sure,', t.decode, unforceable_ids={3})
+    assert c.token_ids == [2]
 
 
 def test_no_continuation_when_the_played_words_end_inside_a_token():
     t = Toy(['Sure', ', the', ' room'])
-    assert continuation.find_continuation([0, 1, 2], 'Sure,', t.decode)['ids'] == []
+    assert continuation.find_continuation([0, 1, 2], 'Sure,', t.decode).token_ids == []
 
 
 def test_words_after_and_starts_as_read():

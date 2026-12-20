@@ -23,9 +23,9 @@ port with no neural network, and `opp_minicpmo/adapter.py` is the full one for M
 | `get_text_from_token_ids(ids)` | Token ids to text, as the model's tokenizer does it. |
 | `stop_ids` | The tokens that end a response. |
 | `unforceable_ids` | Tokens that must never be forced in step 3: end tokens, and any the model's sampler forbids. |
-| `init_decoding_session(seed, history)` | Step 1. A context manager that yields `generate_next_text_token(ids)`: with `None` it feeds the assistant turn's lead-in and returns the first text token; with `[t]` it feeds `t` and returns the next one. On exit the context is exactly as it was. |
+| `init_decoding_session(seed, agent_response_texts)` | Step 1. A context manager that yields `generate_next_text_token(ids)`: with `None` it feeds the assistant turn's lead-in and returns the first text token; with `[t]` it feeds `t` and returns the next one. On exit the context is exactly as it was. |
 | `init_generation(seed)` | Called once per turn before the live voice: remember where `restore_generation_context` returns to, and seed the response's sampling. |
-| `generate_response(prefill, forced_token_ids, history)` | Step 3. Generate the response as if `prefill` (text) had already been spoken, with `forced_token_ids` as its first tokens, then sample freely. Yield `(audio, text)` chunks of the live voice only (float32, 24 kHz). |
+| `generate_response(prefill_text, forced_token_ids, agent_response_texts)` | Step 3. Generate the response as if `prefill_text` had already been spoken, with `forced_token_ids` as its first tokens, then sample freely. Yield `(audio, text)` chunks of the live voice only (float32, 24 kHz). |
 | `restore_generation_context()` | Undo what a failed `generate_response` added to the context. |
 
 ### Optional

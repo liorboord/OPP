@@ -32,7 +32,7 @@ class PrefixClip:
 @dataclass(frozen=True)
 class FirstWordClip:
     word: str
-    form: str               # what the clip says, e.g. "We, um..."
+    spoken_text: str        # what the clip says, e.g. "We, um..." (the catalog file's "form")
     clip: str = ''
     sha256: str = ''
 

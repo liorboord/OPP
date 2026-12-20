@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE.parent))
 from opp import clip_rendering as takes  # noqa: E402
 from opp_minicpmo import config  # noqa: E402
 
-SR_ASR = 16000
+ASR_SAMPLE_RATE_HZ = 16000
 WHISPER = 'openai/whisper-large-v3-turbo'
 LANG = config.WHISPER_LANGUAGE
 # Whisper's second pass on a first-word clip is prompted with text written in hesitations, so that it writes them out
@@ -46,7 +46,7 @@ class Whisper:
     @staticmethod
     def to16k(x24):
         import librosa
-        return librosa.resample(np.asarray(x24, np.float32), orig_sr=24000, target_sr=SR_ASR)
+        return librosa.resample(np.asarray(x24, np.float32), orig_sr=24000, target_sr=ASR_SAMPLE_RATE_HZ)
 
     def text(self, x24):
         return self.asr(self.to16k(x24), generate_kwargs={'language': LANG})['text'].strip()

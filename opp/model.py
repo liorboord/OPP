@@ -30,11 +30,11 @@ class ModelAdapter(ABC):
 
     @abstractmethod
     @contextmanager
-    def init_decoding_session(self, seed=None, history=()):
+    def init_decoding_session(self, seed=None, agent_response_texts=()):
         """Step 1. A decoding session: entering it yields generate_next_text_token(ids) -> next text token id (with None it
         feeds the assistant turn's lead-in, with [t] it feeds t), and leaving it restores the context. Each call runs one forward
-        pass. Each token is drawn as the live response would draw it (its sampling settings and repetition penalty, history being
-        the earlier responses of the call, seeded with seed). No audio is made. On exit the context is rolled back to where
+        pass. Each token is drawn as the live response would draw it (its sampling settings and repetition penalty, agent_response_texts
+        being the earlier responses of the call, seeded with seed). No audio is made. On exit the context is rolled back to where
         it was, whatever happened."""
 
     def init_generation(self, seed=None):
@@ -42,8 +42,8 @@ class ModelAdapter(ABC):
         returns to, and seed the response's sampling."""
 
     @abstractmethod
-    def generate_response(self, prefill=None, forced_token_ids=(), history=()):
-        """Step 3. Generate the response with prefill (text) at its start, treated as already spoken: the first generated
+    def generate_response(self, prefill_text=None, forced_token_ids=(), agent_response_texts=()):
+        """Step 3. Generate the response with prefill_text at its start, treated as already spoken: the first generated
         tokens are forced_token_ids, then sampling is free. Yields (audio float32 24 kHz, text) chunks of the live voice only.
         Raises continuation.EmptyFirstChunk when the response ends on its first token, before any audio."""
 
