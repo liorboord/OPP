@@ -4,7 +4,7 @@ Code for the paper:
 
 > **Organic Prefix Pre-play: Masking Spoken Language Model Latency with the Response's Own First Words**<br>
 > Lior Boord, Uri Malamud and Barak Or<br>
-> *Paper: [link to come](#)* · *Citation: `CITATION.cff`*
+> *Paper: [doi.org/10.5281/zenodo.25448861](https://doi.org/10.5281/zenodo.25448861) (Zenodo preprint)* · *Citation: `CITATION.cff`*
 
 ## Overview
 
@@ -55,17 +55,20 @@ How the videos are made: [`demo/`](demo/).*
 <!-- verbatim: the paper -->
 In conversation, humans begin to respond about a fifth of a second after the other speaker stops. Spoken dialogue systems
 built on language models typically take a second or more, because each response must be generated before its first sound can
-be played. Published latency-masking techniques fill this delay with speech that originates outside the response, such as
-pre-recorded fillers, prefixes drafted by an auxiliary model, or cached full responses. Such non-organic speech adds
+be played. Most published latency-masking techniques fill this delay with speech that originates outside the response, such
+as pre-recorded fillers, prefixes drafted by an auxiliary model, or cached full responses. Such non-organic speech adds
 extraneous words, may disagree with the response, or replaces it altogether. We propose organic prefix pre-play (OPP), a
-method that masks this delay using the response's own first words without requiring an auxiliary model or additional training.
-In spoken language models that generate text before speech, text tokens are available well before speech synthesis begins. OPP
-reads the model's first text tokens as they are generated and, when they match a pre-recorded clip of the response prefix or
-of the first word, plays the clip immediately in the model's own voice. It then prefills the played words, so that the speech
-token decoder synthesizes only the continuation. On SpokenWOZ booking calls replayed in real time to MiniCPM-o 4.5, OPP played
-a clip on 75.6% of turns and reduced median time to first audio from 1.53 s to 0.56 s. It met the LLM-judge quality criterion
-set before the run, and in a blind listening test its responses were rated more natural and more responsive. We release a
-reference implementation of OPP, the prefix catalog, and the per-turn results.
+method that masks this delay using the response's own first words, without an auxiliary model or additional training. It
+builds on prefix concentration, largely overlooked in latency masking: a small set of prefixes opens most responses, so clips
+recorded in advance can cover most turns. In spoken language models that generate text before speech, text tokens are
+available well before speech synthesis begins. OPP reads the model's first text tokens as they are generated and, when they
+match a clip of the response prefix or of the first word, plays the clip immediately in the model's own voice. It then
+prefills the played words, so that the speech token decoder synthesizes only the continuation. On SpokenWOZ booking calls
+replayed in real time to MiniCPM-o 4.5, OPP played a clip on 75.6% of turns and reduced median time to first audio from 1.53
+s to 0.56 s. Prefilling the played words instead of synthesizing them again cut the initial-to-main gap (the silence after
+the clip) and the time to continuation by a median of 0.84 s. OPP met the LLM-judge quality criterion set before the run, and
+in a blind listening test its responses were rated more natural and more responsive. We release the code, prefix catalog, and
+per-turn results.
 <!-- /verbatim -->
 
 > **Scope.** This repository is a reference implementation and a demo of the method, with the paper's evaluation data. The
