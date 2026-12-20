@@ -22,7 +22,7 @@ def write(tmp_path, recs):
 
 
 def catalog():
-    return check.C.load(os.path.join(ROOT, 'languages', 'en_US', 'domains', 'booking', 'catalog.json'))
+    return check.C.load_catalog(os.path.join(ROOT, 'languages', 'en_US', 'domains', 'booking', 'catalog.json'))
 
 
 def test_agreeing_records_pass(tmp_path):

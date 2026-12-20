@@ -3,14 +3,14 @@
     OPP_VOICE=/path/to/ref_en_dlc_1.wav python opp_minicpmo/render_clips.py [--only TEXT ...] [--force]
 
 Each clip in clips.json (this implementation's recording of languages/en_US/domains/booking/catalog.json) is rendered as the test run
-rendered it (opp/clips.py has the rules), with the seed and carrier clips.json records, checked by Whisper large-v3-turbo,
+rendered it (opp/clip_rendering.py has the rules), with the seed and carrier clips.json records, checked by Whisper large-v3-turbo,
 and written to opp_minicpmo/<clip path> (int16, 24 kHz, at the model's own pace: the speech speed is applied when a clip
 plays). A clip already on disk is kept unless --force.
 
 GPU inference is not bit-exact across GPUs and library versions, so a rendered clip is a new take of the same words with the
 same settings, not the file the test run played; clips.json's sha256 names that file. The report says per clip which seed
 passed, what Whisper heard, and whether the file is byte-identical to the test run's. A clip that fails every try is left out
-and is never played (opp.catalog.load(path, on_disk=True) drops clips that are not on disk).
+and is never played (opp.catalog.load_catalog(path, on_disk=True) drops clips that are not on disk).
 
 Needs a CUDA GPU and the model's requirements. On one A100-SXM4-80GB the full render took 34 minutes, and 153 of
 161 clips passed (2026-12-02)."""
@@ -24,14 +24,14 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from opp import clips as takes  # noqa: E402
+from opp import clip_rendering as takes  # noqa: E402
 from opp_minicpmo import config  # noqa: E402
 
 SR_ASR = 16000
 WHISPER = 'openai/whisper-large-v3-turbo'
 LANG = config.WHISPER_LANGUAGE
 # Whisper's second pass on a first-word clip is prompted with text written in hesitations, so that it writes them out
-# (opp/clips.py, render_first_word).
+# (opp/clip_rendering.py, render_first_word).
 HESITATION_PROMPT = config.WHISPER_HESITATION_PROMPT
 
 
@@ -99,16 +99,16 @@ def main(argv=None):
     ap.add_argument('--report', default=str(HERE / 'clips' / 'render_report.json'))
     a = ap.parse_args(argv)
     import soundfile as sf
-    from opp_minicpmo.adapter import MiniCPMo
+    from opp_minicpmo.adapter import MiniCPMoAdapter
     catalog, clips = json.load(open(a.catalog)), json.load(open(a.clips))
     root = pathlib.Path(a.clips).resolve().parent
-    model, w = MiniCPMo(), Whisper()
+    model, w = MiniCPMoAdapter(), Whisper()
     report, n_ok, n_same = [], 0, 0
     for entry, kind, text, word in jobs(catalog, clips):
         if a.only and text not in a.only: continue
         out = root / entry['clip']
         if out.exists() and not a.force: continue
-        pcm, info = render_one(kind, text, word, entry.get('render') or {}, model.say, w)
+        pcm, info = render_one(kind, text, word, entry.get('render') or {}, model.generate_audio_from_text, w)
         row = dict(text=text, kind=kind, clip=entry['clip'], ok=pcm is not None, **info)
         if pcm is not None:
             out.parent.mkdir(parents=True, exist_ok=True)

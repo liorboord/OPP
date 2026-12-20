@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 from opp import language
 from opp.catalog import STRICT_PUNCTUATION, TIE_RANK
+from opp.segmentation import get_words
 
 _W = language.load()['select']
 
@@ -26,23 +27,27 @@ EXACT, FIRST_WORD, NONE = 'exact', 'first_word', 'none'
 FIRST_WORD_RE = r"\s*([A-Za-z][A-Za-z']*)(?=\s)"
 
 
-def words_of(s):
-    return re.findall(r"[a-z0-9']+", (s or '').lower().replace('’', "'"))
+@dataclass(frozen=True)
+class ClipSelection:
+    """One selection decision. It records what was decided, not that playback completed. The same object is held by the turn
+    (AgentTurnState.clip_selection) and by the call's history (CallState.clip_selections), so it is frozen."""
+    selection_type: str                # 'exact', 'first_word' or 'none'
+    clip: object = None                # the PrefixClip or FirstWordClip that plays, None for none
+    matched_text: str = None           # the response's own words the clip stands for, as read (prefilled in step 3)
+    selection_reason: str = ''
+    selection_details: dict = field(default_factory=dict)   # diagnostics, e.g. why no first-word clip was taken
+
+    @property
+    def catalog_text(self):
+        """The clip's text as the catalog spells it (a prefix's text, or a first word); None when nothing plays. The cooldown
+        compares these, not matched_text, whose punctuation and case are the model's."""
+        return None if self.clip is None else getattr(self.clip, 'text', None) or self.clip.word
 
 
-@dataclass
-class Selection:
-    form: str                      # 'exact', 'first_word' or 'none'
-    clip: object = None            # the Prefix or FirstWordClip that plays, None for none
-    played: str = None             # the response's own words the clip stands for, as read (prefilled in step 3)
-    reason: str = ''
-    details: dict = field(default_factory=dict)
-
-
-def _match_one(text, prefix_text):
+def _match_prefix(text, prefix_text):
     """(said, punct, punct_same) when text opens with prefix_text's words followed by a phrase boundary, else None."""
     t = (text or '').replace('’', "'")
-    w = words_of(prefix_text)
+    w = get_words(prefix_text)
     if not w: return None
     m = re.match(r"^\W*" + r"\W+".join(re.escape(x) for x in w) + r"(?![a-z0-9'])", t, re.I)
     if not m: return None
@@ -52,32 +57,34 @@ def _match_one(text, prefix_text):
     return (text or '')[:m.end() + p.end()], punct, punct[0] == prefix_text.strip()[-1]
 
 
-def match_prefix(text, prefixes):
+def find_matching_prefix(text, prefixes):
     """The catalog prefix the response opens with, or None: more words first, then the response's own punctuation, then
     cut > phrase > whole. A cut or phrase prefix matches only with the response's punctuation. A longer prefix without a
     boundary does not block a shorter one that has one ("Oh, I see what" -> "Oh,").
     Returns dict(prefix, said, punct, punct_same)."""
     best = None
     for p in sorted(prefixes, key=lambda x: x.text):
-        m = _match_one(text, p.text)
+        m = _match_prefix(text, p.text)
         if not m: continue
         said, punct, same = m
         if p.kind in STRICT_PUNCTUATION and not same: continue
-        key = (len(words_of(p.text)), same, TIE_RANK[p.kind])
+        key = (len(get_words(p.text)), same, TIE_RANK[p.kind])
         if best is None or key > best[0]:
             best = (key, dict(prefix=p, said=said, punct=punct, punct_same=same))
     return best[1] if best else None
 
 
-def played_recently(played_per_turn, n=NO_REPEAT_TURNS):
-    """The words of the clips played in the last n turns (one entry per earlier turn, None for a turn without a clip)."""
-    return {tuple(words_of(x)) for x in (list(played_per_turn)[-n:] if n > 0 else []) if x} - {()}
+def get_recently_played_clips(clip_selections, n=NO_REPEAT_TURNS):
+    """The words of the clips selected in the last n turns. clip_selections: one ClipSelection per earlier turn, oldest
+    first; a turn without a clip counts as a turn."""
+    recent = list(clip_selections)[-n:] if n > 0 else []
+    return {tuple(get_words(s.catalog_text)) for s in recent if s.catalog_text} - {()}
 
 
-def first_word_choice(text, words, guard=(), forms_per_turn=(), share=FIRST_WORD_SHARE):
+def find_matching_first_word(text, words, guard=(), selection_types=(), share=FIRST_WORD_SHARE):
     """(word, None) when the response may open with a first-word clip, else (None, why).
-    words: the words with clips; guard: phrases whose words never get one; forms_per_turn: the form of each earlier turn of this
-    call, oldest first (None for a turn that was not read, e.g. a greeting)."""
+    words: the words with clips; guard: phrases whose words never get one; selection_types: the selection type of each earlier
+    turn of this call, oldest first (None for a turn that was not read, e.g. a greeting)."""
     t = (text or '').replace('’', "'")
     if not t.strip(): return None, 'nothing read'
     fw = re.match(FIRST_WORD_RE, t)
@@ -91,7 +98,7 @@ def first_word_choice(text, words, guard=(), forms_per_turn=(), share=FIRST_WORD
         if len(pw) > 1 and ow[:len(pw)] == pw: return None, f'{p!r} has its words here'
     key = next((x for x in words if x.lower() == w.lower()), None)
     if key is None: return None, f'{w!r} has no first-word clip'
-    recent = list(forms_per_turn or [])
+    recent = list(selection_types or [])
     if recent and recent[-1] == FIRST_WORD: return None, f'{w!r}, but the last turn had a first-word clip'
     n, used = len(recent) + 1, sum(f == FIRST_WORD for f in recent)
     per = round(1 / share)
@@ -99,27 +106,30 @@ def first_word_choice(text, words, guard=(), forms_per_turn=(), share=FIRST_WORD
     return key, None
 
 
-def select(text, catalog, rotation, played_per_turn=(), forms_per_turn=(), no_repeat_turns=NO_REPEAT_TURNS,
-           first_word_share=FIRST_WORD_SHARE, first_word_clips=True):
-    """The clip for this turn, from the text step 1 read.
-    played_per_turn: the clip text played on each earlier turn of this call (a prefix's text, or a first word), None for none.
-    forms_per_turn: each earlier turn's Selection.form. rotation: catalog.Rotation, shared across calls."""
-    avoid = played_recently(played_per_turn, no_repeat_turns)
-    m = match_prefix(text, catalog.prefixes)
-    if m and tuple(words_of(m['prefix'].text)) in avoid:
-        sel = Selection(NONE, reason=f"exact {m['said'].strip()!r} played in the last {no_repeat_turns} turns",
-                        details=dict(repeat_skipped=m['prefix'].text))
+def find_matching_clip(text, catalog, rotation, clip_selections=(), no_repeat_turns=NO_REPEAT_TURNS,
+                       first_word_share=FIRST_WORD_SHARE, first_word_clips=True):
+    """The clip for this turn, from the text step 1 read. Always returns a ClipSelection: selection_type 'none' and clip None
+    when nothing plays.
+    clip_selections: the ClipSelection of each earlier turn of this call, oldest first. rotation: catalog.ClipRotation, shared
+    across calls."""
+    avoid = get_recently_played_clips(clip_selections, no_repeat_turns)
+    m = find_matching_prefix(text, catalog.prefixes)
+    if m and tuple(get_words(m['prefix'].text)) in avoid:
+        none = ClipSelection(NONE, selection_reason=f"exact {m['said'].strip()!r} played in the last {no_repeat_turns} turns",
+                             selection_details=dict(repeat_skipped=m['prefix'].text))
     elif m:
-        return Selection(EXACT, m['prefix'], m['said'], f"exact: the response starts {m['said'].strip()!r}",
-                         dict(punct_same=m['punct_same'], kind=m['prefix'].kind))
+        return ClipSelection(EXACT, m['prefix'], m['said'], f"exact: the response starts {m['said'].strip()!r}",
+                             dict(punct_same=m['punct_same'], kind=m['prefix'].kind))
     else:
-        sel = Selection(NONE, reason='no prefix matched')
-    if not first_word_clips: return sel
+        none = ClipSelection(NONE, selection_reason='no prefix matched')
+    if not first_word_clips: return none
     words = [w for w, clips in catalog.first_words.items() if clips]
-    key, why = first_word_choice(text, words, catalog.first_word_guard, forms_per_turn, first_word_share)
+    key, why = find_matching_first_word(text, words, catalog.first_word_guard, [s.selection_type for s in clip_selections],
+                                        first_word_share)
     if key is None:
-        sel.details['first_word'] = why
-        return sel
-    clip = rotation.take(catalog, key)
+        none.selection_details['first_word'] = why
+        return none
+    clip = rotation.get_next_clip(catalog, key)
     said = re.match(FIRST_WORD_RE, (text or '').replace('’', "'")).group(0).strip()
-    return Selection(FIRST_WORD, clip, said, f'first word: the response starts {key!r}', dict(sel.details, exact=sel.reason))
+    return ClipSelection(FIRST_WORD, clip, said, f'first word: the response starts {key!r}',
+                         dict(none.selection_details, exact=none.selection_reason))

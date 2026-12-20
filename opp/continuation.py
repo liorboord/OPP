@@ -3,16 +3,17 @@
 The played words are given to the model as text at the start of the response, so it treats them as already spoken and voices
 only what follows. Three details matter:
 
-  model_text            a played prefix ending in "." or "!" is prefilled with a comma instead ("Right." plays, the model reads
-                        "Right,"), so the response goes on rather than ending at the prefix.
-  continuation_after    the tokens step 1 read past the played words are forced as the response's first generated tokens, so
-                        the live voice continues exactly what was read instead of drawing those tokens again.
-  live_voice            if the response comes back empty right after the model's own words although step 1 saw it go on,
-                        it is generated once more; still empty, the clip alone is the response."""
-from opp.select import words_of
+  get_prefill_text             a played prefix ending in "." or "!" is prefilled with a comma instead ("Right." plays, the
+                               model reads "Right,"), so the response goes on rather than ending at the prefix.
+  get_continuation_token_ids   the tokens step 1 read past the played words are forced as the response's first generated
+                               tokens, so the live voice continues exactly what was read instead of drawing those tokens again
+                               (find_continuation gives the same with its diagnostics).
+  stream_live_audio            if the response comes back empty right after the model's own words although step 1 saw it go
+                               on, it is generated once more; still empty, the clip alone is the response."""
+from opp.segmentation import get_words
 
 
-def model_text(played):
+def get_prefill_text(played):
     """The played words as prefilled: a final "." or "!" becomes ","; an ellipsis, "?" and a comma are kept."""
     if not played: return played
     t = played.rstrip()
@@ -20,7 +21,7 @@ def model_text(played):
     return t[:-1] + ','
 
 
-def continuation_after(ids, played, decode, bad=()):
+def find_continuation(ids, played, decode, bad=()):
     """The token ids step 1 read after the played words, to force at the start of the live voice.
     The split is the first k whose ids[:k] decode to `played` (trailing spaces aside); if the played words end inside a token,
     nothing is forced. The rest is cut before the first id in `bad` (tokens the model's sampler forbids, and end tokens: a forced
@@ -39,7 +40,13 @@ def continuation_after(ids, played, decode, bad=()):
     return dict(ids=rest, text=text, split=k, reason='forced' + (' (cut before a forbidden or end token)' if cut is not None else ''))
 
 
-def joined(prefix, continuation):
+def get_continuation_token_ids(ids, played, decode, bad=()):
+    """The token ids to force at the start of the live voice: find_continuation's ids, without its diagnostics. Empty when
+    nothing can be forced."""
+    return find_continuation(ids, played, decode, bad)['ids']
+
+
+def create_response_text(prefix, continuation):
     """The response's text as heard: the prefilled words, then the live voice's text. A space between them, except before
     punctuation (the continuation may go on with "," after "Cool, so"). Earlier responses enter the repetition penalty in
     this form."""
@@ -48,13 +55,13 @@ def joined(prefix, continuation):
     return o + c if c[0] in ',.;:!?…)' else o + ' ' + c
 
 
-def words_after(read, played):
+def get_continuation_words(read, played):
     """The words step 1 read after the played words ("So, what's on your mind" after "So," -> "what's on your mind")."""
-    d, o = words_of(read), words_of(played)
+    d, o = get_words(read), get_words(played)
     return ' '.join(d[len(o):]) if o and d[:len(o)] == o else ''
 
 
-def starts_as_read(read, heard):
+def is_response_consistent(read, heard):
     """The response as heard (clip words + live voice) starts with the text step 1 read, case and spacing aside."""
     norm = lambda x: ' '.join((x or '').lower().split())
     return bool(norm(read)) and norm(heard).startswith(norm(read))
@@ -64,15 +71,15 @@ class EmptyFirstChunk(Exception):
     """Raised by an adapter when the model ends the response on its first token after the prefill, leaving nothing to voice."""
 
 
-def live_voice(generate, on_audio, cancelled, undo, own_words, retry_if_empty, sr=24000):
+def stream_live_audio(generate, on_audio, cancelled, undo, own_words, retry_on_empty_response, sr=24000):
     """Run the live voice: generate(with_history) yields (audio, text) chunks, passed to on_audio until cancelled().
-    own_words: the response opens with the model's own words (an exact match or a first-word clip). retry_if_empty: step 1
+    own_words: the response opens with the model's own words (an exact match or a first-word clip). retry_on_empty_response: step 1
     saw the response go on past them. Otherwise (no clip) an empty response is retried once without the cross-response
     repetition history. undo() rolls back what a failed attempt added to the context.
     Returns (outcome, seconds made): 'ok', 'prefix_only' (the clip alone is the response) or 'empty'."""
     made = 0.0
     for attempt, with_history in enumerate((True, False)):
-        again = own_words and retry_if_empty and attempt == 0
+        again = own_words and retry_on_empty_response and attempt == 0
         try:
             for audio, text in generate(with_history):
                 if cancelled(): break

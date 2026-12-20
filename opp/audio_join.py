@@ -54,7 +54,7 @@ class SilenceGate:
         self.ended = None                             # None, 'done' or 'cancelled'
         self.all_silent = False
 
-    def set_lead_in(self, lead_in_ms):
+    def set_lead_in_ms(self, lead_in_ms):
         """Change the lead-in before any audio was fed (a clip plays first: LEAD_IN_AFTER_CLIP_MS)."""
         if self.seen == 0 and self.on: self.lead = int(SR * max(0, lead_in_ms) / 1000)
 
@@ -73,7 +73,7 @@ class SilenceGate:
         out, self.held = self.held, np.zeros(0, np.float32)
         return self._out(out)
 
-    def feed(self, chunk):
+    def process_audio_chunk(self, chunk):
         """One chunk in, the audio to send now out (possibly empty)."""
         chunk = np.asarray(chunk, np.float32).reshape(-1)
         self._scan(chunk); self.seen += len(chunk)
@@ -89,7 +89,7 @@ class SilenceGate:
             self.state = 'capped'; return self._release()
         return np.zeros(0, np.float32)
 
-    def finish(self):
+    def flush(self):
         """The live voice ended: what is still held (all below the threshold) goes out as is."""
         self.ended = 'done'
         if self.state == 'wait':
@@ -106,7 +106,7 @@ class SilenceGate:
         self.ended = 'cancelled'
         if self.state == 'wait': self.discarded = len(self.held); self.held = np.zeros(0, np.float32); self.state = 'released'
 
-    def info(self):
+    def get_statistics(self):
         return dict(leading_silence_dropped_ms=round(self.dropped * 1000 / SR), gate=self.state,
                     onset_ms=None if self.onset is None else round(self.onset * 1000 / SR), all_silent=self.all_silent)
 

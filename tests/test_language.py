@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from opp import clips, language, select, unit
+from opp import clip_rendering, clip_selection, language, segmentation
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -26,11 +26,11 @@ def test_the_package_holds_only_the_words_and_the_domains_stay_outside():
 
 def test_the_rules_use_the_words_of_language_json():
     w = json.loads((ROOT / 'opp' / 'languages' / 'en_US' / 'language.json').read_text())
-    assert unit.INTERJ == set(w['unit']['interjections']) and unit.RECEIPT_WORDS == set(w['unit']['receipt_words'])
-    assert [f for f, _ in unit.FAMILIES] == [f for f, _ in w['unit']['families']]
-    assert select.GREETING_WORDS == tuple(w['select']['greeting_words'])
-    assert clips.CANON == w['clips']['spellings'] and clips.HUM_WORD == w['clips']['hum']['word']
-    for _, rx in unit.FAMILIES + [('greeting', select.GREETING_START)]:
+    assert segmentation.INTERJ == set(w['unit']['interjections']) and segmentation.RECEIPT_WORDS == set(w['unit']['receipt_words'])
+    assert [f for f, _ in segmentation.FAMILIES] == [f for f, _ in w['unit']['families']]
+    assert clip_selection.GREETING_WORDS == tuple(w['select']['greeting_words'])
+    assert clip_rendering.CANON == w['clips']['spellings'] and clip_rendering.HUM_WORD == w['clips']['hum']['word']
+    for _, rx in segmentation.FAMILIES + [('greeting', clip_selection.GREETING_START)]:
         re.compile(rx)
 
 

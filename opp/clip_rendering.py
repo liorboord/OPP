@@ -1,4 +1,4 @@
-"""Making and checking the catalog's clips, for any model that can say a given text (Adapter.say) and any speech recognizer.
+"""Making and checking the catalog's clips, for any model that can say a given text (ModelAdapter.generate_audio_from_text) and any speech recognizer.
 The rules are the paper's; opp_minicpmo/render_clips.py applies them to MiniCPM-o with Whisper.
 
   whole       the model says the prefix's text; its silence is cut, it must be heard as exactly its words, and must be short

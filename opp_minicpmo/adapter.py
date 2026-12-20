@@ -19,9 +19,9 @@ from contextlib import contextmanager
 
 import numpy as np
 
-from opp.model import Adapter
+from opp.model import ModelAdapter
 from opp_minicpmo import config
-from opp.resume import EmptyFirstChunk
+from opp.continuation import EmptyFirstChunk
 
 SR_IN = 16000                         # the model hears 16 kHz
 SR_OUT = 24000                        # and speaks 24 kHz
@@ -35,13 +35,13 @@ _PATCHED = {}
 
 # -- the response's own sampler, step by step -------------------------------------------------------------------------------------
 
-def penalised_ids(history_ids, read):
+def get_penalized_token_ids(history_ids, read):
     """The ids the repetition penalty acts on at the response's first tokens: the last PENALTY_WINDOW of the earlier responses'
     ids, plus what has been read so far. Each id once."""
     return list(dict.fromkeys(list(history_ids)[-PENALTY_WINDOW:] + list(read)))
 
 
-def response_logits(logits, read, *, do_sample, temperature, top_p, top_k, repetition_penalty, length_penalty=1.0,
+def get_processed_logits(logits, read, *, do_sample, temperature, top_p, top_k, repetition_penalty, length_penalty=1.0,
                     history_ids=(), forbidden_ids=(), terminator_ids=()):
     """The logits the live response draws its next token from, in chunk_generate's order: forbidden ids to -inf; repetition
     penalty (a positive logit divided, a negative one multiplied); the length penalty on the end tokens; temperature; then,
@@ -50,7 +50,7 @@ def response_logits(logits, read, *, do_sample, temperature, top_p, top_k, repet
     lg = logits.reshape(1, -1).to(dtype=torch.float32, copy=True)
     if forbidden_ids: lg[:, list(forbidden_ids)] = float('-inf')
     if repetition_penalty != 1.0:
-        ids = penalised_ids(history_ids, read)
+        ids = get_penalized_token_ids(history_ids, read)
         if ids:
             i = torch.tensor(ids, dtype=torch.long, device=lg.device); v = lg[0, i]
             lg[0, i] = torch.where(v > 0, v / repetition_penalty, v * repetition_penalty)
@@ -70,16 +70,16 @@ def response_logits(logits, read, *, do_sample, temperature, top_p, top_k, repet
     return lg
 
 
-def next_token(logits, read, *, do_sample, generator=None, **rules):
+def sample_text_token(logits, read, *, do_sample, generator=None, **rules):
     import torch
-    lg = response_logits(logits, read, do_sample=do_sample, **rules)
+    lg = get_processed_logits(logits, read, do_sample=do_sample, **rules)
     if not do_sample: return int(lg.argmax(dim=-1))
     return int(torch.multinomial(torch.softmax(lg, dim=-1), 1, generator=generator))
 
 
 # -- the chunk_generate wrapper -------------------------------------------------------------------------------------------------
 
-def _patch(utils):
+def _patch_generation(utils):
     """Wrap utils.ChunkPrefillChunkGenerate.chunk_generate once (see the module docstring)."""
     import torch
     cls = utils.ChunkPrefillChunkGenerate
@@ -112,7 +112,7 @@ def _patch(utils):
     _PATCHED[cls] = True
 
 
-class MiniCPMo(Adapter):
+class MiniCPMoAdapter(ModelAdapter):
     """MiniCPM-o 4.5 through OPP. model: an already loaded model (else it is loaded from path or the Hugging Face cache)."""
 
     def __init__(self, path=None, voice=None, prompt=config.PROMPT, model=None, sampling=config.SAMPLING, tts=config.TTS):
@@ -127,7 +127,7 @@ class MiniCPMo(Adapter):
             model.init_tts()
         self.model, self.sampling, self.tts_params = model, dict(sampling), dict(tts)
         self.utils = importlib.import_module(type(model).__module__.rsplit('.', 1)[0] + '.utils')
-        _patch(self.utils)
+        _patch_generation(self.utils)
         model.prepare_processor(processor=None, tokenizer=None)    # what reset_session would do first; kept if it exists
         self.tok = model.processor.tokenizer
         self.lead = '<|im_end|>\n<|im_start|>assistant\n' + model.think_str.replace('\\n', '\n') + '<|tts_bos|>'
@@ -143,7 +143,7 @@ class MiniCPMo(Adapter):
 
     # -- a call ------------------------------------------------------------------------------------------------------------------
 
-    def new_call(self, sid='call', prompt=None):
+    def init_call(self, sid='call', prompt=None):
         """A fresh session: the system prompt [instruction, reference voice, prompt + the short-response rule]."""
         import librosa
         ref = librosa.load(self.voice_path, sr=SR_IN, mono=True)[0]
@@ -154,12 +154,12 @@ class MiniCPMo(Adapter):
         self.model.streaming_prefill(session_id=sid, msgs=[{'role': 'system', 'content': content}], omni_mode=False, is_last_chunk=True)
         self.sid = sid
 
-    def hear(self, pcm16, last):
+    def add_audio_chunk(self, pcm16, last):
         """Prefill one chunk of the caller's audio (int16, 16 kHz; the test run used 1 s chunks, the last zero-padded)."""
         a = np.asarray(pcm16).astype(np.float32) / 32768
         self.model.streaming_prefill(session_id=self.sid, msgs=[{'role': 'user', 'content': [a]}], omni_mode=False, is_last_chunk=last)
 
-    def decode(self, ids):
+    def get_text_from_token_ids(self, ids):
         return self.tok.decode(list(ids), skip_special_tokens=True)
 
     def history_ids(self, history):
@@ -170,12 +170,12 @@ class MiniCPMo(Adapter):
         ids = [i for i in ids if any(ch.isalnum() for ch in self.tok.decode([i]))]
         return list(dict.fromkeys(reversed(ids)))[::-1]
 
-    def context_length(self):
+    def get_context_length(self):
         return self.model._get_kv_cache_length()
 
     def _logits(self, ids):
         torch, m = self.torch, self.model
-        n = self.context_length()
+        n = self.get_context_length()
         with torch.inference_mode():
             return m.llm(inputs_embeds=m.llm.get_input_embeddings()(torch.tensor([ids], device=m.device)),
                          past_key_values=m.llm_past_key_values, use_cache=True, return_dict=True,
@@ -184,39 +184,39 @@ class MiniCPMo(Adapter):
     # -- step 1 --------------------------------------------------------------------------------------------------------------------
 
     @contextmanager
-    def read(self, seed=None, history=()):
+    def init_decoding_session(self, seed=None, history=()):
         s = self.sampling
         seed = int.from_bytes(os.urandom(4), 'little') >> 1 if seed is None else int(seed)
         gen = self.torch.Generator(device=self.model.device).manual_seed(seed) if s['do_sample'] else None
         hist = self.history_ids(history)
         read = []
 
-        def step(ids):
+        def generate_next_text_token(ids):
             lg = self._logits(self.lead_ids if ids is None else list(ids))
-            t = next_token(lg, read, do_sample=s['do_sample'], temperature=s['temperature'], top_p=s['top_p'], top_k=s['top_k'],
+            t = sample_text_token(lg, read, do_sample=s['do_sample'], temperature=s['temperature'], top_p=s['top_p'], top_k=s['top_k'],
                            repetition_penalty=s['repetition_penalty'], length_penalty=s['length_penalty'], history_ids=hist,
                            forbidden_ids=self.forbidden, terminator_ids=self.terminators, generator=gen)
             read.append(t)
             return t
 
-        n0 = self.context_length()
-        try: yield step
+        n0 = self.get_context_length()
+        try: yield generate_next_text_token
         finally: self.model.llm_past_key_values.crop(n0)
 
     # -- step 3 --------------------------------------------------------------------------------------------------------------------
 
-    def start_response(self, seed=None):
+    def init_generation(self, seed=None):
         """Before the live voice: the context length to roll back to, and the response's seed (torch's global generators, which
         MiniCPM samples from)."""
-        self._n_before = self.context_length()
+        self._n_before = self.get_context_length()
         if seed is not None: self.torch.manual_seed(int(seed))
 
-    def rollback(self):
-        if self._n_before is not None and self._n_before < self.context_length(): self.model.llm_past_key_values.crop(self._n_before)
+    def restore_generation_context(self):
+        if self._n_before is not None and self._n_before < self.get_context_length(): self.model.llm_past_key_values.crop(self._n_before)
 
-    def respond(self, prefill=None, forced_ids=(), history=()):
+    def generate_response(self, prefill=None, forced_token_ids=(), history=()):
         s, torch = self.sampling, self.torch
-        _STATE.update(force=list(forced_ids), pos=0, wrap_after=s['wrap_up_after_tokens'], wrap_penalty=s['wrap_up_length_penalty'])
+        _STATE.update(force=list(forced_token_ids), pos=0, wrap_after=s['wrap_up_after_tokens'], wrap_penalty=s['wrap_up_length_penalty'])
         ids = self.history_ids(history)
         _STATE['history'] = torch.tensor([ids], dtype=torch.long, device=self.model.device) if ids else None
         tts = self.utils.TTSSamplingParams(**self.tts_params)
@@ -234,22 +234,22 @@ class MiniCPMo(Adapter):
             if 'non-empty list' in str(e): raise EmptyFirstChunk() from e
             raise
 
-    def tokens_generated(self):
+    def get_generated_token_ids(self):
         return list(getattr(self.model, '_streaming_generated_token_ids', []))
 
-    def keep_tokens(self, n_kept, prefill=None):
-        """After an interruption: keep in the context only the first n_kept tokens of the response (join.kept_tokens)."""
+    def set_retained_tokens(self, n_kept, prefill=None):
+        """After an interruption: keep in the context only the first n_kept tokens of the response (audio_join.kept_tokens)."""
         lead = len(self.tok.encode(self.lead + prefill if prefill else self.lead, add_special_tokens=False))
         keep = self._n_before + lead + n_kept
-        if keep < self.context_length(): self.model.llm_past_key_values.crop(keep)
+        if keep < self.get_context_length(): self.model.llm_past_key_values.crop(keep)
 
     # -- rendering clips (opp_minicpmo/render_clips.py) ------------------------------------------------------------------------
 
-    def say(self, text, seed, max_new_tokens=50):
+    def generate_audio_from_text(self, text, seed, max_new_tokens=50):
         """The model says `text` in the call's voice, teacher-forced, on a throwaway session: float 24 kHz, untrimmed. This resets
         the model's session: render before a call, never during one."""
         self.torch.manual_seed(seed)
-        self.new_call('render', prompt=config.CLIP_PROMPT)
+        self.init_call('render', prompt=config.CLIP_PROMPT)
         self.model.streaming_prefill(session_id='render', msgs=[{'role': 'user', 'content': [config.CLIP_REQUEST]}], omni_mode=False,
                                      is_last_chunk=True)
         parts = [w.reshape(-1).float().cpu().numpy() for w, _ in self.model.streaming_generate(

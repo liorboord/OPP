@@ -1,6 +1,6 @@
 """OPP on MiniCPM-o 4.5: the reference implementation, and the system the paper measured.
 
-  adapter.py           MiniCPMo: opp.model.Adapter for MiniCPM-o 4.5 (revision d59117d); needs a CUDA GPU
+  adapter.py           MiniCPMoAdapter: opp.model.ModelAdapter for MiniCPM-o 4.5 (revision d59117d); needs a CUDA GPU
   config.py            the paper's configuration: model, sampling, speech decoder, voice, turn taking, prompt
   languages/en_US.json its own texts in US English: voice-clone instruction, clip-rendering prompt, Whisper's prompt
   clips.json           its clips of the booking catalog (languages/en_US/domains/booking/), as played in the paper's test run

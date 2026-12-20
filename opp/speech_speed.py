@@ -7,9 +7,9 @@ Method: WSOLA (waveform-similarity overlap-add). Output frames of FRAME samples 
 samples; frame k is read from the input near k * HOP * speed, shifted by up to TOL (12 ms, one pitch period down to about
 83 Hz) to the place whose waveform best continues the previous frame, so periods line up and the pitch is kept.
 
-Stretcher is streaming and exact: its output depends only on the input samples, never on how they were split into chunks, so a
+SpeechStretcher is streaming and exact: its output depends only on the input samples, never on how they were split into chunks, so a
 response stretched chunk by chunk is the same, sample for sample, as the whole response stretched at once. It holds back the
-last FRAME + TOL input samples (about 42 ms) until the next chunk or finish(). Pure: no I/O, no clock."""
+last FRAME + TOL input samples (about 42 ms) until the next chunk or flush(). Pure: no I/O, no clock."""
 import numpy as np
 
 SR = 24000
@@ -18,7 +18,7 @@ HOP = FRAME // 2                    # 15 ms synthesis hop
 TOL = 288                           # 12 ms search either side of the nominal input position
 
 
-class Stretcher:
+class SpeechStretcher:
     def __init__(self, speed=1.0, frame=FRAME, tol=TOL):
         self.speed = float(speed)
         self.on = self.speed != 1.0
@@ -73,7 +73,7 @@ class Stretcher:
         if keep > self.x0:
             self.x = self.x[keep - self.x0:]; self.x0 = keep
 
-    def feed(self, chunk):
+    def process_audio_chunk(self, chunk):
         """One chunk (float, 24 kHz) in, the stretched audio that is final now out (float32, possibly empty)."""
         chunk = np.asarray(chunk, np.float32).reshape(-1)
         if not self.on: self.n_in += len(chunk); self.y0 += len(chunk); return chunk
@@ -81,9 +81,9 @@ class Stretcher:
         self.x = np.concatenate([self.x, chunk.astype(np.float64)]); self.n_in += len(chunk)
         return self._cat(self._frames(False))
 
-    def finish(self, last=None):
+    def flush(self, last=None):
         """The input ended: `last` (if any) goes in, then everything held comes out; the whole output is round(fed / speed)."""
-        out = self.feed(last) if last is not None else np.zeros(0, np.float32)
+        out = self.process_audio_chunk(last) if last is not None else np.zeros(0, np.float32)
         self.ended = 'done'
         if not self.on: return out
         return np.concatenate([out, self._cat(self._frames(True))]).astype(np.float32)
@@ -97,14 +97,14 @@ class Stretcher:
         parts = list(parts)
         return np.concatenate(parts).astype(np.float32) if parts else np.zeros(0, np.float32)
 
-    def model_seconds(self, s):
+    def get_model_duration(self, s):
         """Seconds of stretched (sent) audio -> seconds of the model's own audio they carry."""
         return None if s is None else s * self.speed
 
 
 def stretch(x, speed):
-    """A whole clip (float, 24 kHz) at `speed`, as the streaming Stretcher makes it (float32, round(len / speed) samples)."""
-    return Stretcher(speed).finish(np.asarray(x, np.float32))
+    """A whole clip (float, 24 kHz) at `speed`, as the streaming SpeechStretcher makes it (float32, round(len / speed) samples)."""
+    return SpeechStretcher(speed).flush(np.asarray(x, np.float32))
 
 
 def stretch_pcm16(pcm, speed):

@@ -22,7 +22,7 @@ STRICT_PUNCTUATION = ('cut', 'phrase')
 
 
 @dataclass(frozen=True)
-class Prefix:
+class PrefixClip:
     text: str
     kind: str
     clip: str = ''          # path relative to the catalog directory
@@ -38,21 +38,22 @@ class FirstWordClip:
 
 
 @dataclass
-class Catalog:
+class ClipCatalog:
     version: str
-    prefixes: list = field(default_factory=list)          # [Prefix]
+    prefixes: list = field(default_factory=list)          # [PrefixClip]
     first_words: dict = field(default_factory=dict)       # word -> [FirstWordClip], in rotation order
     first_word_guard: list = field(default_factory=list)  # [str]
     root: str = ''
 
-    def prefix(self, text):
+    def find_prefix(self, text):
+        """The prefix with exactly this text, or None."""
         return next((p for p in self.prefixes if p.text == text), None)
 
-    def clip_path(self, item):
+    def get_clip_path(self, item):
         return os.path.join(self.root, item.clip) if item.clip else None
 
 
-def load(path, clips=None, on_disk=False):
+def load_catalog(path, clips=None, on_disk=False):
     """The prefix catalog of a domain (languages/<code>/domains/<name>/catalog.json): texts only, unless clips names an implementation's
     clips of it (e.g. opp_minicpmo/clips.json), joined on by prefix text and, for first words, by word and position. Clip
     paths are resolved against the clips file's directory. on_disk: keep only the clips whose file exists (a renderer leaves
@@ -74,7 +75,7 @@ def load(path, clips=None, on_disk=False):
         d = dict(d, prefixes=[p for p in d['prefixes'] if has(p)],
                  first_words={w: [c for c in cs if has(c)] for w, cs in d.get('first_words', {}).items()})
         d['first_words'] = {w: cs for w, cs in d['first_words'].items() if cs}
-    prefixes = [Prefix(p['text'], p['kind'], p.get('clip', ''), p.get('sha256', '')) for p in d['prefixes']]
+    prefixes = [PrefixClip(p['text'], p['kind'], p.get('clip', ''), p.get('sha256', '')) for p in d['prefixes']]
     bad = [p.text for p in prefixes if p.kind not in KINDS]
     if bad: raise ValueError(f'unknown prefix kind for {bad}')
     seen = set()
@@ -83,17 +84,19 @@ def load(path, clips=None, on_disk=False):
         seen.add(p.text)
     words = {w: [FirstWordClip(w, c['form'], c.get('clip', ''), c.get('sha256', '')) for c in clips]
              for w, clips in d.get('first_words', {}).items()}
-    return Catalog(d['version'], prefixes, words, list(d.get('first_word_guard', [])), root)
+    return ClipCatalog(d['version'], prefixes, words, list(d.get('first_word_guard', [])), root)
 
 
-class Rotation:
+class ClipRotation:
     """Which clip of a first word plays next. The rotation counts across calls, as in the test run, so the um and uh clips
     alternate where both exist."""
 
     def __init__(self):
         self.next = {}
 
-    def take(self, catalog, word):
+    def get_next_clip(self, catalog, word):
+        """The next clip of this first word, or None when the word has none. Advances the rotation: each call returns the
+        following clip."""
         clips = catalog.first_words.get(word) or []
         if not clips: return None
         i = self.next.get(word, 0)

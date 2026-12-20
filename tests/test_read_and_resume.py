@@ -1,5 +1,6 @@
 """Step 1 (reading) and step 3 (prefill and continuation), with a word-level toy tokenizer."""
-from opp import reader, resume
+from opp import continuation, token_generation
+from opp.token_generation import DecodingStopReason
 
 
 class Toy:
@@ -19,58 +20,59 @@ def stepper(n_pieces, end=None):
 # -- step 1 -----------------------------------------------------------------------------------------------------------------------
 
 def test_unit_closed():
-    assert reader.unit_closed('I see. When')
-    assert not reader.unit_closed('I see.')
-    assert not reader.unit_closed('I see a')
-    assert not reader.unit_closed('Oh,')                     # an interjection merges with what follows
-    assert reader.unit_closed('Okay, got it. Your')         # a receipt pair is one unit
+    assert token_generation.is_speakable_unit_complete('I see. When')
+    assert not token_generation.is_speakable_unit_complete('I see.')
+    assert not token_generation.is_speakable_unit_complete('I see a')
+    assert not token_generation.is_speakable_unit_complete('Oh,')                     # an interjection merges with what follows
+    assert token_generation.is_speakable_unit_complete('Okay, got it. Your')         # a receipt pair is one unit
 
 
 def test_reading_stops_one_token_after_the_unit():
     t = Toy(['Okay', ',', ' no', ' problem', '.', ' Your', ' table', ' is'])
-    r = reader.read_start(stepper(8), t.decode, stop_ids={-1})
-    assert r['text'] == 'Okay, no problem. Your' and r['closed'] and not r['capped']
+    r = token_generation.generate_text_tokens(stepper(8), t.decode, stop_ids={-1})
+    assert r.text == 'Okay, no problem. Your' and r.stop_reason is DecodingStopReason.UNIT_COMPLETE
 
 
 def test_reading_stops_at_an_end_token_and_at_the_cap():
     t = Toy(['Yes', '.'])
-    r = reader.read_start(stepper(2, end=-1), t.decode, stop_ids={-1})
-    assert r['text'] == 'Yes.' and r['stopped']
+    r = token_generation.generate_text_tokens(stepper(2, end=-1), t.decode, stop_ids={-1})
+    assert r.text == 'Yes.' and r.stop_reason is DecodingStopReason.END_TOKEN
+    assert len(r.token_generation_times_ms) == len(r.token_ids) + 1     # the end token's step is timed, its id is not kept
     t = Toy(['We'] + [' x'] * 20)
-    r = reader.read_start(stepper(21), t.decode, stop_ids={-1}, cap=10)
-    assert len(r['ids']) == 10 and r['capped']
+    r = token_generation.generate_text_tokens(stepper(21), t.decode, stop_ids={-1}, cap=10)
+    assert len(r.token_ids) == 10 and r.stop_reason is DecodingStopReason.TOKEN_LIMIT
 
 
 # -- step 3 -----------------------------------------------------------------------------------------------------------------------
 
 def test_model_text_turns_a_final_period_into_a_comma():
-    assert resume.model_text('Right.') == 'Right,'
-    assert resume.model_text('Yes!') == 'Yes,'
+    assert continuation.get_prefill_text('Right.') == 'Right,'
+    assert continuation.get_prefill_text('Yes!') == 'Yes,'
     for kept in ('Hmm...', 'Really?', 'Okay,', 'We'):
-        assert resume.model_text(kept) == kept
+        assert continuation.get_prefill_text(kept) == kept
 
 
 def test_continuation_after_the_played_words():
     t = Toy(['Okay', ',', ' no', ' problem', '.', ' Your', ' table'])
-    c = resume.continuation_after(list(range(7)), 'Okay, no problem.', t.decode)
+    c = continuation.find_continuation(list(range(7)), 'Okay, no problem.', t.decode)
     assert c['ids'] == [5, 6] and c['text'] == ' Your table' and c['split'] == 5
 
 
 def test_continuation_stops_before_an_unforceable_token():
     t = Toy(['Sure', ',', ' the', ':', ' room'])
-    c = resume.continuation_after(list(range(5)), 'Sure,', t.decode, bad={3})
+    c = continuation.find_continuation(list(range(5)), 'Sure,', t.decode, bad={3})
     assert c['ids'] == [2]
 
 
 def test_no_continuation_when_the_played_words_end_inside_a_token():
     t = Toy(['Sure', ', the', ' room'])
-    assert resume.continuation_after([0, 1, 2], 'Sure,', t.decode)['ids'] == []
+    assert continuation.find_continuation([0, 1, 2], 'Sure,', t.decode)['ids'] == []
 
 
 def test_words_after_and_starts_as_read():
-    assert resume.words_after("So, what's on your mind", 'So,') == "what's on your mind"
-    assert resume.words_after('So,', 'So,') == ''
-    assert resume.starts_as_read('Okay, no problem. Your', 'okay,  no problem. Your table is booked.')
+    assert continuation.get_continuation_words("So, what's on your mind", 'So,') == "what's on your mind"
+    assert continuation.get_continuation_words('So,', 'So,') == ''
+    assert continuation.is_response_consistent('Okay, no problem. Your', 'okay,  no problem. Your table is booked.')
 
 
 # -- the live voice ---------------------------------------------------------------------------------------------------------------
@@ -80,9 +82,9 @@ def run(attempts, own_words, retry):
     calls, undone = [], []
     def gen(with_history):
         a = attempts[len(calls)]; calls.append(with_history)
-        if a == 'empty': raise resume.EmptyFirstChunk()
+        if a == 'empty': raise continuation.EmptyFirstChunk()
         for n in a: yield [0.0] * n, 'x'
-    out = resume.live_voice(gen, lambda a, t: None, lambda: False, lambda: undone.append(1), own_words, retry)
+    out = continuation.stream_live_audio(gen, lambda a, t: None, lambda: False, lambda: undone.append(1), own_words, retry)
     return out[0], calls
 
 
@@ -105,8 +107,19 @@ def test_empty_without_a_clip_is_retried_then_given_up():
 
 
 def test_joined_as_heard():
-    from opp.resume import joined
+    from opp.continuation import create_response_text as joined
     assert joined('Sure,', ' I can help.') == 'Sure, I can help.'
     assert joined('Cool, so', ', what now?') == 'Cool, so, what now?'
     assert joined(None, ' Hello there.') == 'Hello there.'
     assert joined('Okay,', '') == 'Okay,'
+
+
+def test_the_forced_token_ids_are_the_continuation_without_its_diagnostics():
+    t = Toy(['Okay', ',', ' no', ' problem', '.', ' Your', ' table'])
+    assert continuation.get_continuation_token_ids(list(range(7)), 'Okay, no problem.', t.decode) == [5, 6]
+    assert continuation.get_continuation_token_ids([0, 1, 2], 'Sure,', t.decode) == []       # nothing can be forced
+
+
+def test_words_of_no_text():
+    from opp.segmentation import get_words
+    assert get_words(None) == [] and get_words('That’s  GREAT!') == ["that's", 'great']
