@@ -29,7 +29,7 @@
    "uh",
    "um"
   ],
-  "receipt_words": [
+  "acknowledgment_words": [
    "all right",
    "alright",
    "good",
@@ -105,7 +105,7 @@
     "i'd"
    ]
   ],
-  "short_receipts": [
+  "short_acknowledgments": [
    "got it",
    "i see",
    "i understand",

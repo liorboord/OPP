@@ -1,4 +1,4 @@
-"""Making and checking the catalog's clips, for any model that can say a given text (Adapter.say) and any speech recognizer.
+"""Making and checking the catalog's clips, for any model that can say a given text (ModelAdapter.generate_audio_from_text) and any speech recognizer.
 The rules are the paper's; opp_minicpmo/render_clips.py applies them to MiniCPM-o with Whisper.
 
   whole       the model says the prefix's text; its silence is cut, it must be heard as exactly its words, and must be short
@@ -19,8 +19,8 @@ from opp import language
 
 _W = language.load()['clips']
 
-SR = 24000
-FRAME = SR // 100                 # 10 ms
+SAMPLE_RATE_HZ = 24000
+FRAME = SAMPLE_RATE_HZ // 100                 # 10 ms
 RELEASE_DB = -50.0
 TAIL_MS = 40
 GAP_MIN_MS = 30
@@ -39,13 +39,13 @@ CANON = _W['spellings']                         # words a recognizer spells eith
 
 # -- words as heard ---------------------------------------------------------------------------------------------------------------
 
-def heard_words(s):
+def get_heard_words(s):
     """Words as a recognizer writes them, case and punctuation aside; a hum however spelled (hmm/hmmm/mm) counts as one word."""
     return [(HUM_WORD if re.fullmatch(HUM, w) else w) for w in re.findall(r"[a-z'-]+", (s or '').lower())]
 
 
-def cut_words(s):
-    """As heard_words, with OK = okay and alright = all right, which a recognizer spells either way."""
+def get_normalized_heard_words(s):
+    """As get_heard_words, with OK = okay and alright = all right, which a recognizer spells either way."""
     out = []
     for w in re.findall(r"[a-z'-]+", (s or '').lower().replace('’', "'")):
         w = HUM_WORD if re.fullmatch(HUM, w) else w
@@ -58,7 +58,7 @@ def fold(w):
     return re.sub(r'(.)\1+', r'\1', re.sub(r"[^a-z']", '', (w or '').lower().replace('’', "'")))
 
 
-def heard_as(kind, word, heard):
+def is_heard_as(kind, word, heard):
     """'hesitation': the word and only hesitation sounds were heard; 'plain': exactly the words."""
     got = [fold(w) for w in re.findall(r"[A-Za-z']+", (heard or '').replace('’', "'")) if fold(w)]
     want = [fold(w) for w in re.findall(r"[A-Za-z']+", word or '')]
@@ -82,7 +82,7 @@ def without_silence(x):
 
 def fade_out(x, ms=FADE_OUT_MS):
     x = np.array(x, np.float32)
-    n = min(len(x), SR * ms // 1000)
+    n = min(len(x), SAMPLE_RATE_HZ * ms // 1000)
     if n: x[-n:] *= np.linspace(1, 0, n)
     return x
 
@@ -91,7 +91,7 @@ def to_pcm16(x):
     return (np.clip(np.asarray(x, np.float32), -1, 1) * 32767).astype(np.int16)
 
 
-def frames_db(x):
+def get_frame_levels_db(x):
     x = np.asarray(x, np.float64)
     n = -(-len(x) // FRAME)
     if n == 0: return np.zeros(0)
@@ -99,7 +99,7 @@ def frames_db(x):
     return 20 * np.log10(np.maximum(e, 1e-10))
 
 
-def quiet_runs(db, start, min_frames):
+def find_quiet_runs(db, start, min_frames):
     out, i, n = [], start, len(db)
     while i < n:
         if db[i] <= RELEASE_DB:
@@ -111,12 +111,12 @@ def quiet_runs(db, start, min_frames):
     return out
 
 
-def end_hint(word_times, prefix):
+def find_prefix_end_time(word_times, prefix):
     """Where the recognizer's word timing ([(text, start_s, end_s)]) says the prefix's last word ends: (end_s, next_start_s,
     None), or (None, None, why) when its first words are not the prefix's."""
-    want, got, i = cut_words(prefix), [], 0
+    want, got, i = get_normalized_heard_words(prefix), [], 0
     while i < len(word_times) and len(got) < len(want):
-        got += cut_words(word_times[i][0]); i += 1
+        got += get_normalized_heard_words(word_times[i][0]); i += 1
     if got != want: return None, None, f'heard {" ".join(got)!r} at the start, not {" ".join(want)!r}'
     end = word_times[i - 1][2] if word_times[i - 1][2] is not None else word_times[i - 1][1]
     nxt = word_times[i][1] if i < len(word_times) else None
@@ -129,13 +129,13 @@ def find_cut(audio, hint_s=None, min_pause_ms=CUT_MIN_PAUSE_MS, tail_ms=TAIL_MS)
     start plus tail_ms, never past the next onset. Gates: pause >= min_pause_ms (unless the take ends there), clip 0.25-2 s.
     Returns dict(ok, reason, start, end, clip_ms, pause_ms, boundary, ended)."""
     x = np.asarray(audio, np.float32)
-    db = frames_db(x)
+    db = get_frame_levels_db(x)
     out = dict(ok=False, reason='', start=None, end=None, clip_ms=None, pause_ms=None,
                boundary='recognizer' if hint_s is not None else 'energy', ended=False)
     loud = np.flatnonzero(db > RELEASE_DB)
     if not len(loud): return dict(out, reason='no speech')
     on = int(loud[0])
-    runs = [r for r in quiet_runs(db, on, max(1, GAP_MIN_MS // 10)) if r[0] > on]
+    runs = [r for r in find_quiet_runs(db, on, max(1, GAP_MIN_MS // 10)) if r[0] > on]
     if hint_s is not None:
         h = hint_s * 100
         def dist(r): return 0.0 if r[0] <= h <= r[1] else min(abs(h - r[0]), abs(h - r[1]))
@@ -148,11 +148,11 @@ def find_cut(audio, hint_s=None, min_pause_ms=CUT_MIN_PAUSE_MS, tail_ms=TAIL_MS)
         run = long[0]
     rel, nxt = run
     ended = nxt == len(db)
-    pause_ms = (min(len(x), nxt * FRAME) - rel * FRAME) * 1000 // SR
-    start, end = on * FRAME, min(rel * FRAME + SR * tail_ms // 1000, min(len(x), nxt * FRAME))
-    out.update(start=start, end=end, clip_ms=round((end - start) * 1000 / SR), pause_ms=int(pause_ms), ended=ended)
+    pause_ms = (min(len(x), nxt * FRAME) - rel * FRAME) * 1000 // SAMPLE_RATE_HZ
+    start, end = on * FRAME, min(rel * FRAME + SAMPLE_RATE_HZ * tail_ms // 1000, min(len(x), nxt * FRAME))
+    out.update(start=start, end=end, clip_ms=round((end - start) * 1000 / SAMPLE_RATE_HZ), pause_ms=int(pause_ms), ended=ended)
     if pause_ms < min_pause_ms and not ended: return dict(out, reason=f'pause {pause_ms} ms after the prefix, under {min_pause_ms}')
-    if not MIN_CLIP_S <= (end - start) / SR <= MAX_CLIP_S:
+    if not MIN_CLIP_S <= (end - start) / SAMPLE_RATE_HZ <= MAX_CLIP_S:
         return dict(out, reason=f'clip {out["clip_ms"]} ms, outside {int(MIN_CLIP_S * 1000)}-{int(MAX_CLIP_S * 1000)}')
     return dict(out, ok=True, reason='cut')
 
@@ -160,17 +160,17 @@ def find_cut(audio, hint_s=None, min_pause_ms=CUT_MIN_PAUSE_MS, tail_ms=TAIL_MS)
 def cut_from(audio, prefix, words_at, transcribe, min_pause_ms=CUT_MIN_PAUSE_MS):
     """Cut prefix from a take of it followed by more speech. Returns (pcm16 or None, info)."""
     x = np.asarray(audio, np.float32)
-    loud = np.flatnonzero(frames_db(x) > RELEASE_DB)
+    loud = np.flatnonzero(get_frame_levels_db(x) > RELEASE_DB)
     if not len(loud): return None, dict(reason='no speech')
-    head_end = min(len(x), int(loud[0]) * FRAME + int(HEAD_S * SR))
+    head_end = min(len(x), int(loud[0]) * FRAME + int(HEAD_S * SAMPLE_RATE_HZ))
     wt = words_at(x[:head_end])
-    hint, _, why = end_hint(wt, prefix) if wt else (None, None, 'no word timing')
+    hint, _, why = find_prefix_end_time(wt, prefix) if wt else (None, None, 'no word timing')
     c = find_cut(x, hint, min_pause_ms)
     info = dict(pause_ms=c['pause_ms'], clip_ms=c['clip_ms'], boundary=c['boundary'], ended=c['ended'], timing_note=why)
     if not c['ok']: return None, dict(info, reason=c['reason'])
     pcm = to_pcm16(fade_out(x[c['start']:c['end']]))
     heard = transcribe(pcm.astype(np.float32) / 32768)
-    if cut_words(heard) != cut_words(prefix): return None, dict(info, reason=f'heard {heard!r}, not {prefix!r}', heard=heard)
+    if get_normalized_heard_words(heard) != get_normalized_heard_words(prefix): return None, dict(info, reason=f'heard {heard!r}, not {prefix!r}', heard=heard)
     return pcm, dict(info, reason='verified', heard=heard)
 
 
@@ -184,9 +184,9 @@ def render_whole(text, say, transcribe16, seeds=WHOLE_SEEDS):
     for seed in seeds:
         x = without_silence(say(spoken, seed))
         heard = transcribe16(x)
-        fits = len(x) / SR <= 0.6 + 0.4 * n_words
-        ok = fits and heard_words(heard) == heard_words(text)
-        tries.append(dict(seed=seed, seconds=round(len(x) / SR, 2), heard=heard, ok=ok))
+        fits = len(x) / SAMPLE_RATE_HZ <= 0.6 + 0.4 * n_words
+        ok = fits and get_heard_words(heard) == get_heard_words(text)
+        tries.append(dict(seed=seed, seconds=round(len(x) / SAMPLE_RATE_HZ, 2), heard=heard, ok=ok))
         if ok: return to_pcm16(fade_out(x)), dict(seed=seed, heard=heard, tries=tries)
     return None, dict(tries=tries)
 
@@ -210,12 +210,12 @@ def render_first_word(word, form, seed, say, transcribe, transcribe_prompted, se
     for sd in ((seed,) + SPARE_SEEDS) if spare else (seed,):
         x = without_silence(say(form, sd))
         heard = transcribe(x)
-        ok = heard_as('hesitation', word, heard)
+        ok = is_heard_as('hesitation', word, heard)
         if ok and not has_hesitation(heard):
             second = transcribe_prompted(x)
-            ok, heard = heard_as('hesitation', word, second) and has_hesitation(second), f'{heard} / prompted: {second}'
-        if ok and seconds and not seconds[0] <= len(x) / SR <= seconds[1]: ok = False
-        tries.append(dict(seed=sd, seconds=round(len(x) / SR, 2), heard=heard, ok=ok))
+            ok, heard = is_heard_as('hesitation', word, second) and has_hesitation(second), f'{heard} / prompted: {second}'
+        if ok and seconds and not seconds[0] <= len(x) / SAMPLE_RATE_HZ <= seconds[1]: ok = False
+        tries.append(dict(seed=sd, seconds=round(len(x) / SAMPLE_RATE_HZ, 2), heard=heard, ok=ok))
         if ok: return to_pcm16(fade_out(x)), dict(seed=sd, heard=heard, tries=tries)
     return None, dict(tries=tries)
 
@@ -226,7 +226,7 @@ def render_plain(text, seed, say, transcribe):
     for sd in (seed,) + SPARE_SEEDS:
         x = without_silence(say(text, sd))
         heard = transcribe(x)
-        ok = heard_as('plain', text, heard)
-        tries.append(dict(seed=sd, seconds=round(len(x) / SR, 2), heard=heard, ok=ok))
+        ok = is_heard_as('plain', text, heard)
+        tries.append(dict(seed=sd, seconds=round(len(x) / SAMPLE_RATE_HZ, 2), heard=heard, ok=ok))
         if ok: return to_pcm16(fade_out(x)), dict(seed=sd, heard=heard, tries=tries)
     return None, dict(tries=tries)

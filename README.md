@@ -44,10 +44,10 @@ How the videos are made: [`demo/`](demo/).*
 
 *Figure 2 of the paper: the baseline system (gray) and OPP (blue).*
 
-1. **Read** ([`opp/reader.py`](opp/reader.py)): read the response's first text tokens, before any audio exists.
-2. **Select** ([`opp/select.py`](opp/select.py)): pick the clip of the same prefix, or of the first word with a hesitation, or no
+1. **Read** ([`opp/token_generation.py`](opp/token_generation.py)): read the response's first text tokens, before any audio exists.
+2. **Select** ([`opp/clip_selection.py`](opp/clip_selection.py)): pick the clip of the same prefix, or of the first word with a hesitation, or no
    clip. A clip is played at once.
-3. **Resume** ([`opp/resume.py`](opp/resume.py)): prefill the played words, so that only the continuation is synthesized. The clip
+3. **Resume** ([`opp/continuation.py`](opp/continuation.py)): prefill the played words, so that only the continuation is synthesized. The clip
    masks the startup of the speech token decoder.
 
 ## Abstract
@@ -87,18 +87,18 @@ implementation on MiniCPM-o 4.5, which is the system the paper measured.
 
 | Path | What |
 |---|---|
-| `opp/turn.py` | **Start here.** One turn, end to end: read, select, play, resume. |
+| `opp/response.py` | **Start here.** One turn, end to end: read, select, play, resume. |
 | `opp/model.py` | What OPP needs of a model: the capabilities an adapter provides, plus the optional parts of a full system. |
-| `opp/reader.py` | Step 1: read the response's first text tokens before any audio. |
-| `opp/unit.py` | The stop rule of step 1: the response's first speakable unit. |
-| `opp/select.py` | Step 2: exact match, else first-word clip, else none; the no-repeat and first-word limits. |
-| `opp/resume.py` | Step 3: prefill the played words and resume generation from them. |
-| `opp/join.py` | The clip, then the live voice, with the leading silence of the live voice removed. |
+| `opp/token_generation.py` | Step 1: read the response's first text tokens before any audio. |
+| `opp/segmentation.py` | The stop rule of step 1: the response's first speakable unit. |
+| `opp/clip_selection.py` | Step 2: exact match, else first-word clip, else none; the no-repeat and first-word limits. |
+| `opp/continuation.py` | Step 3: prefill the played words and resume generation from them. |
+| `opp/audio_join.py` | The clip, then the live voice, with the leading silence of the live voice removed. |
 | `opp/settings.py` | OPP's own settings, with the paper's values as defaults, and the language (`en_US`). |
 | `opp/language.py` | Loading a language's words from `opp/languages/`. |
 | `opp/catalog.py` | Loading a prefix catalog and rotating first-word clips. |
-| `opp/clips.py` | How a clip is made and checked: said whole, cut at the pause after its comma, or a first word with a hesitation. |
-| `opp/speed.py` | Speech speed for a model without its own (0.9 in the paper), applied to clips and the live voice alike. |
+| `opp/clip_rendering.py` | How a clip is made and checked: said whole, cut at the pause after its comma, or a first word with a hesitation. |
+| `opp/speech_speed.py` | Speech speed for a model without its own (0.9 in the paper), applied to clips and the live voice alike. |
 
 ### `opp/languages/` and `languages/`: words and domains
 
@@ -108,7 +108,7 @@ language.
 
 | Path | What |
 |---|---|
-| `opp/languages/en_US/language.json` | The US English words OPP's rules use: interjections, receipts, contractions and response families (step 1's unit), greetings (step 2), and how a recognizer's transcript of a clip is read. |
+| `opp/languages/en_US/language.json` | The US English words OPP's rules use: interjections, acknowledgments, contractions and response families (step 1's unit), greetings (step 2), and how a recognizer's transcript of a clip is read. |
 | `languages/en_US/domains/booking/catalog.json` | The paper's domain. The frozen prefix catalog (version `2026-11-24.1`): the prefix texts, the first-word list and its hesitation forms, the guard list. Texts only. |
 | `languages/en_US/domains/booking/prompt.txt`, `response_rule.txt` | The agent's system prompt, verbatim. |
 | `languages/en_US/domains/booking/caller_lines.txt` | The caller's lines of the smoke call. |
@@ -144,7 +144,7 @@ language.
 | `results/` | The evaluation data: the frozen test set by id, per-turn timings and judge ratings of the paper's two runs, and `check_tables.py`, which recomputes the paper's figures from them. No audio or text. |
 | `docs/figures/` | The paper's Figure 2, shown above. |
 | `docs/porting.md` | Running OPP on another model: what an adapter must provide. |
-| `docs/porting_example.py` | A minimal port: a scripted model with no audio, run through `opp.turn` on a CPU. |
+| `docs/porting_example.py` | A minimal port: a scripted model with no audio, run through `opp.response` on a CPU. |
 | `docs/reproduce.md` | Setting up a GPU machine, rendering the clips, and running the smoke call. |
 | `tests/` | Unit tests for reading, matching, selection, prefilling, joining, the speech speed, the clip rules, the sampler and the example. |
 

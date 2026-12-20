@@ -3,7 +3,7 @@
     python opp_stepaudio2/feasibility.py --model MODEL_DIR --code STEP_AUDIO2_REPO OUT_DIR
 
 For each caller line (text, not audio: the question is about the response) the script, from the same context and seed:
-  read       runs step 1 (opp.reader) through the interleaved stream: the text it reads, how long it takes, and the context
+  read       runs step 1 (opp.token_generation) through the interleaved stream: the text it reads, how long it takes, and the context
              afterwards (it must be as before)
   baseline   generates the whole response: its interleaving pattern (question 1), and when the first audio chunk is ready
              (25 speech tokens plus the decoder's look-ahead), against step 1's time (question 2)
@@ -24,7 +24,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from opp import reader, unit  # noqa: E402
+from opp import segmentation, token_generation  # noqa: E402
 from opp.settings import LANGUAGE  # noqa: E402
 from opp_stepaudio2 import stream as S  # noqa: E402
 
@@ -87,7 +87,7 @@ def generate(sess, gen, limit=700):
 
 
 def read_step1(sess, gen, tok):
-    """Step 1 through the stream: (opp.reader's result, every token step 1 generated)."""
+    """Step 1 through the stream: (opp.token_generation's result, every token step 1 generated)."""
     gen_ids = []
 
     def sample():
@@ -100,7 +100,7 @@ def read_step1(sess, gen, tok):
         i, _ = S.next_text(sample, feed)
         return i
 
-    r = reader.read_start(step, lambda ids: tok.decode(ids), {S.EOT})
+    r = token_generation.generate_text_tokens(step, lambda ids: tok.decode(ids), {S.EOT})
     return r, gen_ids
 
 
@@ -161,14 +161,15 @@ def main():
         sess.back(at)
 
         # the prefix: the response's first unit, as step 1 read it
-        prefix = unit.first_unit(r['text'])['unit'].strip() if r['closed'] else None
-        row = dict(turn=k + 1, caller=line, seed=seed, read=r['text'], read_tokens=len(r['ids']), read_closed=r['closed'],
+        unit_complete = r.stop_reason is token_generation.DecodingStopReason.UNIT_COMPLETE
+        prefix = segmentation.get_first_speakable_unit(r.text).unit.strip() if unit_complete else None
+        row = dict(turn=k + 1, caller=line, seed=seed, read=r.text, read_tokens=len(r.token_ids), read_closed=unit_complete,
                    read_ms=read_ms, read_generated=len(step_ids), read_audio_tokens=sum(S.kind(i) == S.AUDIO for i in step_ids),
                    rolled_back=rolled_back, baseline_text=base_text, baseline_heard=heard_base, baseline_s=dur,
                    baseline_runs=S.runs(base)[:24], first_audio_chunk_ms=first_chunk_ms,
-                   starts_as_read=base_text.startswith(r['text'].rstrip()), prefix=prefix)
+                   starts_as_read=base_text.startswith(r.text.rstrip()), prefix=prefix)
         if prefix:
-            n_text = next((n for n in range(1, len(r['ids']) + 1) if tok.decode(r['ids'][:n]).strip() == prefix), None)
+            n_text = next((n for n in range(1, len(r.token_ids) + 1) if tok.decode(r.token_ids[:n]).strip() == prefix), None)
             played = prefix[:-1] + ',' if prefix[-1] in '.!' else prefix
             for name, ctx in (('A', enc(played)),
                               ('B', S.upto_text(step_ids, n_text) if n_text else None),

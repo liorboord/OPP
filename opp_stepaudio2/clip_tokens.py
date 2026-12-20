@@ -23,7 +23,8 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from opp import unit  # noqa: E402
+from opp import segmentation  # noqa: E402
+from opp.token_generation import DecodingStopReason  # noqa: E402
 from opp_stepaudio2 import stream as S  # noqa: E402
 from opp_stepaudio2.feasibility import CALLER, CHUNK, LOOKAHEAD, REVISION, SAMPLING, SYSTEM, Session, generate, read_step1  # noqa: E402,E501
 
@@ -143,13 +144,14 @@ def main():
         r, step_ids = read_step1(sess, g(), tok); sess.back(at)
         base, base_ms = generate(sess, g()); sess.back(at)
         audio_at = [j for j, i in enumerate(base) if S.kind(i) == S.AUDIO]
-        row = dict(turn=k + 1, caller=line, seed=seed, read=r['text'], baseline_text=tok.decode(S.text_ids(base)),
+        row = dict(turn=k + 1, caller=line, seed=seed, read=r.text, baseline_text=tok.decode(S.text_ids(base)),
                    baseline_first_chunk_ms=base_ms[audio_at[need - 1]] if len(audio_at) >= need else None)
-        prefix = unit.first_unit(r['text'])['unit'].strip() if r['closed'] else None
-        n_text = next((n for n in range(1, len(r['ids']) + 1) if tok.decode(r['ids'][:n]).strip() == prefix), None) if prefix else None
+        unit_complete = r.stop_reason is DecodingStopReason.UNIT_COMPLETE
+        prefix = segmentation.get_first_speakable_unit(r.text).unit.strip() if unit_complete else None
+        n_text = next((n for n in range(1, len(r.token_ids) + 1) if tok.decode(r.token_ids[:n]).strip() == prefix), None) if prefix else None
         row['prefix'] = prefix
         if n_text:
-            prefix_ids, past_ids = r['ids'][:n_text], r['ids'][n_text:]
+            prefix_ids, past_ids = r.token_ids[:n_text], r.token_ids[n_text:]
             # the clip: the model says only the prefix
             clips.back(clip_base); clips.feed(lead)
             said = say(clips, torch.Generator(device='cuda').manual_seed(a.clip_seed), prefix_ids, torch)
@@ -176,7 +178,7 @@ def main():
                 row[name] = dict(codes=len(codes), prefilled=len(seq), text_forced_after=len(t_left), codes_forced_after=len(c_left),
                                  text=tok.decode(S.text_ids(cont)), live_heard=heard, live_seconds=secs,
                                  repeats_prefix=hw[:len(pw)] == pw or (len(hw) > 0 and hw[0] == pw[-1]),
-                                 starts_as_read=tok.decode(S.text_ids(seq + cont)).startswith(r['text'].rstrip()),
+                                 starts_as_read=tok.decode(S.text_ids(seq + cont)).startswith(r.text.rstrip()),
                                  prefill_ms=prefill_ms, live_ready_ms=ready,
                                  live_ready_minus_clip_ms=round(ready - 1000 * row['clip']['seconds'], 1) if ready else None,
                                  runs=S.runs(cont)[:10])

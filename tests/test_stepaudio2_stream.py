@@ -1,7 +1,7 @@
 """opp_stepaudio2/stream.py: telling text from audio in Step-Audio 2's interleaved stream, and reading text through it."""
 import pytest
 
-from opp import reader
+from opp import token_generation
 from opp_stepaudio2 import stream as S
 
 A = S.AUDIO_0
@@ -37,7 +37,7 @@ def test_next_text_feeds_audio_and_stops_at_text_or_end():
 
 
 def test_step_one_reads_only_the_text_through_the_stream():
-    """opp.reader drives a step() that hides the audio tokens: it reads 'Sure, I' and stops, as for any model."""
+    """opp.token_generation drives a step() that hides the audio tokens: it reads 'Sure, I' and stops, as for any model."""
     model = iter([10, 11, A + 1, A + 2, 12, A + 3, 13, A + 4, 14])
     context = []
 
@@ -46,8 +46,8 @@ def test_step_one_reads_only_the_text_through_the_stream():
         i, skipped = S.next_text(lambda: next(model), context.append)
         return i
 
-    r = reader.read_start(step, lambda ids: ''.join(WORDS[i] for i in ids), {S.EOT})
-    assert r['text'] == 'Sure, I' and r['closed']
+    r = token_generation.generate_text_tokens(step, lambda ids: ''.join(WORDS[i] for i in ids), {S.EOT})
+    assert r.text == 'Sure, I' and r.stop_reason is token_generation.DecodingStopReason.UNIT_COMPLETE
     assert context == [10, 11, A + 1, A + 2]            # the last text token read is returned, not yet fed
 
 

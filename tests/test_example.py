@@ -1,4 +1,4 @@
-"""docs/porting_example.py: the minimal port runs a call through opp.turn on CPU."""
+"""docs/porting_example.py: the minimal port runs a call through opp.response on CPU."""
 import contextlib
 import importlib.util
 import io
@@ -24,8 +24,8 @@ def test_text_only_call():
 def test_generic_package_needs_no_model_code():
     import subprocess
     import sys
-    code = ('import sys, opp, opp.catalog, opp.clips, opp.join, opp.model, opp.reader, opp.resume, opp.select, opp.settings, '
-            'opp.speed, opp.turn, opp.unit; '
+    code = ('import sys, opp, opp.catalog, opp.clip_rendering, opp.audio_join, opp.model, opp.token_generation, opp.continuation, opp.clip_selection, opp.settings, '
+            'opp.speech_speed, opp.response, opp.segmentation; '
             'print(sorted(m for m in sys.modules if m.split(".")[0] in ("opp_minicpmo", "torch", "transformers")))')
     out = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     assert out.strip() == '[]'
