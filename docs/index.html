@@ -31,7 +31,8 @@ header{padding-bottom:0}
 .authors{margin:18px 0 0;font-size:19px}
 .lead{margin:14px 0 0;font-size:19px;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:6px;background:var(--green);color:#fff;font-weight:600;text-decoration:none}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px 0 18px;border-radius:6px;background:var(--green);color:#fff;font-weight:600;text-decoration:none}
+.links svg{width:20px;height:20px;margin-right:10px;fill:currentColor;flex:none}
 .links a:hover{background:#12502a}
 .links a.alt{background:none;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
 .links a.alt:hover{background:var(--wash)}
@@ -72,9 +73,9 @@ footer p{max-width:88ch;margin-bottom:8px}
   <p class="authors">Lior Boord, Uri Malamud and Barak Or</p>
   <p class="lead">A voice assistant can start speaking sooner by playing a recorded clip of the words its response already begins with.</p>
   <nav class="links" aria-label="Paper and code">
-    <a href="https://doi.org/10.5281/zenodo.25448861">Paper</a>
-    <a href="https://github.com/liorboord/OPP">Code</a>
-    <a class="alt" href="#cite">Cite</a>
+    <a href="https://doi.org/10.5281/zenodo.25448861"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></svg>Paper</a>
+    <a href="https://github.com/liorboord/OPP"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>Code</a>
+    <a class="alt" href="#cite"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5h10.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Zm4 5h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5Zm0 5h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5ZM2.5 7.75v6a.75.75 0 0 1-1.5 0v-6a.75.75 0 0 1 1.5 0Z"/></svg>Cite</a>
   </nav>
 </header>
 <main>
@@ -138,7 +139,7 @@ footer p{max-width:88ch;margin-bottom:8px}
 </section>
 </main>
 <footer>
-  <p>The code is under Apache 2.0. The caller audio in the demo is from SpokenWOZ, under CC BY-NC 4.0.</p>
+  <p>The code is under Apache 2.0. The caller audio in the demo is from SpokenWOZ, under CC BY-NC 4.0. Icons: <a href="https://github.com/primer/octicons">Octicons</a>, MIT.</p>
 </footer>
 <script>
 {
