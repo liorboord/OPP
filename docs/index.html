@@ -85,8 +85,9 @@ footer p{max-width:88ch;margin-bottom:8px}
 <main>
 <section id="intro">
   <h2>Introduction</h2>
+  <p>Organic prefix pre-play (OPP) is a new method for reducing the time a spoken language model takes to start speaking, using the first words of its own response.</p>
   <p>In turn-based MiniCPM-o 4.5, the first sound of a response comes a median of 1.53 s after the user stops speaking. Turn detection takes about 0.27 s of this, and most of the rest is the startup of speech synthesis. The first text tokens are ready much earlier, at a median of 34 ms per token.</p>
-  <p>Organic prefix pre-play (OPP) uses this difference. It reads the first text tokens of the response, plays a pre-recorded clip of the same words, and has the model synthesize only what follows. It needs no auxiliary model and no additional training. We evaluated it on 541 turns of replayed booking calls.</p>
+  <p>OPP uses this difference. It reads the first text tokens of the response, plays a pre-recorded clip of the same words, and has the model synthesize only what follows. It needs no auxiliary model and no additional training. We evaluated it on 541 turns of replayed booking calls.</p>
 </section>
 <section id="demo">
   <h2>Demo</h2>
