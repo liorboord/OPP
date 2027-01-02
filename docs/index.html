@@ -133,21 +133,21 @@ footer p{max-width:88ch;margin-bottom:8px}
 <caption>Table 2. Sources of early speech in published systems.</caption>
 <thead><tr><th scope="col">Approach</th><th scope="col">Example</th><th scope="col">Where the first words come from</th><th scope="col">Consequence</th></tr></thead>
 <tbody>
-<tr><th scope="row">Fixed filler</th><td><a href="https://arxiv.org/abs/2607.23204">Okafuji et al. 2026</a></td><td>A phrase chosen in advance</td><td>Adds words the response does not contain</td></tr>
+<tr><th scope="row">Fixed filler</th><td><a href="https://arxiv.org/abs/2607.23204">Okafuji et al. 2026</a></td><td>A phrase chosen in advance</td><td>Adds words the response does not contain</td></tr><!-- vocabulary: other methods -->
 <tr><th scope="row">Drafted prefix</th><td><a href="https://arxiv.org/abs/2603.23346">RelayS2S</a>, <a href="https://arxiv.org/abs/2602.23266">Liu et al. 2026</a>, <a href="https://arxiv.org/abs/2511.07397">ConvFill</a></td><td>A small, fast auxiliary model</td><td>May not agree with what follows</td></tr>
 <tr><th scope="row">Retrieved recording</th><td><a href="https://arxiv.org/abs/2609.31588">RePlay</a></td><td>A recorded utterance selected by a predictor</td><td>Replaces the generated speech</td></tr>
 <tr><th scope="row">Cached response</th><td><a href="https://arxiv.org/abs/2406.18133">ConvoCache</a></td><td>A response from an earlier conversation</td><td>Replaces the response</td></tr>
 <tr><th scope="row">Prefix cache, cascaded agent</th><td><a href="https://www.youtube.com/watch?v=MBHOH1NmDqc">Li 2026 (talk)</a></td><td>Stored audio of words synthesized on an earlier turn</td><td>Hands the text to a separate synthesizer</td></tr>
 <tr><th scope="row">OPP</th><td>This work</td><td>The first text tokens of the response being generated</td><td>Needs a model that writes text before speech and accepts a prefilled prefix</td></tr>
 </tbody></table></div>
-<p class="note">This table compares designs. We did not run these systems, and we did not test OPP against a filler-word baseline.</p>
+<p class="note">This table compares designs. We did not run these systems, and we did not test OPP against a filler-word baseline.</p><!-- vocabulary: other methods -->
   <div class="scroll" tabindex="0" role="region" aria-label="Table 3. Response latency reported for other systems, in seconds."><table class="text ">
 <caption>Table 3. Response latency reported for other systems, in seconds.</caption>
 <thead><tr><th scope="col">System</th><th scope="col">Reported latency</th><th scope="col">Statistic</th><th scope="col">Source</th></tr></thead>
 <tbody>
 <tr><th scope="row">ChatGPT Voice, Gemini Live, Grok</th><td>1.4 to 4.0</td><td>Mean TTFA, range over systems</td><td><a href="https://arxiv.org/abs/2609.08956">TASTE2</a></td></tr>
 <tr><th scope="row">LiveKit, TEN, Doubao, FireRedChat</th><td>2.1 to 3.6</td><td>Median, range over systems</td><td><a href="https://arxiv.org/abs/2509.06502">FireRedChat</a></td></tr>
-<tr><th scope="row">Dialogue robot, no filler</th><td>2.45</td><td>Mean, deployed system</td><td><a href="https://arxiv.org/abs/2607.23204">Okafuji et al. 2026</a></td></tr>
+<tr><th scope="row">Dialogue robot, no filler</th><td>2.45</td><td>Mean, deployed system</td><td><a href="https://arxiv.org/abs/2607.23204">Okafuji et al. 2026</a></td></tr><!-- vocabulary: other methods -->
 <tr><th scope="row">Freeze-Omni</th><td>about 1.2</td><td>Authors' estimate for real use</td><td><a href="https://arxiv.org/abs/2411.00774">Freeze-Omni</a></td></tr>
 <tr><th scope="row">MiniCPM-o 4.5, turn-based</th><td>1.53</td><td>Median TTFA</td><td>This work, baseline</td></tr>
 <tr><th scope="row">MiniCPM-o 4.5 with OPP</th><td>0.56</td><td>Median TTFA</td><td>This work</td></tr>

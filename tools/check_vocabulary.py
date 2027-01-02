@@ -12,8 +12,9 @@ SKIP_DIRS = {'.git', '.github', '__pycache__', '.pytest_cache', 'clips', '.claud
 SKIP_FILES = {'LICENSE', 'check_vocabulary.py', 'prompt.txt', 'response_rule.txt'}
 # A domain's prompt to the model (languages/<code>/domains/<name>/prompt.txt, response_rule.txt) is quoted verbatim and is allowed its
 # wording; the development server's record field names, read by opp_minicpmo/check_run_records.py, are marked line by line.
+# So are the lines of docs/index.html that name other methods in the paper's words for them.
 ALLOWED_LINES = (re.compile(r'Keep replies to one or two short spoken'), re.compile(r'# vocabulary: record field$'),
-                 re.compile(r'# verbatim prompt$'))
+                 re.compile(r'# verbatim prompt$'), re.compile(r'<!-- vocabulary: other methods -->$'))
 SUFFIXES = {'.py', '.md', '.json', '.cff', '.toml', '.yml', '.yaml', '.html', '.js', '.txt', '.ipynb', ''}
 # The paper's abstract, quoted verbatim in README.md, names other methods in their own words ("pre-recorded fillers"):
 # a block between these two markers is the paper's text and keeps its wording.
