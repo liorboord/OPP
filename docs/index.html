@@ -44,6 +44,7 @@ figure{margin:0}
 .how li{counter-increment:s;position:relative;padding:0 0 26px 54px}
 .how li::before{content:counter(s);position:absolute;left:0;top:-4px;width:36px;height:36px;border-radius:6px;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
 .how li p{margin:0}
+.src{font-size:14px;font-weight:400;margin-left:8px}
 .how figure{background:#fff;padding:20px;border-radius:6px}
 figcaption{font-size:14px;color:var(--soft);margin-top:12px}
 .scroll{overflow-x:auto;margin:20px 0 0}
@@ -86,8 +87,8 @@ footer p{max-width:88ch;margin-bottom:8px}
 <section id="intro">
   <h2>Introduction</h2>
   <p>Organic prefix pre-play (OPP) is a new method for reducing the time a spoken language model takes to start speaking, using the first words of its own response.</p>
-  <p>In turn-based MiniCPM-o 4.5, the first sound of a response comes a median of 1.53 s after the user stops speaking. Turn detection takes about 0.27 s of this, and most of the rest is the startup of speech synthesis. The first text tokens are ready much earlier, at a median of 34 ms per token.</p>
-  <p>OPP uses this difference. It reads the first text tokens of the response, plays a pre-recorded clip of the same words, and has the model synthesize only what follows. It needs no auxiliary model and no additional training. We evaluated it on 541 turns of replayed booking calls.</p>
+  <p>In turn-based <a href="https://huggingface.co/openbmb/MiniCPM-o-4_5">MiniCPM-o 4.5</a>, the first sound of a response comes a median of 1.53 s after the user stops speaking. Turn detection takes about 0.27 s of this, and most of the rest is the startup of speech synthesis. The first text tokens are ready much earlier, at a median of 34 ms per token.</p>
+  <p>OPP uses this difference. It reads the first text tokens of the response, plays a pre-recorded clip of the same words, and has the model synthesize only what follows. It needs no auxiliary model and no additional training. We evaluated it on 541 turns of replayed booking calls from <a href="https://spokenwoz.github.io/">SpokenWOZ</a>.</p>
 </section>
 <section id="demo">
   <h2>Demo</h2>
@@ -95,7 +96,7 @@ footer p{max-width:88ch;margin-bottom:8px}
     <video controls playsinline preload="none" poster="page/demo-base.jpg" aria-label="Without OPP: the first sound comes 1.99 seconds after the caller stops" src="https://github.com/user-attachments/assets/faa209ae-e4c6-4bfe-a249-b7e0400b0f37"></video>
     <video controls playsinline preload="none" poster="page/demo-opp.jpg" aria-label="With OPP: the first sound comes 0.62 seconds after the caller stops" src="https://github.com/user-attachments/assets/ad3aed40-48f8-4a5d-a508-d330d375a8c1"></video>
   </div>
-  <p class="note">One caller turn from <a href="https://spokenwoz.github.io/">SpokenWOZ</a> (CC BY-NC 4.0), answered by MiniCPM-o 4.5 on one A100 and recorded twice. Both responses say: “Of course, I'd be happy to help you find a great restaurant. What kind of cuisine are you in the mood for?”</p>
+  <p class="note">One caller turn from <a href="https://spokenwoz.github.io/">SpokenWOZ</a> (CC BY-NC 4.0), answered by <a href="https://huggingface.co/openbmb/MiniCPM-o-4_5">MiniCPM-o 4.5</a> on one A100 and recorded twice. Both responses say: “Of course, I'd be happy to help you find a great restaurant. What kind of cuisine are you in the mood for?”</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table 1. Timing of the demo turn, in seconds."><table class="num ">
 <caption>Table 1. Timing of the demo turn, in seconds.</caption>
 <thead><tr><th scope="col"></th><th scope="col">Without OPP</th><th scope="col">With OPP</th></tr></thead>
@@ -112,16 +113,16 @@ footer p{max-width:88ch;margin-bottom:8px}
   <div class="how">
     <div>
       <ol>
-        <li><h3>Read</h3><p>The LLM backbone decodes the first text tokens alone, before the speech token decoder starts. Reading stops one token after the first phrase boundary that completes a speakable unit.</p></li>
-        <li><h3>Select</h3><p>If the text begins with a catalog prefix, the longest matching clip is played at once (exact match). Otherwise, if the first word has a clip, that word is played with a hesitation, such as “We, um…”. Otherwise no clip is played.</p></li>
-        <li><h3>Resume</h3><p>The played words are prefilled as the start of the response. Only the continuation is synthesized, and it plays after the clip.</p></li>
+        <li><h3>Read <a class="src" href="https://github.com/liorboord/OPP/blob/main/opp/token_generation.py">token_generation.py</a></h3><p>The LLM backbone decodes the first text tokens alone, before the speech token decoder starts. Reading stops one token after the first phrase boundary that completes a speakable unit.</p></li>
+        <li><h3>Select <a class="src" href="https://github.com/liorboord/OPP/blob/main/opp/clip_selection.py">clip_selection.py</a></h3><p>If the text begins with a catalog prefix, the longest matching clip is played at once (exact match). Otherwise, if the first word has a clip, that word is played with a hesitation, such as “We, um…”. Otherwise no clip is played.</p></li>
+        <li><h3>Resume <a class="src" href="https://github.com/liorboord/OPP/blob/main/opp/continuation.py">continuation.py</a></h3><p>The played words are prefilled as the start of the response. Only the continuation is synthesized, and it plays after the clip.</p></li>
       </ol>
       <p>The method depends on prefix concentration, meaning that a few prefixes open most responses. In the test calls, 28 prefixes opened 64% of the responses, and the ten most frequent opened 52%.</p>
       <p>A model must meet three requirements: its text can be read before its audio is produced, its generation can be conditioned on a prefix, and a clip followed by the live voice is heard as one response.</p>
     </div>
     <figure>
       <img src="figures/fig2_architecture.png" width="1600" height="2212" loading="lazy" alt="Flow diagram. Caller speech goes to the audio encoder and to turn detection, then to the LLM backbone. OPP step 1 reads the first text tokens, step 2 selects a clip, and step 3 prefills the played words and resumes generation. The clip is played first; the live voice follows.">
-      <figcaption>The baseline system (gray) and OPP (blue). Figure 2 of the paper.</figcaption>
+      <figcaption>The baseline system (gray) and OPP (blue). Figure 2 of the <a href="https://doi.org/10.5281/zenodo.25448861">paper</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -160,12 +161,12 @@ footer p{max-width:88ch;margin-bottom:8px}
 <caption>Table 4. Experimental setup.</caption>
 <thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead>
 <tbody>
-<tr><th scope="row">Model</th><td>MiniCPM-o 4.5, released weights (revision <code>d59117d</code>), turn-based mode</td></tr>
-<tr><th scope="row">Turn detection</th><td>Silero VAD, then Smart Turn v3.2 after 200 ms without speech; the turn ends at the latest after 1.5 s of silence</td></tr>
+<tr><th scope="row">Model</th><td><a href="https://huggingface.co/openbmb/MiniCPM-o-4_5">MiniCPM-o 4.5</a> (<a href="https://arxiv.org/abs/2604.27393">paper</a>), released weights (revision <code>d59117d</code>), turn-based mode</td></tr>
+<tr><th scope="row">Turn detection</th><td><a href="https://github.com/snakers4/silero-vad">Silero VAD</a>, then <a href="https://huggingface.co/pipecat-ai/smart-turn-v3">Smart Turn v3.2</a> after 200 ms without speech; the turn ends at the latest after 1.5 s of silence</td></tr>
 <tr><th scope="row">Hardware</th><td>One NVIDIA A100; server and client on one host, so no network delay is included</td></tr>
-<tr><th scope="row">Calls</th><td>84 SpokenWOZ test calls (35 hotel, 49 restaurant), replayed in real time</td></tr>
+<tr><th scope="row">Calls</th><td>84 <a href="https://spokenwoz.github.io/">SpokenWOZ</a> test calls (35 hotel, 49 restaurant), replayed in real time</td></tr>
 <tr><th scope="row">Turns</th><td>653 played, 541 scored</td></tr>
-<tr><th scope="row">Catalog</th><td>125 prefixes and 14 first words, recorded offline in the model's voice</td></tr>
+<tr><th scope="row">Catalog</th><td><a href="https://github.com/liorboord/OPP/blob/main/languages/en_US/domains/booking/catalog.json">125 prefixes and 14 first words</a>, recorded offline in the model's voice</td></tr>
 <tr><th scope="row">Prefix reading</th><td>Stops one token after the first speakable unit, at most 10 tokens</td></tr>
 <tr><th scope="row">Baseline</th><td>The same system with OPP disabled</td></tr>
 </tbody></table></div>
@@ -241,7 +242,7 @@ footer p{max-width:88ch;margin-bottom:8px}
     <li><b>Turns without a clip:</b> on 24.4% of turns, the first sound came a median of 0.18 s later than in the baseline.</li>
     <li><b>First-word clips:</b> they add a hesitation the model did not generate, and the continuation starts 0.24 s later than in the baseline.</li>
     <li><b>False turn ends:</b> a clip plays as soon as a turn end is detected, so a wrong detection interrupts the user.</li>
-    <li><b>Model type:</b> full-duplex models that emit text and audio together, such as Moshi, do not expose the text early enough.</li>
+    <li><b>Model type:</b> full-duplex models that emit text and audio together, such as <a href="https://arxiv.org/abs/2410.00037">Moshi</a>, do not expose the text early enough.</li>
     <li><b>Scope:</b> one model, one language and one task domain, with replayed callers. Coverage may be lower in open-ended conversation.</li>
     <li><b>Catalog:</b> it must be rendered again when the model, the system prompt or the voice changes.</li>
   </ul>
